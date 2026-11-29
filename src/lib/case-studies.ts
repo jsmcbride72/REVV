@@ -183,9 +183,9 @@ export const caseStudies: CaseStudy[] = [
     title: 'EventPulse at the Senior PGA Championship, The Concession',
     category: 'Live Event Technology',
     description:
-      'I led product strategy, design, UX, and management on EventPulse, a FuzeBox product, and put it in front of spectators at the 2025 Senior PGA Championship at The Concession — a week to find out whether an AI concierge could answer real course questions faster than a map or a generic event app.',
+      'I led product strategy, design, UX, and management on EventPulse, a FuzeBox product, and put it in front of spectators at the 2026 Senior PGA Championship at The Concession — a week to find out whether an AI concierge could answer real course questions faster than a map or a generic event app.',
     context:
-      'EventPulse is a FuzeBox product. This page is a live deployment of that product at the 2025 Senior PGA Championship, The Concession.',
+      'EventPulse is a FuzeBox product. This page is a live deployment of that product at the 2026 Senior PGA Championship, The Concession.',
     role: 'My role was product strategy, design, UX, and management on EventPulse, including this deployment.',
     challenge:
       'Championship golf is a hard wayfinding problem. Spectators move between 18 holes spread across hundreds of acres, and player groups keep changing position through the day. Paper maps, static signage, and basic event apps fall behind: the information is already stale by the time someone uses it, or it takes too much effort to find.',
@@ -210,7 +210,7 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     results: [
-      '2,016 active users during the four-day event in 2025',
+      '2,016 active users during the four-day event in 2026',
       '89% query satisfaction rate, from live user testing and feedback',
       '4.2 second average response time',
     ],
@@ -290,12 +290,12 @@ export const caseStudies: CaseStudy[] = [
     description:
       'I led product strategy, design, UX, and management on EventPulse, a FuzeBox product: one platform — a conversational concierge, 3D venue maps, and live wayfinding — that could be reused across very different events, instead of starting over for each one.',
     context:
-      'EventPulse is a FuzeBox product, one of its vertical apps alongside VIP Play and Loop TV. This study is about that product, not a separate Revv-owned platform.\n\nThe live production events were the 2025 Senior PGA Championship at The Concession, the SEAT 2026 conference, and Atlanta’s 404 Day. The Las Vegas Strip experience (built on Mapbox GL), the F1 Grand Prix circuit maps, and the Super Bowl LX venue visualization are concepts or sales visualizations.',
+      'EventPulse is a FuzeBox product, one of its vertical apps alongside VIP Play and Loop TV. This study is about that product, not a separate Revv-owned platform.\n\nThe live production events were the 2026 Senior PGA Championship at The Concession, the SEAT 2026 conference, and Atlanta’s 404 Day. The Las Vegas Strip experience (built on Mapbox GL), the F1 Grand Prix circuit maps, and the Super Bowl LX venue visualization are concepts or sales visualizations.',
     role: 'My role was product strategy, design, UX, and management on EventPulse.',
     challenge:
       'Live events share a simple problem: people are somewhere they do not know well, trying to find other people, places, and moments in real time. Paper maps, static signage, and generic event apps go stale as soon as conditions change. At scale that gets worse. A championship golf course spreads spectators across 18 holes and hundreds of acres. A citywide festival like Atlanta’s 404 Day scatters events across many venues. An industry conference like SEAT 2026 spans a convention center plus three night venues.\n\nThe thesis to prove was that a conversational AI concierge could give faster, more accurate answers than the usual apps, maps, and signs — and that attendees would actually prefer it — with one platform that could adapt to different event types, not a custom build for each one.',
     solution:
-      'The attendee’s first move is a question, not a menu. Around that, 3D venue mapping shows terrain, structures, and routes; dynamic routing accounts for crowd density, current conditions, and preferences; live tracking follows players and performers; Moments & Highlights surfaces action as it happens; and smart notifications try to stay useful without becoming noise. For organizers, the same platform is also the operational backbone: real-time communication, content management, and event-wide visibility.\n\nLive production events were the 2025 Senior PGA Championship at The Concession, SEAT 2026 as the official attendee layer, and Atlanta’s 404 Day. Atlanta’s 404 Day has no published results yet. The Las Vegas Strip experience (built on Mapbox GL), the F1 Grand Prix circuit maps, and the Super Bowl LX venue visualization are concepts or sales visualizations, not live deployments.',
+      'The attendee’s first move is a question, not a menu. Around that, 3D venue mapping shows terrain, structures, and routes; dynamic routing accounts for crowd density, current conditions, and preferences; live tracking follows players and performers; Moments & Highlights surfaces action as it happens; and smart notifications try to stay useful without becoming noise. For organizers, the same platform is also the operational backbone: real-time communication, content management, and event-wide visibility.\n\nLive production events were the 2026 Senior PGA Championship at The Concession, SEAT 2026 as the official attendee layer, and Atlanta’s 404 Day. Atlanta’s 404 Day has no published results yet. The Las Vegas Strip experience (built on Mapbox GL), the F1 Grand Prix circuit maps, and the Super Bowl LX venue visualization are concepts or sales visualizations, not live deployments.',
     related: {
       id: 'senior-pga-concession',
       lead: 'The Senior PGA deployment is told in full on its own page:',

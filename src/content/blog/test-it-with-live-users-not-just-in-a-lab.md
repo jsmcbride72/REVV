@@ -2,7 +2,7 @@
 title: Test it with live users, not just in a lab
 date: 2026-11-29
 slug: test-it-with-live-users-not-just-in-a-lab
-excerpt: At the 2025 Senior PGA Championship, live spectators showed us what a quiet lab would miss. They wanted a fast, good-enough answer, and the first accurate one is how they decided to keep asking.
+excerpt: At the 2026 Senior PGA Championship, live spectators showed us what a quiet lab would miss. They wanted a fast, good-enough answer, and the first accurate one is how they decided to keep asking.
 tags: User testing, Live events, Product design
 cover: /blog/test-it-with-live-users-not-just-in-a-lab.jpg
 sources:
@@ -10,7 +10,7 @@ sources:
 - EventPulse: one concierge platform for live events of very different shapes | https://revvstudio.com/work/eventpulse-platform/
 ---
 
-In 2025 I led product strategy, design, UX, and management on EventPulse, a FuzeBox product, and put it in front of spectators at the Senior PGA Championship at The Concession. The question was straightforward: could an AI concierge answer real course questions faster than a map or a generic event app?
+In 2026 I led product strategy, design, UX, and management on EventPulse, a FuzeBox product, and put it in front of spectators at the Senior PGA Championship at The Concession. The question was straightforward: could an AI concierge answer real course questions faster than a map or a generic event app?
 
 Championship golf is a hard wayfinding problem. Spectators move between 18 holes spread across hundreds of acres, and player groups keep changing position through the day. Paper maps, static signage, and basic event apps fall behind. The information is already stale by the time someone uses it, or it takes too much effort to find. A lab can tell you whether people understand a screen. It cannot fully recreate that condition.
 
@@ -34,7 +34,7 @@ This is also why the attendee’s first move in EventPulse is a question, not a 
 
 ## The first accurate answer is how trust starts
 
-2,016 people used the product during the four-day event in 2025. The query satisfaction rate was 89%, from live user testing and feedback.
+2,016 people used the product during the four-day event in 2026. The query satisfaction rate was 89%, from live user testing and feedback.
 
 Users who got an accurate answer on the first try were 3x more likely to come back with more questions during the day. That kind of pattern is hard to see if people have only used the product in a room. Accuracy was not only a quality bar. It was how people decided whether to keep using the product.
 
