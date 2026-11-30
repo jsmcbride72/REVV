@@ -1,6 +1,6 @@
 ---
 title: Disclosure is an interface problem
-date: 2026-11-26
+date: 2026-11-30
 slug: disclosure-is-an-interface-problem
 excerpt: The New York Times told photographers to skip Photoshop 2027 because its AI is hard to see. The fix is not less AI. It is AI people can tell they are using.
 tags: Responsible AI, Provenance, Creative tools
