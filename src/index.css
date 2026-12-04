@@ -137,6 +137,61 @@
   line-height: 1.4;
 }
 
+.blog-body .blog-table {
+  width: 100%;
+  max-width: 100%;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+  overflow-x: auto;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  background: rgba(23, 23, 23, 0.6);
+}
+
+.blog-body .blog-table:focus-visible {
+  outline: 2px solid rgba(34, 211, 238, 0.65);
+  outline-offset: 3px;
+}
+
+.blog-body .blog-table table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.blog-body .blog-table th,
+.blog-body .blog-table td {
+  padding: 0.95rem 1.15rem;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+
+.blog-body .blog-table th {
+  color: #22d3ee;
+  background: rgba(34, 211, 238, 0.08);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(34, 211, 238, 0.28);
+}
+
+.blog-body .blog-table td {
+  color: #d4d4d4;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.blog-body .blog-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.blog-body .blog-table th + th,
+.blog-body .blog-table td + td {
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
 @layer utilities {
   .text-gradient {
     @apply bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-emerald-400;

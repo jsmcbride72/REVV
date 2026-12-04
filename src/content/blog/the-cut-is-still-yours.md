@@ -29,25 +29,16 @@ What surprised me is that the toolmakers are saying the same thing. Pika opens i
 
 Here is how I split the work today.
 
-**What AI does well**
+| AI does well | Stays human |
+| --- | --- |
+| Generating shots, b-roll, and variations fast | Story structure and what the piece is really about |
+| Previsualization and rough animatics | Taste: which take, which angle, which frame |
+| Extending, reframing, and cleaning up footage | Pacing and the exact frame a cut lands on |
+| Rough drafts of a scene to react to | Emotional beats and when to hold on a face |
+| Temp sound effects and audio stems | A score that hits the moment, and the silence around it |
+| Volume: ten versions before lunch | Final judgment, including what to leave out |
 
-- Generating shots, b-roll, and variations fast
-- Previsualization and rough animatics
-- Extending, reframing, and cleaning up footage
-- Rough drafts of a scene to react to
-- Temp sound effects and audio stems
-- Volume: ten versions before lunch
-
-**What stays human**
-
-- Story structure and what the piece is really about
-- Taste: which take, which angle, which frame
-- Pacing and the exact frame a cut lands on
-- Emotional beats and when to hold on a face
-- A score that hits the moment, and the silence around it
-- Final judgment, including what to leave out
-
-The first list is about making material. The second is about making meaning. A model can give me forty beautiful shots. It cannot tell me that the story only works if we cut away a beat early, before the audience is ready, or that the music should drop out entirely right when the product appears. That is editing. It lives in rhythm and intent, and it comes from someone who has felt a room react to a cut.
+The left column is about making material. The right column is about making meaning. A model can give me forty beautiful shots. It cannot tell me that the story only works if we cut away a beat early, before the audience is ready, or that the music should drop out entirely right when the product appears. That is editing. It lives in rhythm and intent, and it comes from someone who has felt a room react to a cut.
 
 ![An editor's timeline with clips, a waveform, and one cut point highlighted](/blog/cut-the-timeline.jpg "The model fills the bins. The editor decides where the cut lands.")
 
