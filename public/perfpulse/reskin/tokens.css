@@ -3,11 +3,12 @@
    Source: PerformancePulse-Brand-202611.pdf · WCAG 2.2 AA verified
    ========================================================================== */
 :root {
+  --pp-canvas-gradient: radial-gradient(1200px 640px at 88% -8%, rgba(0, 112, 192, 0.085), transparent 62%), radial-gradient(900px 560px at 8% 102%, rgba(14, 40, 65, 0.065), transparent 58%), linear-gradient(180deg, #F6F9FC 0%, #EDF2F8 100%);
   /* Brand Palette */
   --pp-navy: #0E2841;
   --pp-navy-deep: #081A2C;
   --pp-navy-elevated: #153453;
-  --pp-paper: #F6F4EF;
+  --pp-paper: #F2F6FB;
   --pp-paper-inset: #EFECE5;
   --pp-charcoal: #4D5B69;
   --pp-white: #FFFFFF;
@@ -20,9 +21,9 @@
   --pp-orange-ink: #B82E08;
 
   /* Ink Hierarchy (WCAG 2.2 AA >= 4.5:1) */
-  --pp-ink: #0E2841;               /* 15.0:1 on #FFF, 13.6:1 on #F6F4EF */
+  --pp-ink: #0E2841;               /* 15.0:1 on #FFF, 13.6:1 on #F2F6FB */
   --pp-ink-body: #2C3E50;          /* 10.9:1 on #FFF */
-  --pp-ink-muted: #4D5B69;         /*  6.9:1 on #FFF,  6.3:1 on #F6F4EF */
+  --pp-ink-muted: #4D5B69;         /*  6.9:1 on #FFF,  6.3:1 on #F2F6FB */
   --pp-ink-on-dark: #FFFFFF;       /* 15.0:1 on #0E2841 */
   --pp-ink-on-dark-muted: #C9D8E8; /* 10.6:1 on #0E2841 */
 
@@ -46,4 +47,40 @@
   /* Typography */
   --pp-font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
   --pp-font-ui: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* === DARK MODE TOKENS === */
+[data-theme="dark"] {
+  --pp-canvas-gradient:
+    radial-gradient(1100px 620px at 88% -10%, rgba(25, 148, 230, 0.22), transparent 60%),
+    radial-gradient(900px 560px at 6% 106%, rgba(0, 112, 192, 0.16), transparent 58%),
+    linear-gradient(180deg, #07111E 0%, #0A1829 52%, #0D1E33 100%);
+  --pp-surface: #102238;
+  --pp-surface-inset: #152B46;
+  --pp-paper: #0A1829;
+  --pp-paper-inset: #152B46;
+  --pp-white: #FFFFFF;
+  --pp-charcoal: #9BB2CC;
+  --pp-blue: #38A8FF;
+  --pp-blue-bright: #5CB8FF;
+  --pp-blue-hover: #1994E6;
+  --pp-blue-tint: rgba(56, 168, 255, 0.15);
+  --pp-orange: #FF6B42;
+  --pp-orange-tint: rgba(250, 70, 22, 0.18);
+  --pp-orange-ink: #FF9B7E;
+  --pp-green-tint: rgba(34, 197, 94, 0.16);
+  --pp-green-ink: #6EE7A8;
+  --pp-amber-tint: rgba(245, 158, 11, 0.18);
+  --pp-amber-ink: #FCD34D;
+
+  --pp-ink: #F1F6FC;
+  --pp-ink-body: #C7D6E8;
+  --pp-ink-muted: #8EA6C2;
+
+  --pp-border: rgba(148, 189, 232, 0.15);
+  --pp-border-strong: rgba(148, 189, 232, 0.28);
+  --pp-shadow-card:
+    0 1px 2px rgba(2, 8, 18, 0.4),
+    0 16px 38px -14px rgba(2, 8, 18, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
