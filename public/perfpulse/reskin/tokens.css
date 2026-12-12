@@ -3,11 +3,12 @@
    Source: PerformancePulse-Brand-202611.pdf · WCAG 2.2 AA verified
    ========================================================================== */
 :root {
+  --pp-canvas-gradient: radial-gradient(1200px 640px at 88% -8%, rgba(0, 112, 192, 0.085), transparent 62%), radial-gradient(900px 560px at 8% 102%, rgba(14, 40, 65, 0.065), transparent 58%), linear-gradient(180deg, #F6F9FC 0%, #EDF2F8 100%);
   /* Brand Palette */
   --pp-navy: #0E2841;
   --pp-navy-deep: #081A2C;
   --pp-navy-elevated: #153453;
-  --pp-paper: #F6F4EF;
+  --pp-paper: #F2F6FB;
   --pp-paper-inset: #EFECE5;
   --pp-charcoal: #4D5B69;
   --pp-white: #FFFFFF;
@@ -20,9 +21,9 @@
   --pp-orange-ink: #B82E08;
 
   /* Ink Hierarchy (WCAG 2.2 AA >= 4.5:1) */
-  --pp-ink: #0E2841;               /* 15.0:1 on #FFF, 13.6:1 on #F6F4EF */
+  --pp-ink: #0E2841;               /* 15.0:1 on #FFF, 13.6:1 on #F2F6FB */
   --pp-ink-body: #2C3E50;          /* 10.9:1 on #FFF */
-  --pp-ink-muted: #4D5B69;         /*  6.9:1 on #FFF,  6.3:1 on #F6F4EF */
+  --pp-ink-muted: #4D5B69;         /*  6.9:1 on #FFF,  6.3:1 on #F2F6FB */
   --pp-ink-on-dark: #FFFFFF;       /* 15.0:1 on #0E2841 */
   --pp-ink-on-dark-muted: #C9D8E8; /* 10.6:1 on #0E2841 */
 

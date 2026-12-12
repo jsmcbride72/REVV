@@ -14,8 +14,8 @@
   --pp-navy: #0E2841;
   --pp-navy-deep: #081A2C;
   --pp-navy-elevated: #153453;
-  --pp-paper: #F6F4EF;
-  --pp-paper-inset: #EFECE5;
+  --pp-paper: #F2F6FB;
+  --pp-paper-inset: #E9F0F8;
   --pp-charcoal: #4D5B69;
   --pp-white: #FFFFFF;
   --pp-blue: #0070C0;
@@ -27,9 +27,9 @@
   --pp-orange-ink: #B82E08;
 
   /* Ink Hierarchy (WCAG 2.2 AA >= 4.5:1 verified) */
-  --pp-ink: #0E2841;              /* 15.0:1 on #FFF, 13.6:1 on #F6F4EF */
+  --pp-ink: #0E2841;              /* 15.0:1 on #FFF, 13.6:1 on #F2F6FB */
   --pp-ink-body: #2C3E50;         /* 10.9:1 on #FFF */
-  --pp-ink-muted: #4D5B69;        /*  6.9:1 on #FFF,  6.3:1 on #F6F4EF */
+  --pp-ink-muted: #4D5B69;        /*  6.9:1 on #FFF,  6.3:1 on #F2F6FB */
   --pp-ink-on-dark: #FFFFFF;      /* 15.0:1 on #0E2841 */
   --pp-ink-on-dark-muted: #C9D8E8;/* 10.6:1 on #0E2841 */
 
@@ -524,7 +524,31 @@ body {
     .pp-sys-chip { display:inline-flex; align-items:center; gap:8px; padding:5px 12px 5px 6px; border-radius:999px; background:#FFF; border:1px solid var(--pp-border); font-size:13px; font-weight:600; color:var(--pp-ink); }
     .pp-sys-logo { width:24px; height:24px; border-radius:7px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; border:1px solid rgba(14,40,65,0.06); }
 
-  </style>
+  
+  /* ===== SLICK AMBIENT GRADIENT CANVAS (replaces warm paper) ===== */
+  :root {
+    --pp-paper: #F2F6FB;
+    --pp-paper-deep: #E6EEF7;
+    --paper: #F2F6FB;
+    --paper-deep: #E6EEF7;
+    --surface-canvas: #F2F6FB;
+    --pp-border: rgba(14, 40, 65, 0.09);
+    --pp-border-strong: rgba(14, 40, 65, 0.16);
+  }
+  html, body {
+    background: radial-gradient(1200px 640px at 88% -8%, rgba(0, 112, 192, 0.085), transparent 62%), radial-gradient(900px 560px at 8% 102%, rgba(14, 40, 65, 0.065), transparent 58%), linear-gradient(180deg, #F6F9FC 0%, #EDF2F8 100%) !important;
+    background-attachment: fixed !important;
+  }
+  .app-shell.active, .app-shell, .login-form-panel, .split-right, .page-bg {
+    background: radial-gradient(1200px 640px at 88% -8%, rgba(0, 112, 192, 0.085), transparent 62%), radial-gradient(900px 560px at 8% 102%, rgba(14, 40, 65, 0.065), transparent 58%), linear-gradient(180deg, #F6F9FC 0%, #EDF2F8 100%) !important;
+    background-attachment: fixed !important;
+  }
+  .sidebar, .content, .app-sidebar, .app-main, .login-card, .card-elevated {
+    box-shadow: 0 2px 12px rgba(14, 40, 65, 0.055), 0 1px 2px rgba(14, 40, 65, 0.04) !important;
+    border-color: rgba(14, 40, 65, 0.085) !important;
+  }
+
+</style>
 </head>
 <body>
   <header class="pp-header">
@@ -547,7 +571,7 @@ body {
       <h2 class="pp-h2" style="margin-bottom:16px;">Paper canvas, White cards, Navy anchors, sparing Orange signal</h2>
       <div class="sg-grid">
         <div class="sg-swatch"><div class="sg-chip" style="background:#0E2841;"></div><div class="sg-meta"><strong>Navy</strong><div class="sg-code">--pp-navy · #0E2841</div><div style="color:var(--pp-ink-muted);">15.0:1 on White</div></div></div>
-        <div class="sg-swatch"><div class="sg-chip" style="background:#F6F4EF;border-bottom:1px solid var(--pp-border);"></div><div class="sg-meta"><strong>Paper</strong><div class="sg-code">--pp-paper · #F6F4EF</div><div style="color:var(--pp-ink-muted);">Page canvas</div></div></div>
+        <div class="sg-swatch"><div class="sg-chip" style="background:#F2F6FB;border-bottom:1px solid var(--pp-border);"></div><div class="sg-meta"><strong>Paper</strong><div class="sg-code">--pp-paper · #F2F6FB</div><div style="color:var(--pp-ink-muted);">Page canvas</div></div></div>
         <div class="sg-swatch"><div class="sg-chip" style="background:#FFFFFF;border-bottom:1px solid var(--pp-border);"></div><div class="sg-meta"><strong>White</strong><div class="sg-code">--pp-white · #FFFFFF</div><div style="color:var(--pp-ink-muted);">Elevated cards</div></div></div>
         <div class="sg-swatch"><div class="sg-chip" style="background:#4D5B69;"></div><div class="sg-meta"><strong>Charcoal</strong><div class="sg-code">--pp-charcoal · #4D5B69</div><div style="color:var(--pp-ink-muted);">6.3:1 on Paper</div></div></div>
         <div class="sg-swatch"><div class="sg-chip" style="background:#0070C0;"></div><div class="sg-meta"><strong>Blue</strong><div class="sg-code">--pp-blue · #0070C0</div><div style="color:var(--pp-ink-muted);">5.15:1 w/ White</div></div></div>

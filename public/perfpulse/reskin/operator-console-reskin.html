@@ -12,8 +12,8 @@
     --pp-navy: #0E2841;
     --pp-navy-deep: #081A2C;
     --pp-navy-elevated: #153453;
-    --pp-paper: #F6F4EF;
-    --pp-paper-inset: #EFECE5;
+    --pp-paper: #F2F6FB;
+    --pp-paper-inset: #E9F0F8;
     --pp-white: #FFFFFF;
     --pp-blue: #0070C0;
     --pp-blue-bright: #1994E6;
@@ -349,8 +349,8 @@
   }
 
   /* ===== MODULAR FLOATING-CARD SHELL (T-21) ===== */
-  body { background: #F5F4F0; }
-  .app-shell.active { display: block; min-height: 100vh; background: #F5F4F0; }
+  body { background: #F2F6FB; }
+  .app-shell.active { display: block; min-height: 100vh; background: #F2F6FB; }
 
   /* Open Canvas Page Header (above the floating cards) */
   .mod-header {
@@ -769,6 +769,30 @@
 
   .otp-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; width: 100%; }
   .otp-row input, .otp-input { width: 100% !important; min-width: 0 !important; max-width: 100% !important; height: 48px; padding: 0 !important; text-align: center; font-size: 18px; font-weight: 700; box-sizing: border-box; }
+
+
+  /* ===== SLICK AMBIENT GRADIENT CANVAS (replaces warm paper) ===== */
+  :root {
+    --pp-paper: #F2F6FB;
+    --pp-paper-deep: #E6EEF7;
+    --paper: #F2F6FB;
+    --paper-deep: #E6EEF7;
+    --surface-canvas: #F2F6FB;
+    --pp-border: rgba(14, 40, 65, 0.09);
+    --pp-border-strong: rgba(14, 40, 65, 0.16);
+  }
+  html, body {
+    background: radial-gradient(1200px 640px at 88% -8%, rgba(0, 112, 192, 0.085), transparent 62%), radial-gradient(900px 560px at 8% 102%, rgba(14, 40, 65, 0.065), transparent 58%), linear-gradient(180deg, #F6F9FC 0%, #EDF2F8 100%) !important;
+    background-attachment: fixed !important;
+  }
+  .app-shell.active, .app-shell, .login-form-panel, .split-right, .page-bg {
+    background: radial-gradient(1200px 640px at 88% -8%, rgba(0, 112, 192, 0.085), transparent 62%), radial-gradient(900px 560px at 8% 102%, rgba(14, 40, 65, 0.065), transparent 58%), linear-gradient(180deg, #F6F9FC 0%, #EDF2F8 100%) !important;
+    background-attachment: fixed !important;
+  }
+  .sidebar, .content, .app-sidebar, .app-main, .login-card, .card-elevated {
+    box-shadow: 0 2px 12px rgba(14, 40, 65, 0.055), 0 1px 2px rgba(14, 40, 65, 0.04) !important;
+    border-color: rgba(14, 40, 65, 0.085) !important;
+  }
 
 </style>
 </head>
