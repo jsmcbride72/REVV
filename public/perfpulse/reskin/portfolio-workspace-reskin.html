@@ -1006,6 +1006,78 @@ html[data-theme="dark"] .pp-step-btn[aria-current="step"] {
 html.pp-in-iframe .pp-theme-fab { display: none !important; }
 /* === PP-DARK-MODE-END === */
 
+/* PP-SIDEBAR-ICONS-START */
+.side-link .side-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.side-link .side-svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  color: #52637A;
+  transition: color .15s ease;
+}
+.side-link:hover .side-svg { color: #0E2841; }
+.side-link.is-active .side-svg { color: #0070C0 !important; }
+html[data-theme="dark"] .side-link .side-svg { color: #8FA8C8; }
+html[data-theme="dark"] .side-link:hover .side-svg { color: #F1F6FC; }
+html[data-theme="dark"] .side-link.is-active .side-svg { color: #60B4F6 !important; }
+
+/* Collapsed icon-only rail for Portfolio Workspace */
+.app-sidebar.collapsed {
+  width: 64px !important;
+  padding: 14px 8px !important;
+}
+.app-sidebar.collapsed .pw-sec-head {
+  justify-content: center;
+  padding: 2px 0 12px;
+}
+.app-sidebar.collapsed .pw-sec-title,
+.app-sidebar.collapsed .app-logo,
+.app-sidebar.collapsed .side-label,
+.app-sidebar.collapsed .side-link .badge,
+.app-sidebar.collapsed .side-footer,
+.app-sidebar.collapsed .firm-switcher > div:last-child {
+  display: none !important;
+}
+.app-sidebar.collapsed .firm-switcher {
+  justify-content: center;
+  padding: 8px 0 !important;
+  margin-bottom: 10px !important;
+  background: transparent !important;
+  border-color: transparent !important;
+}
+.app-sidebar.collapsed .side-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.app-sidebar.collapsed .side-nav li {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.app-sidebar.collapsed .side-link {
+  width: 42px !important;
+  height: 40px !important;
+  padding: 0 !important;
+  justify-content: center !important;
+  align-items: center !important;
+  border-radius: 10px !important;
+}
+.app-sidebar.collapsed .side-link .side-left {
+  gap: 0 !important;
+  justify-content: center;
+}
+.app-sidebar.collapsed .side-link .side-svg {
+  width: 18px;
+  height: 18px;
+}
+/* PP-SIDEBAR-ICONS-END */
 </style>
 </head>
 <body>
@@ -1046,9 +1118,9 @@ html.pp-in-iframe .pp-theme-fab { display: none !important; }
           </div>
         </div>
         <ul class="side-nav">
-          <li><a class="side-link is-active" href="#portfolio"><span>Portfolio</span><span id="nav-count" class="badge badge-muted">6</span></a></li>
-          <li><a class="side-link" href="#team"><span>Team</span><span class="badge badge-muted">1</span></a></li>
-          <li><a class="side-link" href="#setup"><span>Portfolio setup</span></a></li>
+          <li><a class="side-link is-active" href="#portfolio" title="Portfolio" aria-label="Portfolio"><span class="side-left"><svg class="side-svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="side-label">Portfolio</span></span><span id="nav-count" class="badge badge-muted">6</span></a></li>
+          <li><a class="side-link" href="#team" title="Team" aria-label="Team"><span class="side-left"><svg class="side-svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="side-label">Team</span></span><span class="badge badge-muted">1</span></a></li>
+          <li><a class="side-link" href="#setup" title="Portfolio setup" aria-label="Portfolio setup"><span class="side-left"><svg class="side-svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="side-label">Portfolio setup</span></span></a></li>
         </ul>
       </div>
       <div class="side-footer">
