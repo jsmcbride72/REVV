@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Performance Pulse — Pulse Check Reskin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  /* Official PerformancePulse-Brand-202611 Tokens */
+  --pp-navy: #0E2841;
+  --pp-navy-deep: #081A2C;
+  --pp-navy-elevated: #153453;
+  --pp-paper: #F6F4EF;
+  --pp-paper-inset: #EFECE5;
+  --pp-charcoal: #4D5B69;
+  --pp-white: #FFFFFF;
+  --pp-blue: #0070C0;
+  --pp-blue-bright: #1994E6;
+  --pp-blue-hover: #005A9E;
+  --pp-blue-tint: #EDF5FC;
+  --pp-orange: #FA4616;
+  --pp-orange-tint: #FFF3EF;
+  --pp-orange-ink: #B82E08;
+
+  /* Ink Hierarchy (WCAG 2.2 AA >= 4.5:1 verified) */
+  --pp-ink: #0E2841;              /* 15.0:1 on #FFF, 13.6:1 on #F6F4EF */
+  --pp-ink-body: #2C3E50;         /* 10.9:1 on #FFF */
+  --pp-ink-muted: #4D5B69;        /*  6.9:1 on #FFF,  6.3:1 on #F6F4EF */
+  --pp-ink-on-dark: #FFFFFF;      /* 15.0:1 on #0E2841 */
+  --pp-ink-on-dark-muted: #C9D8E8;/* 10.6:1 on #0E2841 */
+
+  /* Borders, Radii, Elevation */
+  --pp-border: rgba(14, 40, 65, 0.10);
+  --pp-border-strong: rgba(14, 40, 65, 0.20);
+  --pp-border-dark: rgba(255, 255, 255, 0.14);
+  --pp-radius-sm: 8px;
+  --pp-radius-md: 14px;
+  --pp-radius-lg: 20px;
+  --pp-radius-pill: 999px;
+  --pp-shadow-card: 0 1px 2px rgba(14, 40, 65, 0.04), 0 10px 30px -12px rgba(14, 40, 65, 0.09);
+  --pp-shadow-hero: 0 24px 48px -20px rgba(8, 26, 44, 0.45);
+  --pp-btn-gradient: linear-gradient(135deg, #0D8CE0 0%, #0070C0 52%, #004E92 100%);
+  --pp-btn-gradient-hover: linear-gradient(135deg, #1698EE 0%, #0062AA 52%, #00417B 100%);
+  --pp-navy-atmosphere:
+    radial-gradient(680px 420px at 88% 14%, rgba(25, 148, 230, 0.34), transparent 62%),
+    radial-gradient(520px 360px at 10% 95%, rgba(0, 112, 192, 0.28), transparent 64%),
+    linear-gradient(145deg, #0E2841 0%, #091D31 58%, #071525 100%);
+  --pp-font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --pp-font-ui: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--pp-paper);
+  color: var(--pp-ink);
+  font-family: var(--pp-font-ui);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Focus ring (WCAG 2.2 AA) */
+:focus-visible {
+  outline: 2.5px solid var(--pp-blue);
+  outline-offset: 2px;
+}
+
+/* Top Navigation Header */
+.pp-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(246, 244, 239, 0.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--pp-border);
+}
+.pp-header-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.pp-brand-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.pp-brand-link svg {
+  height: 22px;
+  width: auto;
+  display: block;
+}
+
+/* Accessible Progress Stepper */
+.pp-stepper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pp-step-btn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--pp-radius-pill);
+  padding: 7px 14px;
+  font-family: var(--pp-font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--pp-ink-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+.pp-step-btn:hover:not(:disabled) {
+  background: rgba(14, 40, 65, 0.05);
+  color: var(--pp-ink);
+}
+.pp-step-btn[aria-current="step"] {
+  background: var(--pp-white);
+  color: var(--pp-ink);
+  border-color: var(--pp-border-strong);
+  box-shadow: 0 1px 3px rgba(14, 40, 65, 0.06);
+}
+.pp-step-btn.is-done {
+  color: var(--pp-ink-body);
+}
+.pp-step-btn:disabled {
+  color: var(--pp-ink-muted);
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+.pp-step-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(14, 40, 65, 0.08);
+  color: var(--pp-ink-muted);
+  flex-shrink: 0;
+}
+.pp-step-btn[aria-current="step"] .pp-step-dot {
+  background: var(--pp-blue);
+  color: var(--pp-white);
+}
+.pp-step-btn.is-done .pp-step-dot {
+  background: var(--pp-navy);
+  color: var(--pp-white);
+}
+
+/* Main Container */
+.pp-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 36px 28px 64px;
+}
+
+/* Typography */
+.pp-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pp-blue);
+  margin: 0 0 10px;
+}
+.pp-eyebrow-dark {
+  color: #7CC8F8;
+}
+.pp-display {
+  font-family: var(--pp-font-display);
+  font-weight: 400;
+  font-size: clamp(34px, 4vw, 48px);
+  line-height: 1.07;
+  letter-spacing: -0.015em;
+  color: var(--pp-ink);
+  margin: 0 0 14px;
+}
+.pp-display-dark, .pp-h2.pp-display-dark { color: var(--pp-white) !important; }
+.pp-h2 {
+  font-family: var(--pp-font-display);
+  font-weight: 400;
+  font-size: clamp(26px, 2.6vw, 34px);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--pp-ink);
+  margin: 0 0 8px;
+}
+.pp-lead {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--pp-ink-muted);
+  margin: 0;
+}
+.pp-lead-dark { color: var(--pp-ink-on-dark-muted); }
+
+/* Split Executive Shell (Replaces narrow 640px centered strip on desktop) */
+.pp-split {
+  display: grid;
+  grid-template-columns: minmax(320px, 420px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: stretch;
+}
+.pp-navy-rail {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--pp-radius-lg);
+  background: var(--pp-navy-atmosphere);
+  color: var(--pp-white);
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  box-shadow: var(--pp-shadow-hero);
+}
+/* Translucent geometric plane motif from Brand Guide Page 2-3 */
+.pp-navy-rail::after {
+  content: "";
+  position: absolute;
+  inset: auto -60px -70px auto;
+  width: 240px;
+  height: 240px;
+  border-radius: 28px;
+  border: 1px solid rgba(124, 200, 248, 0.16);
+  background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(25,148,230,0.04));
+  transform: rotate(22deg);
+  pointer-events: none;
+}
+.pp-rail-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+  position: relative;
+  z-index: 1;
+}
+.pp-rail-item {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 12px;
+  align-items: start;
+  font-size: 14px;
+  color: var(--pp-ink-on-dark-muted);
+}
+.pp-rail-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid rgba(124, 200, 248, 0.35);
+  background: rgba(25, 148, 230, 0.14);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.pp-rail-item strong {
+  color: var(--pp-white);
+  display: block;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.pp-rail-foot {
+  position: relative;
+  z-index: 1;
+  padding-top: 18px;
+  border-top: 1px solid var(--pp-border-dark);
+  font-size: 13px;
+  color: var(--pp-ink-on-dark-muted);
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+/* White Card Surface */
+.pp-card {
+  background: var(--pp-white);
+  border: 1px solid var(--pp-border);
+  border-radius: var(--pp-radius-lg);
+  padding: 36px;
+  box-shadow: var(--pp-shadow-card);
+}
+.pp-card-compact { padding: 24px 26px; }
+
+/* Buttons */
+.pp-btn {
+  appearance: none;
+  border: none;
+  border-radius: var(--pp-radius-pill);
+  padding: 13px 24px;
+  font-family: var(--pp-font-ui);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  transition: transform 0.14s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+.pp-btn-primary {
+  background: var(--pp-btn-gradient);
+  color: var(--pp-white);
+  box-shadow: 0 8px 20px -8px rgba(0, 112, 192, 0.55);
+}
+.pp-btn-primary:hover {
+  background: var(--pp-btn-gradient-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -8px rgba(0, 112, 192, 0.65);
+}
+.pp-btn-secondary {
+  background: var(--pp-white);
+  color: var(--pp-ink);
+  border: 1px solid var(--pp-border-strong);
+}
+.pp-btn-secondary:hover {
+  background: var(--pp-paper);
+}
+.pp-btn-ghost-dark {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--pp-white);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+}
+.pp-btn-ghost-dark:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+.pp-btn-sm {
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Inputs */
+.pp-field { display: grid; gap: 8px; margin-bottom: 18px; }
+.pp-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--pp-ink);
+}
+.pp-input {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  border-radius: var(--pp-radius-sm);
+  border: 1px solid var(--pp-border-strong);
+  background: var(--pp-white);
+  color: var(--pp-ink);
+  font-family: var(--pp-font-ui);
+  font-size: 15px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.pp-input:focus {
+  outline: none;
+  border-color: var(--pp-blue);
+  box-shadow: 0 0 0 3px rgba(0, 112, 192, 0.15);
+}
+.pp-input::placeholder { color: #6B7885; }
+
+/* Badges & Pills */
+.pp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--pp-radius-pill);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.pp-badge-muted {
+  background: var(--pp-paper);
+  color: var(--pp-ink-muted);
+  border: 1px solid var(--pp-border);
+}
+.pp-badge-blue {
+  background: var(--pp-blue-tint);
+  color: #005A9E;
+  border: 1px solid rgba(0, 112, 192, 0.22);
+}
+.pp-badge-orange {
+  background: var(--pp-orange-tint);
+  color: var(--pp-orange-ink);
+  border: 1px solid rgba(250, 70, 22, 0.26);
+}
+.pp-signal-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pp-orange);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* Fact Table Rows */
+.pp-fact-list {
+  display: grid;
+  border: 1px solid var(--pp-border);
+  border-radius: var(--pp-radius-md);
+  overflow: hidden;
+  background: var(--pp-white);
+}
+.pp-fact-row {
+  display: grid;
+  grid-template-columns: 165px minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--pp-border);
+}
+.pp-fact-row:last-child { border-bottom: none; }
+.pp-fact-row.is-missing {
+  background: #FFFDFB;
+}
+.pp-fact-key {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--pp-ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pp-fact-val {
+  font-size: 14px;
+  color: var(--pp-ink-body);
+  font-weight: 500;
+}
+.pp-fact-val.is-empty {
+  color: var(--pp-orange-ink);
+  font-weight: 600;
+}
+
+/* Footer */
+.pp-footer {
+  border-top: 1px solid var(--pp-border);
+  padding: 20px 28px;
+  background: var(--pp-paper);
+}
+.pp-footer-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--pp-ink-muted);
+}
+.pp-footer a {
+  color: #005A9E;
+  text-decoration: none;
+  font-weight: 600;
+}
+.pp-footer a:hover { text-decoration: underline; }
+.pp-utility-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--pp-font-ui);
+  font-size: 13px;
+  color: var(--pp-ink-muted);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pp-utility-link:hover { color: var(--pp-ink); }
+
+/* Views */
+.pp-view { display: none; }
+.pp-view.is-active { display: block;  }
+@keyframes ppFade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive (Mobile 390px verified) */
+@media (max-width: 920px) {
+  .pp-header-inner { padding: 12px 16px; flex-wrap: wrap; }
+  .pp-stepper { width: 100%; overflow-x: auto; padding-bottom: 2px; }
+  .pp-main { padding: 20px 16px 48px; }
+  .pp-split { grid-template-columns: 1fr; gap: 18px; }
+  .pp-navy-rail { padding: 26px 22px; }
+  .pp-card { padding: 22px 18px; }
+  .pp-fact-row { grid-template-columns: 1fr auto; gap: 6px 12px; }
+  .pp-fact-key { grid-column: 1 / -1; }
+}
+
+/* Scan Progress List */
+.pp-progress-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--pp-paper-inset);
+  overflow: hidden;
+  margin: 10px 0 22px;
+}
+.pp-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0070C0 0%, #1994E6 100%);
+}
+.pp-scan-list { display: grid; gap: 10px; }
+.pp-scan-row {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 16px;
+  border-radius: var(--pp-radius-md);
+  border: 1px solid var(--pp-border);
+  background: var(--pp-white);
+}
+.pp-scan-row.is-active {
+  border-color: rgba(0, 112, 192, 0.35);
+  background: #F8FBFF;
+}
+.pp-scan-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+.pp-scan-icon.done { background: var(--pp-blue); color: #FFF; }
+.pp-scan-icon.active {
+  border: 2px solid var(--pp-blue);
+  color: var(--pp-blue);
+  background: #FFF;
+}
+.pp-scan-icon.pending {
+  border: 1.5px solid var(--pp-border-strong);
+  background: var(--pp-paper);
+}
+
+/* Grouped Systems Grid */
+.pp-sys-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+.pp-sys-group {
+  background: var(--pp-paper);
+  border: 1px solid var(--pp-border);
+  border-radius: var(--pp-radius-md);
+  padding: 14px 16px;
+}
+.pp-sys-group-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pp-ink-muted);
+  margin: 0 0 10px;
+}
+.pp-chip-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
+.pp-sys-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: var(--pp-radius-pill);
+  background: var(--pp-white);
+  border: 1px solid var(--pp-border);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--pp-ink);
+}
+.pp-sys-chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pp-blue);
+}
+.pp-sys-chip.is-ai .pp-sys-chip-dot { background: var(--pp-orange); }
+
+/* Questionnaire (15Q Maturity Ladder) */
+.pp-q-sticky {
+  position: sticky;
+  top: 63px;
+  z-index: 30;
+  background: rgba(246, 244, 239, 0.94);
+  backdrop-filter: blur(12px);
+  padding: 14px 0 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--pp-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.pp-sec-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.pp-sec-tab {
+  appearance: none;
+  border: 1px solid var(--pp-border);
+  background: var(--pp-white);
+  color: var(--pp-ink-body);
+  border-radius: var(--pp-radius-pill);
+  padding: 8px 16px;
+  font-family: var(--pp-font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.pp-sec-tab.is-active {
+  background: var(--pp-navy);
+  color: var(--pp-white);
+  border-color: var(--pp-navy);
+}
+.pp-q-card {
+  background: var(--pp-white);
+  border: 1px solid var(--pp-border);
+  border-radius: var(--pp-radius-lg);
+  padding: 24px 26px;
+  margin-bottom: 18px;
+  box-shadow: var(--pp-shadow-card);
+}
+.pp-q-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.pp-q-code {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--pp-blue);
+  background: var(--pp-blue-tint);
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+.pp-q-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--pp-ink);
+  margin: 0;
+}
+.pp-ladder {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+.pp-tier {
+  appearance: none;
+  text-align: left;
+  background: var(--pp-paper);
+  border: 1.5px solid transparent;
+  border-radius: var(--pp-radius-md);
+  padding: 14px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--pp-font-ui);
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+.pp-tier:hover {
+  background: var(--pp-white);
+  border-color: var(--pp-border-strong);
+}
+.pp-tier.is-selected {
+  background: var(--pp-blue-tint);
+  border-color: var(--pp-blue);
+  box-shadow: 0 0 0 1px var(--pp-blue);
+}
+.pp-tier-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.pp-tier-num {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--pp-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+.pp-tier.is-selected .pp-tier-num { color: #005A9E; }
+.pp-tier-check {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--pp-blue);
+  color: #FFF;
+  font-size: 11px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.pp-tier.is-selected .pp-tier-check { display: inline-flex; }
+.pp-tier-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--pp-ink);
+  line-height: 1.25;
+}
+.pp-tier-desc {
+  font-size: 12.5px;
+  color: var(--pp-ink-muted);
+  line-height: 1.45;
+}
+
+/* Baseline Results Report */
+.pp-results-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--pp-radius-lg);
+  background: var(--pp-navy-atmosphere);
+  color: var(--pp-white);
+  padding: 42px 44px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 230px;
+  gap: 32px;
+  align-items: center;
+  box-shadow: var(--pp-shadow-hero);
+  margin-bottom: 24px;
+}
+.pp-results-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 22px;
+  font-size: 13px;
+  color: var(--pp-ink-on-dark-muted);
+}
+.pp-ring-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.pp-ring-svg { width: 196px; height: 196px; overflow: visible; }
+.pp-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+.pp-kpi-card {
+  background: var(--pp-white);
+  border: 1px solid var(--pp-border);
+  border-radius: var(--pp-radius-md);
+  padding: 20px;
+  box-shadow: var(--pp-shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+.pp-kpi-card.is-weakest {
+  border-color: rgba(250, 70, 22, 0.35);
+}
+.pp-kpi-score {
+  font-family: var(--pp-font-display);
+  font-size: 38px;
+  line-height: 1;
+  color: var(--pp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.pp-kpi-score span {
+  font-family: var(--pp-font-ui);
+  font-size: 13px;
+  color: var(--pp-ink-muted);
+  margin-left: 4px;
+}
+.pp-bar-track {
+  position: relative;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--pp-paper-inset);
+}
+.pp-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--pp-blue);
+}
+.pp-kpi-card.is-weakest .pp-bar-fill { background: var(--pp-orange); }
+.pp-bar-tick {
+  position: absolute;
+  left: 80%;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  background: var(--pp-navy);
+  border-radius: 2px;
+}
+
+/* Three Moves Cards */
+.pp-move-card {
+  background: var(--pp-white);
+  border: 1px solid var(--pp-border);
+  border-radius: var(--pp-radius-lg);
+  padding: 26px 28px;
+  margin-bottom: 16px;
+  box-shadow: var(--pp-shadow-card);
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.pp-move-num {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--pp-navy);
+  color: var(--pp-white);
+  font-family: var(--pp-font-display);
+  font-size: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pp-move-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 28px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--pp-border);
+}
+.pp-move-step {
+  background: var(--pp-paper);
+  border: 1px solid var(--pp-border);
+  border-radius: var(--pp-radius-md);
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 14px;
+  align-items: center;
+  margin-top: 12px;
+}
+.pp-cta-banner {
+  background: var(--pp-navy-atmosphere);
+  color: var(--pp-white);
+  border-radius: var(--pp-radius-lg);
+  padding: 34px 38px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 28px;
+  align-items: center;
+  margin-top: 28px;
+  box-shadow: var(--pp-shadow-hero);
+}
+.pp-cta-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+@media (max-width: 920px) {
+  .pp-sys-groups, .pp-kpi-grid, .pp-move-grid, .pp-results-hero, .pp-cta-banner {
+    grid-template-columns: 1fr;
+  }
+  .pp-ladder { grid-template-columns: 1fr; }
+  .pp-move-card { grid-template-columns: 1fr; gap: 12px; }
+  .pp-move-step { grid-template-columns: 1fr; gap: 8px; }
+  .pp-results-hero, .pp-cta-banner { padding: 28px 22px; }
+  .pp-cta-actions { align-items: stretch; }
+}
+
+.pp-sys-logo {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(14, 40, 65, 0.06);
+}
+.pp-sys-chip {
+  padding: 5px 12px 5px 6px;
+  gap: 8px;
+}
+
+</style>
+</head>
+<body>
+  <header class="pp-header">
+    <div class="pp-header-inner">
+      <a class="pp-brand-link" href="#verify" onclick="showStep('verify');return false;"><svg role="img" aria-label="Performance Pulse" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 738.03 78.15"><defs><linearGradient id="lg-a" x1="68.93" y1="8.75" x2="25.07" y2="74.13" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#cce0f4"/><stop offset=".04" stop-color="#c2dcf2"/><stop offset=".1" stop-color="#a9d2ee"/><stop offset=".18" stop-color="#7fc2e7"/><stop offset=".27" stop-color="#46abdd"/><stop offset=".33" stop-color="#1e9cd7"/><stop offset=".67" stop-color="#0070c0"/><stop offset=".93" stop-color="#083b8c"/></linearGradient></defs><path fill="#0e2841" d="M145.84,14.56c-1.89-1.49-4.23-2.44-7.01-2.87-.64-.12-1.31-.2-2-.23-.69-.04-1.28-.05-1.78-.05h-20.3v51.38h6.35v-18.98h13.95c.5,0,1.09-.02,1.78-.07.69-.05,1.36-.12,2-.21,2.76-.43,5.08-1.38,6.98-2.85s3.32-3.34,4.28-5.58,1.45-4.74,1.45-7.48-.48-5.19-1.43-7.44c-.95-2.25-2.37-4.12-4.26-5.6ZM144.31,31.79c-.49,1.37-1.24,2.56-2.27,3.57-1.02,1.01-2.35,1.71-4,2.09-.52.12-1.08.2-1.66.25-.58.05-1.1.07-1.55.07h-13.74v-20.34h13.74c.45,0,.97.02,1.55.07.58.05,1.14.13,1.66.25,1.64.38,2.97,1.08,4,2.09,1.02,1.01,1.78,2.2,2.27,3.57.49,1.37.73,2.77.73,4.19s-.24,2.82-.73,4.19Z"/><path fill="#0e2841" d="M184.63,25.85c-2.72-1.78-6.02-2.68-9.9-2.68s-6.99.84-9.76,2.52c-2.77,1.68-4.93,4.06-6.48,7.14-1.55,3.08-2.32,6.73-2.32,10.94s.79,7.54,2.35,10.54c1.57,3.01,3.76,5.35,6.58,7.03,2.82,1.68,6.12,2.52,9.9,2.52s7.11-.93,10.12-2.8c3.01-1.87,5.26-4.5,6.76-7.9l-6.1-2.1c-1.07,2.19-2.55,3.87-4.42,5.03-1.88,1.17-4.09,1.75-6.64,1.75-3.78,0-6.7-1.25-8.74-3.75-1.77-2.16-2.77-5.09-3.01-8.78h29.56c.19-4.57-.4-8.5-1.77-11.81-1.37-3.31-3.41-5.85-6.14-7.64ZM165.98,32.67c2.05-2.52,5.03-3.78,8.96-3.78,3.66,0,6.42,1.17,8.28,3.51,1.46,1.85,2.36,4.46,2.72,7.8h-22.83c.38-3.13,1.34-5.64,2.88-7.53Z"/><path fill="#0e2841" d="M216.65,24.02c-1.31.08-2.59.33-3.85.75-1.26.42-2.39,1.03-3.39,1.84-.9.64-1.72,1.46-2.44,2.46-.31.42-.58.88-.84,1.34v-6.15h-5.67v38.54h6.39v-19.34c0-1.52.13-3.02.39-4.48.26-1.46.73-2.82,1.41-4.07.68-1.25,1.64-2.33,2.87-3.23,1.36-.98,2.83-1.55,4.42-1.71,1.59-.17,3.06-.08,4.39.25v-5.96c-1.14-.24-2.37-.31-3.68-.23Z"/><path fill="#0e2841" d="M239.29,10.47c-1.08.1-2.15.36-3.19.79-1.05.43-2.01,1.12-2.89,2.07-.76.83-1.31,1.74-1.66,2.73-.35.99-.56,2-.64,3.05-.08,1.05-.12,2.06-.12,3.03v2.1h-6.53v5.25h6.53v33.29h6.35V29.49h10.13v-5.25h-10.13v-3.1c0-1.83.46-3.21,1.39-4.14s2.33-1.39,4.21-1.39h4.53v-5.28h-4.89c-.98,0-2,.05-3.09.14Z"/><path fill="#0e2841" d="M277.92,25.78c-2.78-1.74-6.1-2.6-9.96-2.6s-7.03.85-9.81,2.55c-2.78,1.7-4.94,4.08-6.46,7.14-1.52,3.06-2.28,6.6-2.28,10.62s.75,7.52,2.25,10.58,3.63,5.45,6.4,7.19c2.77,1.74,6.07,2.6,9.9,2.6s7.14-.86,9.92-2.59c2.78-1.72,4.92-4.12,6.42-7.17s2.25-6.6,2.25-10.62-.74-7.48-2.23-10.53c-1.49-3.04-3.62-5.44-6.4-7.17ZM276.86,53.83c-1.96,2.66-4.93,4-8.9,4s-6.82-1.31-8.81-3.92c-2-2.62-3-6.09-3-10.42,0-2.81.43-5.28,1.28-7.42.86-2.14,2.15-3.82,3.89-5.03,1.74-1.21,3.95-1.82,6.64-1.82,3.95,0,6.91,1.3,8.88,3.89,1.97,2.59,2.96,6.05,2.96,10.38s-.98,7.68-2.94,10.35Z"/><path fill="#0e2841" d="M310.6,24.02c-1.31.08-2.59.33-3.85.75-1.26.42-2.39,1.03-3.39,1.84-.9.64-1.72,1.46-2.44,2.46-.31.42-.58.88-.84,1.34v-6.15h-5.67v38.54h6.39v-19.34c0-1.52.13-3.02.39-4.48.26-1.46.73-2.82,1.41-4.07.68-1.25,1.64-2.33,2.87-3.23,1.36-.98,2.83-1.55,4.42-1.71,1.59-.17,3.06-.08,4.39.25v-5.96c-1.14-.24-2.37-.31-3.68-.23Z"/><path fill="#0e2841" d="M360.56,23.25c-2.57,0-4.88.57-6.92,1.71-2,1.11-3.57,2.67-4.74,4.66,0,0,0,0,0,0-1.05-2.03-2.53-3.6-4.46-4.71-1.93-1.11-4.19-1.66-6.78-1.66s-4.91.57-6.96,1.71c-1.6.89-2.92,2.04-4,3.43v-4.14h-5.67v38.54h6.39v-24.48c0-2.81.77-5.07,2.32-6.8,1.55-1.72,3.57-2.59,6.07-2.59s4.54.84,6.07,2.53c1.52,1.69,2.28,4,2.28,6.92l-.04,24.41h6.32l.03-24.48h0c0-2.16.4-3.94,1.21-5.32.81-1.38,1.86-2.4,3.14-3.07s2.64-1,4.07-1c2.45,0,4.44.82,5.98,2.44,1.53,1.63,2.3,3.88,2.3,6.76l-.04,24.66h6.35l.04-26.05c0-4.09-1.15-7.36-3.46-9.81-2.31-2.45-5.47-3.68-9.49-3.68Z"/><path fill="#0e2841" d="M412.4,30.71c-1.09-2.52-2.9-4.41-5.41-5.66-2.51-1.25-5.51-1.87-9.01-1.87-4.35,0-7.86.96-10.53,2.89-2.66,1.93-4.46,4.58-5.39,7.96l6.03,1.82c.71-2.35,1.94-4.07,3.69-5.14,1.75-1.07,3.79-1.61,6.12-1.61,3.52,0,5.99.83,7.42,2.48,1.28,1.49,1.96,3.68,2.06,6.58-1.37.19-2.78.38-4.27.58-2.33.31-4.63.65-6.89,1.02-2.26.37-4.31.8-6.14,1.3-1.95.57-3.63,1.36-5.05,2.35-1.42,1-2.5,2.24-3.26,3.71-.76,1.48-1.14,3.22-1.14,5.25s.49,3.97,1.48,5.71c.99,1.74,2.45,3.13,4.39,4.19,1.94,1.06,4.35,1.59,7.23,1.59,3.71,0,6.87-.79,9.49-2.37,1.9-1.15,3.49-2.72,4.78-4.7v6h5.64v-23.84c0-1.52-.07-2.98-.21-4.37-.14-1.39-.49-2.68-1.03-3.87ZM406.69,49.65c-.31,1.59-.98,3.06-2,4.41-1.02,1.34-2.37,2.43-4.05,3.25-1.68.82-3.66,1.23-5.94,1.23-1.83,0-3.31-.3-4.44-.89-1.13-.59-1.96-1.37-2.5-2.32-.54-.95-.8-1.95-.8-3,0-1.19.28-2.19.84-3.02.56-.82,1.3-1.5,2.21-2.03.92-.54,1.9-.97,2.94-1.3,1.43-.4,3.03-.75,4.8-1.03,1.77-.29,3.66-.56,5.67-.82,1.28-.17,2.59-.36,3.89-.54-.01.61-.03,1.31-.06,2.11-.05,1.45-.24,2.77-.57,3.96Z"/><path fill="#0e2841" d="M454.97,31.92c-.67-1.59-1.58-3.04-2.75-4.35s-2.63-2.36-4.39-3.14c-1.76-.79-3.89-1.18-6.39-1.18-3.31,0-6.18.72-8.62,2.16-1.67.98-3.07,2.27-4.23,3.84v-5h-5.71v38.54h6.42v-20.3c0-2.24.26-4.18.77-5.83.51-1.65,1.23-3.02,2.16-4.1s2.04-1.9,3.34-2.44c1.3-.55,2.74-.82,4.34-.82,2.05,0,3.74.39,5.08,1.18,1.34.78,2.41,1.86,3.19,3.21s1.34,2.88,1.68,4.57c.33,1.69.5,3.44.5,5.25v19.3h6.42v-21.3c0-1.45-.14-3.01-.41-4.67-.27-1.66-.74-3.29-1.41-4.89Z"/><path fill="#0e2841" d="M475.42,31.04c1.71-1.22,3.89-1.84,6.53-1.84,2.33,0,4.41.62,6.23,1.86,1.82,1.24,3.15,2.97,3.98,5.21l6.28-1.89c-1-3.47-2.97-6.21-5.91-8.21-2.94-2-6.44-3-10.51-3-3.85,0-7.15.86-9.88,2.59-2.74,1.73-4.84,4.12-6.32,7.17-1.48,3.06-2.22,6.58-2.25,10.58.02,3.92.75,7.42,2.19,10.49,1.44,3.07,3.52,5.48,6.24,7.23,2.72,1.75,6.04,2.62,9.94,2.62s7.41-.95,10.24-2.85c2.83-1.9,4.91-4.65,6.24-8.24l-6.42-1.68c-.88,2.19-2.15,3.86-3.8,5.01-1.65,1.15-3.74,1.73-6.26,1.73-3.83,0-6.71-1.31-8.65-3.94-1.94-2.63-2.93-6.08-2.98-10.37.02-2.78.45-5.25,1.28-7.4.83-2.15,2.11-3.84,3.82-5.07Z"/><path fill="#0e2841" d="M530.99,25.85c-2.72-1.78-6.02-2.68-9.9-2.68s-6.99.84-9.76,2.52c-2.77,1.68-4.93,4.06-6.48,7.14-1.55,3.08-2.32,6.73-2.32,10.94s.79,7.54,2.35,10.54c1.57,3.01,3.76,5.35,6.58,7.03,2.82,1.68,6.12,2.52,9.9,2.52s7.11-.93,10.12-2.8c3.01-1.87,5.26-4.5,6.76-7.9l-6.1-2.1c-1.07,2.19-2.55,3.87-4.42,5.03-1.88,1.17-4.09,1.75-6.64,1.75-3.78,0-6.7-1.25-8.74-3.75-1.77-2.16-2.77-5.09-3.01-8.78h29.56c.19-4.57-.4-8.5-1.77-11.81-1.37-3.31-3.41-5.85-6.14-7.64ZM512.35,32.67c2.05-2.52,5.03-3.78,8.96-3.78,3.66,0,6.42,1.17,8.28,3.51,1.46,1.85,2.36,4.46,2.72,7.8h-22.83c.38-3.13,1.34-5.64,2.88-7.53Z"/><path fill="#0e2841" d="M592.18,14.56c-1.89-1.49-4.23-2.44-7.01-2.87-.64-.12-1.31-.2-2-.23-.69-.04-1.28-.05-1.78-.05h-20.3v51.38h6.35v-18.98h13.95c.5,0,1.09-.02,1.78-.07.69-.05,1.36-.12,2-.21,2.76-.43,5.08-1.38,6.98-2.85s3.32-3.34,4.28-5.58,1.45-4.74,1.45-7.48-.48-5.19-1.43-7.44c-.95-2.25-2.37-4.12-4.26-5.6ZM590.65,31.79c-.49,1.37-1.24,2.56-2.27,3.57-1.02,1.01-2.35,1.71-4,2.09-.52.12-1.08.2-1.66.25-.58.05-1.1.07-1.55.07h-13.74v-20.34h13.74c.45,0,.97.02,1.55.07.58.05,1.14.13,1.66.25,1.64.38,2.97,1.08,4,2.09,1.02,1.01,1.78,2.2,2.27,3.57.49,1.37.73,2.77.73,4.19s-.24,2.82-.73,4.19Z"/><path fill="#0e2841" d="M631.77,44.55c0,2.21-.26,4.15-.77,5.82-.51,1.67-1.23,3.04-2.16,4.12s-2.04,1.9-3.34,2.44c-1.3.55-2.74.82-4.34.82-2.02,0-3.71-.39-5.05-1.18-1.34-.79-2.41-1.86-3.21-3.21-.8-1.36-1.36-2.88-1.69-4.57-.33-1.69-.5-3.44-.5-5.25v-19.3h-6.42v21.3c0,1.45.14,3.01.41,4.67.27,1.67.74,3.29,1.41,4.89.67,1.59,1.58,3.04,2.75,4.35,1.17,1.31,2.63,2.35,4.39,3.14,1.76.78,3.89,1.18,6.39,1.18,3.31,0,6.18-.72,8.62-2.16,1.67-.98,3.07-2.27,4.23-3.84v5h5.67V24.25h-6.39v20.3Z"/><rect fill="#0e2841" x="648.86" y="10.33" width="6.35" height="52.45"/><path fill="#0e2841" d="M690.45,43.25c-1.96-1.01-4.65-1.94-8.05-2.8-3.02-.76-5.32-1.44-6.9-2.03-1.58-.59-2.66-1.22-3.25-1.87-.58-.65-.87-1.46-.87-2.41,0-1.64.78-2.95,2.34-3.93,1.56-.98,3.59-1.43,6.08-1.36,2.62.07,4.77.71,6.46,1.91s2.69,2.82,3,4.87l6.49-1.18c-.26-2.26-1.1-4.24-2.52-5.94-1.42-1.7-3.28-3.02-5.58-3.94-2.31-.93-4.92-1.39-7.85-1.39s-5.54.47-7.76,1.41c-2.22.94-3.96,2.25-5.19,3.94-1.24,1.69-1.86,3.66-1.86,5.92,0,1.86.42,3.43,1.25,4.71.83,1.28,2.22,2.41,4.17,3.37,1.95.96,4.63,1.9,8.03,2.8,3.14.86,5.49,1.58,7.05,2.18,1.56.6,2.59,1.23,3.09,1.91.5.68.75,1.55.75,2.62,0,1.88-.76,3.37-2.27,4.46-1.51,1.09-3.57,1.64-6.19,1.64-2.78,0-5.11-.61-6.99-1.84-1.88-1.23-3.08-2.88-3.6-4.98l-6.49,1.04c.67,3.62,2.47,6.43,5.41,8.44,2.94,2.01,6.7,3.02,11.29,3.02s8.58-1.06,11.31-3.19c2.74-2.13,4.1-5.05,4.1-8.76,0-2-.42-3.68-1.25-5.05-.83-1.37-2.23-2.56-4.19-3.57Z"/><path fill="#0e2841" d="M734.71,45.3h3.28c.19-4.57-.4-8.5-1.77-11.81-1.37-3.31-3.41-5.85-6.14-7.64-2.72-1.78-6.02-2.68-9.9-2.68s-6.99.84-9.76,2.52c-2.77,1.68-4.93,4.06-6.48,7.14-1.55,3.08-2.32,6.73-2.32,10.94s.79,7.54,2.35,10.54c1.57,3.01,3.76,5.35,6.58,7.03,2.82,1.68,6.12,2.52,9.9,2.52s7.11-.93,10.12-2.8c3.01-1.87,5.26-4.5,6.76-7.9l-6.1-2.1c-1.07,2.19-2.55,3.87-4.42,5.03-1.88,1.17-4.09,1.75-6.64,1.75-3.78,0-6.7-1.25-8.74-3.75-1.77-2.16-2.77-5.09-3.01-8.78h26.27ZM711.45,32.67c2.05-2.52,5.03-3.78,8.96-3.78,3.66,0,6.42,1.17,8.28,3.51,1.46,1.85,2.36,4.46,2.72,7.8h-22.83c.38-3.13,1.34-5.64,2.88-7.53Z"/><path fill="url(#lg-a)" d="M96.94,41.01c-.31-.67-.91-1.08-1.56-1.08h-13.37c-.21,0-.43.07-.65.18.08-.21.12-.41.12-.61V1.69c0-.93-.65-1.69-1.44-1.69-.48,0-.81.27-1.01.5l-30.2,35.92c-.29.34-.71.54-1.15.54h-30.57c-.13,0-.26.03-.4.08.15-.32.23-.62.23-.93v-16.13c0-1.18-.79-2.11-1.8-2.11-.61,0-1.03.35-1.27.64L.52,34.64c-.57.68-.68,1.66-.28,2.5.31.67.91,1.08,1.56,1.08h13.37c.21,0,.43-.07.65-.18-.08.21-.12.41-.12.61v37.82c0,.93.65,1.69,1.44,1.69.48,0,.81-.27,1.01-.5l30.2-35.92c.29-.34.71-.54,1.15-.54h30.57c.13,0,.26-.03.4-.08-.15.32-.23.62-.23.94v16.13c0,1.18.79,2.11,1.8,2.11.61,0,1.03-.35,1.27-.64l13.37-16.13c.57-.68.68-1.66.28-2.5Z"/></svg></a>
+      <nav aria-label="Pulse Check steps">
+        <ol class="pp-stepper">
+          <li><button class="pp-step-btn" data-step="verify" aria-current="step" onclick="showStep('verify')"><span class="pp-step-dot">1</span>Verify</button></li>
+          <li><button class="pp-step-btn" data-step="scan" onclick="showStep('scan')"><span class="pp-step-dot">2</span>Scan</button></li>
+          <li><button class="pp-step-btn" data-step="systems" onclick="showStep('systems')"><span class="pp-step-dot">3a</span>Systems found</button></li>
+          <li><button class="pp-step-btn" data-step="facts" onclick="showStep('facts')"><span class="pp-step-dot">3b</span>Company facts</button></li>
+          <li><button class="pp-step-btn" data-step="questions" onclick="showStep('questions')"><span class="pp-step-dot">4</span>Pulse check</button></li>
+          <li><button class="pp-step-btn" data-step="results" onclick="showStep('results')"><span class="pp-step-dot">5</span>Your results</button></li>
+        </ol>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pp-main">
+    <!-- STEP 1: VERIFY / LANDING -->
+    <section id="view-verify" class="pp-view is-active" aria-labelledby="h-verify">
+      <div class="pp-split">
+        <aside class="pp-navy-rail">
+          <div>
+            <p class="pp-eyebrow pp-eyebrow-dark">The Pulse Check</p>
+            <h1 id="h-verify" class="pp-display pp-display-dark">You’re investing in AI. Do you know how it’s performing?</h1>
+            <p class="pp-lead pp-lead-dark">Answer 15 short questions about how your company runs AI and see your baseline against a 4.0 target.</p>
+          </div>
+          <ol class="pp-rail-list">
+            <li class="pp-rail-item"><span class="pp-rail-num">1</span><div><strong>Public domain scan</strong>We read only what is already public about your work email domain.</div></li>
+            <li class="pp-rail-item"><span class="pp-rail-num">2</span><div><strong>Quick fact check</strong>Confirm the systems and company profile we found, and add anything missing.</div></li>
+            <li class="pp-rail-item"><span class="pp-rail-num">3</span><div><strong>Executive baseline report</strong>Score across four dimensions and get three concrete moves to lift performance.</div></li>
+          </ol>
+          <div class="pp-rail-foot">
+            <span>🔒</span>
+            <span>Company owners and investors may see company-level results. They never see who answered or any individual answer.</span>
+          </div>
+        </aside>
+
+        <div class="pp-card" style="display:flex;flex-direction:column;justify-content:center;">
+          <p class="pp-eyebrow">Step 1 · Work Email</p>
+          <h2 class="pp-h2">Start with your work email.</h2>
+          <p class="pp-lead" style="margin-bottom:26px;">About ten minutes. Your progress saves automatically so you can stop and come back.</p>
+
+          <form onsubmit="showStep('scan');return false;">
+            <div class="pp-field">
+              <label class="pp-label" for="pulse-email">Work email</label>
+              <input id="pulse-email" class="pp-input" type="email" placeholder="alex@acme.com" value="alex@stripe.com" />
+            </div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:8px;">
+              <button type="submit" class="pp-btn pp-btn-primary">Get a pulse check →</button>
+              <span style="font-size:13px;color:var(--pp-ink-muted);">We’ll send a 6-digit code to verify.</span>
+            </div>
+          </form>
+
+          <div style="margin-top:28px;padding-top:20px;border-top:1px solid var(--pp-border);font-size:13px;color:var(--pp-ink-muted);display:grid;gap:6px;">
+            <div>We look only at public records for the domain in your email. We never email anyone else at your company.</div>
+            <div>We may email you about your results. Read our <a href="#privacy" style="color:#005A9E;font-weight:600;">privacy policy</a>.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: LIVE 6-CHECK SCAN -->
+    <section id="view-scan" class="pp-view" aria-labelledby="h-scan">
+      <div class="pp-split">
+        <aside class="pp-navy-rail">
+          <div>
+            <p class="pp-eyebrow pp-eyebrow-dark">Getting to know your company</p>
+            <h1 id="h-scan" class="pp-display pp-display-dark">We’re building your first picture.</h1>
+            <p class="pp-lead pp-lead-dark">Scanning public signals for <strong style="color:#FFF;">stripe.com</strong>. This takes about half a minute.</p>
+          </div>
+          <div style="background:rgba(255,255,255,0.06);border:1px solid var(--pp-border-dark);border-radius:14px;padding:18px;position:relative;z-index:1;">
+            <div style="font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:#7CC8F8;font-weight:700;margin-bottom:6px;">Why we scan first</div>
+            <div style="font-size:13.5px;color:var(--pp-ink-on-dark-muted);">Detecting your public cloud, identity, and AI footprint lets us tailor your baseline report to the tools your teams already run.</div>
+          </div>
+          <div class="pp-rail-foot">
+            <span>Next:</span>
+            <span>You’ll verify what we found and fill in anything we couldn’t see.</span>
+          </div>
+        </aside>
+
+        <div class="pp-card">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;">
+            <span style="font-size:14px;font-weight:700;color:var(--pp-ink);">3 of 6 checks complete</span>
+            <span class="pp-badge pp-badge-blue">stripe.com</span>
+          </div>
+          <div class="pp-progress-bar" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">
+            <div class="pp-progress-fill" style="width:50%;"></div>
+          </div>
+
+          <div class="pp-scan-list">
+            <div class="pp-scan-row">
+              <span class="pp-scan-icon done">✓</span>
+              <div><strong style="display:block;font-size:14px;">Finding your company</strong><span style="font-size:13px;color:var(--pp-ink-muted);">Who you are and where you operate</span></div>
+              <span class="pp-badge pp-badge-muted">Done</span>
+            </div>
+            <div class="pp-scan-row">
+              <span class="pp-scan-icon done">✓</span>
+              <div><strong style="display:block;font-size:14px;">How your people sign in</strong><span style="font-size:13px;color:var(--pp-ink-muted);">The identity systems your team uses every day</span></div>
+              <span class="pp-badge pp-badge-muted">Done</span>
+            </div>
+            <div class="pp-scan-row">
+              <span class="pp-scan-icon done">✓</span>
+              <div><strong style="display:block;font-size:14px;">Your business systems</strong><span style="font-size:13px;color:var(--pp-ink-muted);">Sales, finance, people and operations</span></div>
+              <span class="pp-badge pp-badge-muted">Done</span>
+            </div>
+            <div class="pp-scan-row is-active">
+              <span class="pp-scan-icon active">•••</span>
+              <div><strong style="display:block;font-size:14px;">Where you run</strong><span style="font-size:13px;color:var(--pp-ink-muted);">The platforms behind your public presence</span></div>
+              <span class="pp-badge pp-badge-blue">Checking</span>
+            </div>
+            <div class="pp-scan-row">
+              <span class="pp-scan-icon pending"></span>
+              <div><strong style="display:block;font-size:14px;color:var(--pp-ink-muted);">AI in use</strong><span style="font-size:13px;color:var(--pp-ink-muted);">Assistants and model providers</span></div>
+              <span style="font-size:12px;color:var(--pp-ink-muted);">Queued</span>
+            </div>
+            <div class="pp-scan-row">
+              <span class="pp-scan-icon pending"></span>
+              <div><strong style="display:block;font-size:14px;color:var(--pp-ink-muted);">Putting it together</strong><span style="font-size:13px;color:var(--pp-ink-muted);">Matching what we found to companies like you</span></div>
+              <span style="font-size:12px;color:var(--pp-ink-muted);">Queued</span>
+            </div>
+          </div>
+
+          <div style="margin-top:22px;display:flex;justify-content:flex-end;">
+            <button class="pp-btn pp-btn-primary" onclick="showStep('systems')">Preview completed scan →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3A: WHAT WE FOUND (1:1 Staging Screen — Grouped Systems) -->
+    <section id="view-systems" class="pp-view" aria-labelledby="h-systems">
+      <div class="pp-split">
+        <aside class="pp-navy-rail">
+          <div>
+            <p class="pp-eyebrow pp-eyebrow-dark">What we found</p>
+            <h1 id="h-systems" class="pp-display pp-display-dark">Here’s what we found about your company.</h1>
+            <p class="pp-lead pp-lead-dark"><strong style="color:#FFF;">Financial services · South San Francisco, US · 5,000+ people</strong></p>
+          </div>
+          <div style="display:grid;gap:10px;position:relative;z-index:1;">
+            <div style="display:flex;justify-content:space-between;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid var(--pp-border-dark);font-size:13.5px;">
+              <span style="color:var(--pp-ink-on-dark-muted);">Domain scanned</span><strong style="color:#FFF;">stripe.com</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid var(--pp-border-dark);font-size:13.5px;">
+              <span style="color:var(--pp-ink-on-dark-muted);">Systems detected</span><strong style="color:#FFF;">13 across 6 areas</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid var(--pp-border-dark);font-size:13.5px;">
+              <span style="color:var(--pp-ink-on-dark-muted);">Public AI tools</span><strong style="color:#FF8562;">3 detected</strong>
+            </div>
+          </div>
+          <div class="pp-rail-foot">
+            <span>Next:</span>
+            <span>Check the 6 public company facts we found and add anything we missed.</span>
+          </div>
+        </aside>
+
+        <div class="pp-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+            <div>
+              <p class="pp-eyebrow" style="margin-bottom:2px;">Detected footprint</p>
+              <h2 class="pp-h2" style="font-size:28px;margin:0;">13 systems across 6 parts of your business.</h2>
+            </div>
+            <span class="pp-badge pp-badge-blue">Public signals</span>
+          </div>
+
+          <div class="pp-sys-groups">
+            <div class="pp-sys-group">
+              <div class="pp-sys-group-title">AI &amp; Model Providers</div>
+              <div class="pp-chip-wrap">
+                <span class="pp-sys-chip is-ai"><span class="pp-sys-logo" style="background:#F3F2EE;"><svg fill="#191919" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="14" height="14" aria-hidden="true"><path d="M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z"/></svg></span><span>Anthropic</span></span>
+                <span class="pp-sys-chip is-ai"><span class="pp-sys-logo" style="background:#E8F7F2;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="#10A37F" d="M22.282 9.821a6 6 0 0 0-.516-4.91a6.05 6.05 0 0 0-6.51-2.9A6.065 6.065 0 0 0 4.981 4.18a6 6 0 0 0-3.998 2.9a6.05 6.05 0 0 0 .743 7.097a5.98 5.98 0 0 0 .51 4.911a6.05 6.05 0 0 0 6.515 2.9A6 6 0 0 0 13.26 24a6.06 6.06 0 0 0 5.772-4.206a6 6 0 0 0 3.997-2.9a6.06 6.06 0 0 0-.747-7.073M13.26 22.43a4.48 4.48 0 0 1-2.876-1.04l.141-.081l4.779-2.758a.8.8 0 0 0 .392-.681v-6.737l2.02 1.168a.07.07 0 0 1 .038.052v5.583a4.504 4.504 0 0 1-4.494 4.494M3.6 18.304a4.47 4.47 0 0 1-.535-3.014l.142.085l4.783 2.759a.77.77 0 0 0 .78 0l5.843-3.369v2.332a.08.08 0 0 1-.033.062L9.74 19.95a4.5 4.5 0 0 1-6.14-1.646M2.34 7.896a4.5 4.5 0 0 1 2.366-1.973V11.6a.77.77 0 0 0 .388.677l5.815 3.354l-2.02 1.168a.08.08 0 0 1-.071 0l-4.83-2.786A4.504 4.504 0 0 1 2.34 7.872zm16.597 3.855l-5.833-3.387L15.119 7.2a.08.08 0 0 1 .071 0l4.83 2.791a4.494 4.494 0 0 1-.676 8.105v-5.678a.79.79 0 0 0-.407-.667m2.01-3.023l-.141-.085l-4.774-2.782a.78.78 0 0 0-.785 0L9.409 9.23V6.897a.07.07 0 0 1 .028-.061l4.83-2.787a4.5 4.5 0 0 1 6.68 4.66zm-12.64 4.135l-2.02-1.164a.08.08 0 0 1-.038-.057V6.075a4.5 4.5 0 0 1 7.375-3.453l-.142.08L8.704 5.46a.8.8 0 0 0-.393.681zm1.097-2.365l2.602-1.5l2.607 1.5v2.999l-2.597 1.5l-2.607-1.5Z"/></svg></span><span>OpenAI</span></span>
+                <span class="pp-sys-chip is-ai"><span class="pp-sys-logo" style="background:#EDF2F7;"><svg fill="#0E2841" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="14" height="14" aria-hidden="true"><path d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23"/></svg></span><span>Cursor</span></span>
+              </div>
+            </div>
+            <div class="pp-sys-group">
+              <div class="pp-sys-group-title">Identity &amp; Workspace</div>
+              <div class="pp-chip-wrap">
+                <span class="pp-sys-chip"><span class="pp-sys-logo" style="background:#EEF4FD;"><svg fill="#4285F4" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="14" height="14" aria-hidden="true"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg></span><span>Google Workspace</span></span>
+                <span class="pp-sys-chip"><span class="pp-sys-logo" style="background:#F2ECFF;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="#4C00FF" d="M9.517 3.31h4.966v6.621h3.31L12 16.552L6.207 9.931h3.31zM0 19.034h24v1.655H0z"/></svg></span><span>DocuSign</span></span>
+              </div>
+            </div>
+            <div class="pp-sys-group">
+              <div class="pp-sys-group-title">Sales &amp; Marketing</div>
+              <div class="pp-chip-wrap">
+                <span class="pp-sys-chip"><span class="pp-sys-logo" style="background:#E7F6FD;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 180" width="14" height="14" aria-hidden="true"><path fill="#00a1e0" d="M106.553 19.651c8.248-8.594 19.731-13.924 32.43-13.924c16.883 0 31.612 9.414 39.455 23.389a54.5 54.5 0 0 1 22.3-4.74c30.449 0 55.134 24.9 55.134 55.615c0 30.719-24.685 55.62-55.134 55.62a54.7 54.7 0 0 1-10.86-1.083c-6.908 12.321-20.07 20.645-35.178 20.645a40.1 40.1 0 0 1-17.632-4.058c-7.002 16.47-23.316 28.019-42.33 28.019c-19.8 0-36.674-12.529-43.152-30.1c-2.83.602-5.763.915-8.772.915c-23.574 0-42.686-19.308-42.686-43.13a43.2 43.2 0 0 1 21.345-37.36a49.4 49.4 0 0 1-4.088-19.727C17.385 22.336 39.626.128 67.06.128c16.106 0 30.42 7.658 39.494 19.523"/><path fill="#fff" d="M37.17 92.956c-.16.419.058.506.11.58c.48.349.968.6 1.46.88c2.609 1.385 5.071 1.79 7.647 1.79c5.246 0 8.503-2.79 8.503-7.283v-.087c0-4.153-3.676-5.662-7.126-6.75l-.448-.147c-2.601-.845-4.845-1.573-4.845-3.286v-.09c0-1.465 1.311-2.544 3.344-2.544c2.259 0 4.94.75 6.667 1.705c0 0 .506.328.692-.164c.102-.262.976-2.615 1.068-2.87c.098-.277-.077-.481-.255-.59c-1.971-1.2-4.696-2.019-7.516-2.019l-.525.004c-4.801 0-8.153 2.9-8.153 7.057v.087c0 4.383 3.698 5.803 7.162 6.794l.558.172c2.524.775 4.7 1.442 4.7 3.22v.087c0 1.625-1.414 2.835-3.695 2.835c-.885 0-3.708-.018-6.758-1.946c-.368-.215-.583-.371-.867-.542c-.15-.095-.524-.26-.688.236zm76.8 0c-.16.419.058.506.11.58c.48.349.968.6 1.46.88c2.608 1.385 5.071 1.79 7.647 1.79c5.246 0 8.503-2.79 8.503-7.283v-.087c0-4.153-3.676-5.662-7.126-6.75l-.448-.147c-2.601-.845-4.846-1.573-4.846-3.286v-.09c0-1.465 1.312-2.544 3.345-2.544c2.259 0 4.94.75 6.667 1.705c0 0 .506.328.692-.164c.102-.262.976-2.615 1.067-2.87c.099-.277-.076-.481-.255-.59c-1.97-1.2-4.696-2.019-7.515-2.019l-.525.004c-4.802 0-8.153 2.9-8.153 7.057v.087c0 4.383 3.697 5.803 7.162 6.794l.557.172c2.525.775 4.704 1.442 4.704 3.22v.087c0 1.625-1.418 2.835-3.698 2.835a12.4 12.4 0 0 1-6.758-1.946c-.368-.215-.587-.364-.863-.542c-.095-.062-.54-.234-.693.236zm52.429-8.799c0 2.54-.474 4.54-1.406 5.953c-.922 1.4-2.317 2.08-4.263 2.08c-1.949 0-3.337-.677-4.244-2.08c-.918-1.41-1.384-3.413-1.384-5.953c0-2.535.466-4.532 1.384-5.93c.907-1.385 2.295-2.059 4.244-2.059c1.946 0 3.34.674 4.266 2.058c.93 1.4 1.403 3.396 1.403 5.931m4.379-4.707c-.43-1.453-1.1-2.735-1.993-3.803c-.893-1.071-2.022-1.93-3.363-2.557c-1.337-.623-2.918-.94-4.692-.94c-1.778 0-3.359.317-4.696.94c-1.34.626-2.47 1.486-3.366 2.557c-.889 1.071-1.56 2.354-1.993 3.803c-.426 1.447-.64 3.028-.64 4.707c0 1.68.214 3.265.64 4.707c.434 1.45 1.1 2.732 1.997 3.804a9.4 9.4 0 0 0 3.362 2.535c1.34.609 2.918.918 4.696.918c1.774 0 3.352-.31 4.692-.918a9.4 9.4 0 0 0 3.363-2.535c.893-1.068 1.563-2.35 1.993-3.804c.43-1.446.645-3.03.645-4.707c0-1.675-.215-3.26-.645-4.707m35.959 12.063c-.145-.426-.557-.266-.557-.266c-.637.244-1.315.47-2.036.583a16 16 0 0 1-2.401.171c-2.12 0-3.804-.63-5.01-1.876c-1.209-1.246-1.887-3.26-1.88-5.986c.008-2.48.606-4.346 1.68-5.767c1.068-1.413 2.692-2.138 4.86-2.138c1.807 0 3.184.207 4.627.663c0 0 .346.15.51-.303c.382-1.063.667-1.825 1.075-2.994c.116-.332-.168-.474-.27-.514c-.568-.222-1.909-.583-2.922-.736c-.947-.145-2.054-.222-3.286-.222c-1.84 0-3.479.313-4.882.94c-1.399.623-2.586 1.483-3.526 2.554s-1.654 2.353-2.131 3.803c-.474 1.446-.714 3.035-.714 4.714c0 3.632.98 6.569 2.914 8.718c1.938 2.157 4.85 3.253 8.645 3.253c2.244 0 4.547-.455 6.2-1.107c0 0 .318-.153.18-.521zm7.663-9.788c.207-1.41.597-2.583 1.198-3.497c.907-1.388 2.291-2.15 4.237-2.15c1.945 0 3.231.765 4.153 2.15c.612.914.878 2.138.983 3.497zm14.743-3.1c-.372-1.403-1.294-2.82-1.898-3.468c-.955-1.028-1.887-1.746-2.813-2.146a10.8 10.8 0 0 0-4.248-.86c-1.85 0-3.53.31-4.892.95c-1.366.642-2.514 1.516-3.414 2.606c-.9 1.085-1.577 2.379-2.007 3.847c-.434 1.46-.652 3.053-.652 4.732c0 1.709.226 3.3.674 4.732c.451 1.443 1.173 2.715 2.15 3.767c.972 1.06 2.225 1.891 3.726 2.47c1.49.576 3.3.875 5.38.871c4.281-.015 6.537-.969 7.465-1.483c.164-.09.321-.251.124-.71l-.969-2.714c-.145-.405-.557-.255-.557-.255c-1.06.393-2.568 1.1-6.084 1.093c-2.299-.004-4.004-.682-5.071-1.742c-1.097-1.085-1.632-2.68-1.727-4.932l14.824.014s.39-.007.43-.386c.014-.16.51-3.046-.441-6.386m-133.46 3.1c.211-1.41.597-2.583 1.199-3.497c.907-1.388 2.291-2.15 4.236-2.15c1.946 0 3.232.765 4.157 2.15c.609.914.875 2.138.98 3.497zm14.74-3.1c-.372-1.403-1.29-2.82-1.895-3.468c-.954-1.028-1.887-1.746-2.812-2.146a10.8 10.8 0 0 0-4.248-.86c-1.847 0-3.53.31-4.892.95c-1.367.642-2.514 1.516-3.414 2.606c-.9 1.085-1.577 2.379-2.007 3.847c-.43 1.46-.652 3.053-.652 4.732c0 1.709.225 3.3.674 4.732c.451 1.443 1.173 2.715 2.149 3.767c.973 1.06 2.226 1.891 3.727 2.47c1.49.576 3.3.875 5.38.871c4.281-.015 6.536-.969 7.465-1.483c.164-.09.32-.251.124-.71l-.965-2.714c-.15-.405-.561-.255-.561-.255c-1.06.393-2.565 1.1-6.088 1.093c-2.295-.004-4-.682-5.067-1.742c-1.097-1.085-1.633-2.68-1.727-4.932l14.823.014s.39-.007.43-.386c.015-.16.51-3.046-.444-6.386M63.642 91.431c-.58-.462-.66-.579-.856-.878c-.292-.455-.441-1.104-.441-1.927c0-1.304.43-2.24 1.322-2.87c-.01.003 1.275-1.112 4.3-1.072c2.123.03 4.021.343 4.021.343v6.74h.004s-1.884.404-4.004.531c-3.017.182-4.357-.87-4.346-.867m5.898-10.415c-.601-.044-1.38-.07-2.313-.07c-1.272 0-2.5.16-3.65.47a9.5 9.5 0 0 0-3.097 1.436a7.15 7.15 0 0 0-2.15 2.444c-.524.977-.79 2.128-.79 3.417c0 1.312.225 2.452.677 3.385a6.1 6.1 0 0 0 1.935 2.317c.823.601 1.84 1.042 3.02 1.308c1.162.266 2.48.4 3.923.4c1.52 0 3.035-.123 4.503-.375a94 94 0 0 0 3.734-.721c.492-.117 1.039-.266 1.039-.266c.368-.091.338-.485.338-.485l-.007-13.555c0-2.973-.794-5.177-2.357-6.543c-1.555-1.363-3.847-2.051-6.809-2.051c-1.11 0-2.9.153-3.97.368c0 0-3.24.626-4.573 1.668c0 0-.291.182-.131.59l1.05 2.82c.13.364.484.24.484.24s.113-.043.244-.12c2.852-1.552 6.459-1.504 6.459-1.504c1.603 0 2.834.32 3.665.958c.809.619 1.22 1.555 1.22 3.53v.626c-1.275-.182-2.444-.287-2.444-.287m119.56-7.639a.4.4 0 0 0-.223-.532c-.251-.098-1.512-.364-2.485-.426c-1.861-.113-2.896.2-3.821.616c-.918.415-1.938 1.085-2.507 1.847v-1.804c0-.251-.178-.451-.426-.451h-3.8c-.247 0-.426.2-.426.451v22.11c0 .248.204.452.452.452h3.894a.45.45 0 0 0 .448-.452V84.142c0-1.482.164-2.962.492-3.89c.32-.919.758-1.654 1.297-2.183a4.55 4.55 0 0 1 1.833-1.1c.688-.211 1.45-.28 1.989-.28c.776 0 1.628.2 1.628.2c.284.033.445-.142.54-.4c.254-.678.976-2.708 1.114-3.112"/><path fill="#fff" d="M152.544 63.13a13 13 0 0 0-1.465-.35a11.6 11.6 0 0 0-2.014-.152c-2.682 0-4.795.757-6.277 2.251c-1.476 1.486-2.478 3.749-2.98 6.725l-.183 1.002h-3.366s-.408-.015-.495.43l-.55 3.086c-.04.291.087.477.48.477h3.276l-3.323 18.55c-.258 1.494-.557 2.722-.889 3.654c-.324.918-.64 1.607-1.034 2.11c-.38.48-.736.838-1.356 1.045c-.51.172-1.1.252-1.745.252c-.357 0-.834-.059-1.187-.131a3.5 3.5 0 0 1-.802-.26s-.382-.145-.535.238c-.12.317-.995 2.717-1.1 3.013c-.102.295.043.524.229.593c.437.153.761.255 1.355.397c.824.194 1.52.204 2.172.204c1.362 0 2.608-.193 3.639-.564c1.035-.375 1.938-1.028 2.74-1.91c.863-.954 1.406-1.952 1.923-3.318c.514-1.348.955-3.024 1.304-4.976l3.341-18.897h4.882s.411.014.495-.434l.554-3.082c.036-.295-.087-.477-.485-.477h-4.74c.026-.106.241-1.774.784-3.344c.233-.667.67-1.21 1.038-1.581a3.1 3.1 0 0 1 1.243-.773c.47-.153 1.005-.226 1.592-.226c.444 0 .885.051 1.216.12c.46.099.638.15.758.186c.485.146.55.004.645-.23l1.133-3.11c.117-.335-.171-.478-.273-.518M86.322 95.19c0 .247-.179.448-.426.448h-3.931c-.248 0-.423-.2-.423-.448V63.553c0-.247.175-.448.423-.448h3.93c.248 0 .427.2.427.448z"/></svg></span><span>Salesforce</span></span>
+                <span class="pp-sys-chip"><span class="pp-sys-logo" style="background:#E8F7EF;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#00A859"/><text x="12" y="16" text-anchor="middle" fill="#FFFFFF" font-family="Manrope,sans-serif" font-size="11" font-weight="800">LR</text></svg></span><span>LiveRamp</span></span>
+                <span class="pp-sys-chip"><span class="pp-sys-logo" style="background:#EAF2FE;"><svg fill="#0467DF" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="14" height="14" aria-hidden="true"><path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"/></svg></span><span>Meta</span></span>
+              </div>
+            </div>
+            <div class="pp-sys-group">
+              <div class="pp-sys-group-title">Engineering &amp; Product</div>
+              <div class="pp-chip-wrap">
+                <span class="pp-sys-chip"><span class="pp-sys-logo" style="background:#E9F1FC;"><svg fill="#0052CC" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="14" height="14" aria-hidden="true"><path d="M7.12 11.084a.683.683 0 00-1.16.126L.075 22.974a.703.703 0 00.63 1.018h8.19a.678.678 0 00.63-.39c1.767-3.65.696-9.203-2.406-12.52zM11.434.386a15.515 15.515 0 00-.906 15.317l3.95 7.9a.703.703 0 00.628.388h8.19a.703.703 0 00.63-1.017L12.63.38a.664.664 0 00-1.196.006z"/></svg></span><span>Atlassian</span></span>
+                <span class="pp-sys-chip"><span class="pp-sys-logo" style="background:#EFEFFD;"><svg fill="#5E6AD2" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="14" height="14" aria-hidden="true"><path d="M2.886 4.18A11.982 11.982 0 0 1 11.99 0C18.624 0 24 5.376 24 12.009c0 3.64-1.62 6.903-4.18 9.105L2.887 4.18ZM1.817 5.626l16.556 16.556c-.524.33-1.075.62-1.65.866L.951 7.277c.247-.575.537-1.126.866-1.65ZM.322 9.163l14.515 14.515c-.71.172-1.443.282-2.195.322L0 11.358a12 12 0 0 1 .322-2.195Zm-.17 4.862 9.823 9.824a12.02 12.02 0 0 1-9.824-9.824Z"/></svg></span><span>Linear</span></span>
+                <span class="pp-sys-chip"><span class="pp-sys-logo" style="background:#FFF0EB;"><svg fill="#FF6C37" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="14" height="14" aria-hidden="true"><path d="M13.527.099C6.955-.744.942 3.9.099 10.473c-.843 6.572 3.8 12.584 10.373 13.428 6.573.843 12.587-3.801 13.428-10.374C24.744 6.955 20.101.943 13.527.099zm2.471 7.485a.855.855 0 0 0-.593.25l-4.453 4.453-.307-.307-.643-.643c4.389-4.376 5.18-4.418 5.996-3.753zm-4.863 4.861l4.44-4.44a.62.62 0 1 1 .847.903l-4.699 4.125-.588-.588zm.33.694l-1.1.238a.06.06 0 0 1-.067-.032.06.06 0 0 1 .01-.073l.645-.645.512.512zm-2.803-.459l1.172-1.172.879.878-1.979.426a.074.074 0 0 1-.085-.039.072.072 0 0 1 .013-.093zm-3.646 6.058a.076.076 0 0 1-.069-.083.077.077 0 0 1 .022-.046h.002l.946-.946 1.222 1.222-2.123-.147zm2.425-1.256a.228.228 0 0 0-.117.256l.203.865a.125.125 0 0 1-.211.117h-.003l-.934-.934-.294-.295 3.762-3.758 1.82-.393.874.874c-1.255 1.102-2.971 2.201-5.1 3.268zm5.279-3.428h-.002l-.839-.839 4.699-4.125a.952.952 0 0 0 .119-.127c-.148 1.345-2.029 3.245-3.977 5.091zm3.657-6.46l-.003-.002a1.822 1.822 0 0 1 2.459-2.684l-1.61 1.613a.119.119 0 0 0 0 .169l1.247 1.247a1.817 1.817 0 0 1-2.093-.343zm2.578 0a1.714 1.714 0 0 1-.271.218h-.001l-1.207-1.207 1.533-1.533c.661.72.637 1.832-.054 2.522zM18.855 6.05a.143.143 0 0 0-.053.157.416.416 0 0 1-.053.45.14.14 0 0 0 .023.197.141.141 0 0 0 .084.03.14.14 0 0 0 .106-.05.691.691 0 0 0 .087-.751.138.138 0 0 0-.194-.033z"/></svg></span><span>Postman</span></span>
+              </div>
+            </div>
+            <div class="pp-sys-group">
+              <div class="pp-sys-group-title">Finance &amp; Payments</div>
+              <div class="pp-chip-wrap">
+                <span class="pp-sys-chip"><span class="pp-sys-logo" style="background:#EFEFFE;"><svg fill="#635BFF" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="14" height="14" aria-hidden="true"><path d="M13.976 9.15c-2.172-.806-3.356-1.426-3.356-2.409 0-.831.683-1.305 1.901-1.305 2.227 0 4.515.858 6.09 1.631l.89-5.494C18.252.975 15.697 0 12.165 0 9.667 0 7.589.654 6.104 1.872 4.56 3.147 3.757 4.992 3.757 7.218c0 4.039 2.467 5.76 6.476 7.219 2.585.92 3.445 1.574 3.445 2.583 0 .98-.84 1.545-2.354 1.545-1.875 0-4.965-.921-6.99-2.109l-.9 5.555C5.175 22.99 8.385 24 11.714 24c2.641 0 4.843-.624 6.328-1.813 1.664-1.305 2.525-3.236 2.525-5.732 0-4.128-2.524-5.851-6.594-7.305h.003z"/></svg></span><span>Stripe</span></span>
+              </div>
+            </div>
+            <div class="pp-sys-group">
+              <div class="pp-sys-group-title">Design &amp; Content</div>
+              <div class="pp-chip-wrap">
+                <span class="pp-sys-chip"><span class="pp-sys-logo" style="background:#E6F9FA;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="#00C4CC" d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12s12-5.373 12-12S18.627 0 12 0M6.962 7.68c.754 0 1.337.549 1.405 1.2c.069.583-.171 1.097-.822 1.406c-.343.171-.48.172-.549.069c-.034-.069 0-.137.069-.206c.617-.514.617-.926.548-1.508c-.034-.378-.308-.618-.583-.618c-1.2 0-2.914 2.674-2.674 4.629c.103.754.549 1.646 1.509 1.646c.308 0 .65-.103.96-.24c.5-.264.799-.47 1.097-.8c-.073-.885.704-2.046 1.851-2.046c.515 0 .926.205.96.583c.068.514-.377.582-.514.582s-.378-.034-.378-.17c-.034-.138.309-.07.275-.378c-.035-.206-.24-.274-.446-.274c-.72 0-1.131.994-1.029 1.611c.035.275.172.549.447.549c.205 0 .514-.31.617-.755c.068-.308.343-.514.583-.514c.102 0 .17.034.205.171v.138c-.034.137-.137.548-.102.651c0 .069.034.171.17.171c.092 0 .436-.18.777-.459c.117-.59.253-1.298.253-1.357c.034-.24.137-.48.617-.48c.103 0 .171.034.205.171v.138l-.136.617c.445-.583 1.097-.994 1.508-.994c.172 0 .309.102.309.274c0 .103 0 .274-.069.446c-.137.377-.309.96-.412 1.474c0 .137.035.274.207.274s.685-.206 1.096-.754l.007-.004c-.002-.068-.007-.134-.007-.202c0-.411.035-.754.104-.994c.068-.274.411-.514.617-.514c.103 0 .205.069.205.171c0 .035 0 .103-.034.137c-.137.446-.24.857-.24 1.269c0 .24.034.582.102.788c0 .034.035.069.07.069c.068 0 .548-.445.89-1.028c-.308-.206-.48-.549-.48-.96c0-.72.446-1.097.858-1.097c.343 0 .617.24.617.72c0 .308-.103.65-.274.96h.102a.77.77 0 0 0 .584-.24a.3.3 0 0 1 .134-.117c.335-.425.83-.74 1.41-.74c.48 0 .924.205.959.582c.068.515-.378.618-.515.618l-.002-.002c-.138 0-.377-.035-.377-.172s.309-.068.274-.376c-.034-.206-.24-.275-.446-.275c-.686 0-1.13.891-1.028 1.611c.034.275.171.583.445.583c.206 0 .515-.308.652-.754c.068-.274.343-.514.583-.514c.103 0 .17.034.205.171c0 .069 0 .206-.137.652c-.17.308-.171.48-.137.617c.034.274.171.48.309.583c.034.034.068.102.068.102c0 .069-.034.138-.137.138c-.034 0-.068 0-.103-.035c-.514-.205-.72-.548-.789-.891c-.205.24-.445.377-.72.377c-.445 0-.89-.411-.96-.926a1.6 1.6 0 0 1 .075-.649c-.203.13-.422.203-.623.203h-.17c-.447.652-.927 1.098-1.27 1.303a.9.9 0 0 1-.377.104c-.068 0-.171-.035-.205-.104c-.095-.152-.156-.392-.193-.667c-.481.527-1.145.805-1.453.805c-.343 0-.548-.206-.582-.55v-.376c.102-.754.377-1.2.377-1.337a.074.074 0 0 0-.069-.07c-.24 0-1.028.824-1.166 1.373l-.103.445c-.068.309-.377.515-.582.515c-.103 0-.172-.035-.206-.172v-.137l.046-.233c-.435.31-.87.508-1.075.508c-.308 0-.48-.172-.514-.412c-.206.274-.445.412-.754.412c-.352 0-.696-.24-.862-.593c-.244.275-.523.553-.852.764c-.48.309-1.028.549-1.68.549c-.582 0-1.097-.309-1.371-.583c-.412-.377-.651-.96-.686-1.509c-.205-1.68.823-3.84 2.4-4.8c.378-.205.755-.343 1.132-.343m9.77 3.291c-.104 0-.172.172-.172.343c0 .274.137.583.309.755a1.7 1.7 0 0 0 .102-.583c0-.343-.137-.515-.24-.515z"/></svg></span><span>Canva</span></span>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:26px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+            <span style="font-size:13px;color:var(--pp-ink-muted);">Next, check the facts we found and add what we missed.</span>
+            <button class="pp-btn pp-btn-primary" onclick="showStep('facts')">Continue →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3B: BEFORE WE CONTINUE (1:1 Staging Screen — 6 Editable Public Facts) -->
+    <section id="view-facts" class="pp-view" aria-labelledby="h-facts">
+      <div class="pp-split">
+        <aside class="pp-navy-rail">
+          <div>
+            <p class="pp-eyebrow pp-eyebrow-dark">Before we continue</p>
+            <h1 id="h-facts" class="pp-display pp-display-dark">Let’s make sure we’ve got you right.</h1>
+            <p class="pp-lead pp-lead-dark">These are the public facts we’ll use. Fix anything that is wrong; the rest is accepted.</p>
+          </div>
+          <div style="display:grid;gap:10px;position:relative;z-index:1;">
+            <div style="display:flex;justify-content:space-between;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid var(--pp-border-dark);font-size:13.5px;">
+              <span style="color:var(--pp-ink-on-dark-muted);">Facts checked</span><strong style="color:#FFF;">6 public fields</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid var(--pp-border-dark);font-size:13.5px;">
+              <span style="color:var(--pp-ink-on-dark-muted);">Needs your input</span><strong style="color:#FF8562;">2 missing facts</strong>
+            </div>
+          </div>
+          <div class="pp-rail-foot">
+            <span>Why this matters:</span>
+            <span>Headcount and revenue bands calibrate peer benchmarks in your Baseline Report.</span>
+          </div>
+        </aside>
+
+        <div class="pp-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;">
+            <div>
+              <p class="pp-eyebrow" style="margin-bottom:2px;">Your company · 6 facts</p>
+              <h2 class="pp-h2" style="font-size:28px;margin:0;">Public profile</h2>
+            </div>
+            <span class="pp-badge pp-badge-orange"><span class="pp-signal-dot"></span>2 to add</span>
+          </div>
+
+          <div class="pp-fact-list">
+            <div class="pp-fact-row is-missing">
+              <div class="pp-fact-key">Company</div>
+              <div class="pp-fact-val is-empty">Not found — add it</div>
+              <button class="pp-btn pp-btn-secondary pp-btn-sm">Fix</button>
+            </div>
+            <div class="pp-fact-row">
+              <div class="pp-fact-key">Location</div>
+              <div class="pp-fact-val">South San Francisco, US</div>
+              <button class="pp-btn pp-btn-secondary pp-btn-sm">Fix</button>
+            </div>
+            <div class="pp-fact-row">
+              <div class="pp-fact-key">Industry</div>
+              <div class="pp-fact-val">Financial services</div>
+              <button class="pp-btn pp-btn-secondary pp-btn-sm">Fix</button>
+            </div>
+            <div class="pp-fact-row">
+              <div class="pp-fact-key">Headcount <span class="pp-badge pp-badge-muted">Our estimate</span></div>
+              <div class="pp-fact-val">5,000+</div>
+              <button class="pp-btn pp-btn-secondary pp-btn-sm">Fix</button>
+            </div>
+            <div class="pp-fact-row is-missing">
+              <div class="pp-fact-key">Revenue <span class="pp-badge pp-badge-muted">Our estimate</span></div>
+              <div class="pp-fact-val is-empty">Not found — add it</div>
+              <button class="pp-btn pp-btn-secondary pp-btn-sm">Fix</button>
+            </div>
+            <div class="pp-fact-row">
+              <div class="pp-fact-key">Ownership</div>
+              <div class="pp-fact-val">Private company</div>
+              <button class="pp-btn pp-btn-secondary pp-btn-sm">Fix</button>
+            </div>
+          </div>
+
+          <div style="margin-top:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+            <button class="pp-btn pp-btn-secondary" onclick="showStep('systems')">← Back to systems</button>
+            <button class="pp-btn pp-btn-primary" onclick="showStep('questions')">Looks right →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4: 15-QUESTION PULSE CHECK -->
+    <section id="view-questions" class="pp-view" aria-labelledby="h-questions">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:14px;">
+        <div>
+          <p class="pp-eyebrow">Pulse Check · 15 questions · 4 sections</p>
+          <h1 id="h-questions" class="pp-display" style="margin-bottom:6px;">How your company runs AI today.</h1>
+          <p class="pp-lead">Pick the stage that best matches reality—not where you plan to be next quarter.</p>
+        </div>
+        <button class="pp-btn pp-btn-primary" onclick="showStep('results')">View baseline results →</button>
+      </div>
+
+      <div class="pp-q-sticky">
+        <div class="pp-sec-tabs" role="tablist">
+          <button class="pp-sec-tab is-active" role="tab" aria-selected="true">A · Foundation (3/3)</button>
+          <button class="pp-sec-tab" role="tab" aria-selected="false">✓ B · Revenue growth</button>
+          <button class="pp-sec-tab" role="tab" aria-selected="false">✓ C · Margin expansion</button>
+          <button class="pp-sec-tab" role="tab" aria-selected="false">✓ D · Risk mitigation</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--pp-ink);">
+          <span>15 of 15 answered</span>
+          <div style="width:110px;height:6px;border-radius:999px;background:var(--pp-paper-inset);overflow:hidden;">
+            <div style="width:100%;height:100%;background:var(--pp-blue);"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question A1 -->
+      <article class="pp-q-card">
+        <div class="pp-q-head">
+          <span class="pp-q-code">A1</span>
+          <h2 class="pp-q-title">How is your AI plan set and funded?</h2>
+        </div>
+        <div class="pp-ladder">
+          <button class="pp-tier" onclick="selectTier(this)"><div class="pp-tier-top"><span class="pp-tier-num">STAGE 1</span><span class="pp-tier-check">✓</span></div><div class="pp-tier-name">No plan</div><div class="pp-tier-desc">People try AI on their own; there’s no company plan.</div></button>
+          <button class="pp-tier" onclick="selectTier(this)"><div class="pp-tier-top"><span class="pp-tier-num">STAGE 2</span><span class="pp-tier-check">✓</span></div><div class="pp-tier-name">Ideas only</div><div class="pp-tier-desc">We have a list of AI ideas, but no approved roadmap.</div></button>
+          <button class="pp-tier is-selected" onclick="selectTier(this)"><div class="pp-tier-top"><span class="pp-tier-num">STAGE 3</span><span class="pp-tier-check">✓</span></div><div class="pp-tier-name">Agreed roadmap</div><div class="pp-tier-desc">One approved plan names our AI priorities, projects, and owners.</div></button>
+          <button class="pp-tier" onclick="selectTier(this)"><div class="pp-tier-top"><span class="pp-tier-num">STAGE 4</span><span class="pp-tier-check">✓</span></div><div class="pp-tier-name">Funded with targets</div><div class="pp-tier-desc">Each AI project has a signed-off budget, targets, and tracked results.</div></button>
+          <button class="pp-tier" onclick="selectTier(this)"><div class="pp-tier-top"><span class="pp-tier-num">STAGE 5</span><span class="pp-tier-check">✓</span></div><div class="pp-tier-name">Budget follows results</div><div class="pp-tier-desc">Leadership reviews results on a schedule and moves budget to what works.</div></button>
+        </div>
+      </article>
+
+      <!-- Question A2 -->
+      <article class="pp-q-card">
+        <div class="pp-q-head">
+          <span class="pp-q-code">A2</span>
+          <h2 class="pp-q-title">Who owns AI decisions and budget?</h2>
+        </div>
+        <div class="pp-ladder">
+          <button class="pp-tier" onclick="selectTier(this)"><div class="pp-tier-top"><span class="pp-tier-num">STAGE 1</span><span class="pp-tier-check">✓</span></div><div class="pp-tier-name">No owner</div><div class="pp-tier-desc">Nobody is formally responsible for AI decisions or spend.</div></button>
+          <button class="pp-tier is-selected" onclick="selectTier(this)"><div class="pp-tier-top"><span class="pp-tier-num">STAGE 2</span><span class="pp-tier-check">✓</span></div><div class="pp-tier-name">Informal lead</div><div class="pp-tier-desc">Someone coordinates AI loosely, without formal authority or budget.</div></button>
+          <button class="pp-tier" onclick="selectTier(this)"><div class="pp-tier-top"><span class="pp-tier-num">STAGE 3</span><span class="pp-tier-check">✓</span></div><div class="pp-tier-name">Named executive</div><div class="pp-tier-desc">One executive formally owns AI, with clear authority and budget.</div></button>
+          <button class="pp-tier" onclick="selectTier(this)"><div class="pp-tier-top"><span class="pp-tier-num">STAGE 4</span><span class="pp-tier-check">✓</span></div><div class="pp-tier-name">Owners in every unit</div><div class="pp-tier-desc">Each business unit has an accountable AI owner, with clear escalation.</div></button>
+          <button class="pp-tier" onclick="selectTier(this)"><div class="pp-tier-top"><span class="pp-tier-num">STAGE 5</span><span class="pp-tier-check">✓</span></div><div class="pp-tier-name">Risk-based approval</div><div class="pp-tier-desc">Low-risk AI moves fast; high-stakes decisions go to executive review.</div></button>
+        </div>
+      </article>
+
+      <!-- Question A3 -->
+      <article class="pp-q-card">
+        <div class="pp-q-head">
+          <span class="pp-q-code">A3</span>
+          <h2 class="pp-q-title">How are your people trained to use AI?</h2>
+        </div>
+        <div class="pp-ladder">
+          <button class="pp-tier" onclick="selectTier(this)"><div class="pp-tier-top"><span class="pp-tier-num">STAGE 1</span><span class="pp-tier-check">✓</span></div><div class="pp-tier-name">No training</div><div class="pp-tier-desc">We don’t offer AI training; people figure it out on their own.</div></button>
+          <button class="pp-tier is-selected" onclick="selectTier(this)"><div class="pp-tier-top"><span class="pp-tier-num">STAGE 2</span><span class="pp-tier-check">✓</span></div><div class="pp-tier-name">One-off sessions</div><div class="pp-tier-desc">We’ve run a few talks or workshops, without tracking who attended.</div></button>
+          <button class="pp-tier" onclick="selectTier(this)"><div class="pp-tier-top"><span class="pp-tier-num">STAGE 3</span><span class="pp-tier-check">✓</span></div><div class="pp-tier-name">Role-based training</div><div class="pp-tier-desc">Teams get training built for their jobs, and we track completion.</div></button>
+          <button class="pp-tier" onclick="selectTier(this)"><div class="pp-tier-top"><span class="pp-tier-num">STAGE 4</span><span class="pp-tier-check">✓</span></div><div class="pp-tier-name">Tested on real work</div><div class="pp-tier-desc">Staff practice on real job tasks and prove they can use AI well.</div></button>
+          <button class="pp-tier" onclick="selectTier(this)"><div class="pp-tier-top"><span class="pp-tier-num">STAGE 5</span><span class="pp-tier-check">✓</span></div><div class="pp-tier-name">Targets skill gaps</div><div class="pp-tier-desc">We see where teams struggle and retrain on exactly those gaps.</div></button>
+        </div>
+      </article>
+    </section>
+
+    <!-- STEP 5: FULL BASELINE REPORT -->
+    <section id="view-results" class="pp-view" aria-labelledby="h-results">
+      <!-- Signature Dark Navy Hero + Luminous Radial Ring -->
+      <div class="pp-results-hero">
+        <div>
+          <p class="pp-eyebrow pp-eyebrow-dark">AI Performance Pulse · Baseline Report</p>
+          <h1 id="h-results" class="pp-display pp-display-dark">Shopify Inc. scores 2.2 against a 4.0 target.</h1>
+          <p class="pp-lead pp-lead-dark" style="max-width:580px;">You have a working base, but most of AI’s value can’t be shown yet. The biggest gap is in <strong style="color:#FFF;">revenue growth</strong>.</p>
+          <div class="pp-results-meta">
+            <span>12 December 2026</span>
+            <span>·</span>
+            <span>15 questions · 4 sections</span>
+            <span>·</span>
+            <span>shopify.com</span>
+          </div>
+        </div>
+
+        <div class="pp-ring-wrap">
+          <svg class="pp-ring-svg" viewBox="0 0 200 200" role="img" aria-label="Baseline score 2.2 out of 5.0 against a 4.0 target">
+            <defs>
+              <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38BDF8" />
+                <stop offset="55%" stop-color="#0070C0" />
+                <stop offset="100%" stop-color="#1994E6" />
+              </linearGradient>
+              <filter id="ringGlow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <circle cx="100" cy="100" r="78" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="10" />
+            <!-- 2.2 / 5.0 = 44% of circumference (490.09) -> 215.6 -->
+            <circle cx="100" cy="100" r="78" fill="none" stroke="url(#ringGrad)" stroke-width="10" stroke-linecap="round"
+              stroke-dasharray="215.6 490.1" transform="rotate(-90 100 100)" filter="url(#ringGlow)" />
+            <!-- 4.0 target tick at 80% (288 deg from top = 198 deg standard) -->
+            <line x1="25" y1="76" x2="39" y2="80" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" />
+            <text x="12" y="68" fill="#C9D8E8" font-size="11" font-weight="700" font-family="Manrope, sans-serif">4.0</text>
+            <text x="100" y="106" text-anchor="middle" fill="#FFFFFF" font-size="52" font-family="Instrument Serif, Georgia, serif">2.2</text>
+            <text x="100" y="128" text-anchor="middle" fill="#C9D8E8" font-size="11" font-weight="700" letter-spacing="1.6" font-family="Manrope, sans-serif">OF 5.0</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Executive Narrative -->
+      <div class="pp-card" style="margin-bottom:26px;border-left:4px solid var(--pp-blue);">
+        <p class="pp-eyebrow">What this means</p>
+        <h2 class="pp-h2">Good stories about AI, but no numbers behind them.</h2>
+        <p style="font-size:15.5px;color:var(--pp-ink-body);max-width:860px;margin:10px 0 14px;">
+          Revenue growth is the weakest section because sales and product share stories without numbers. At 2.2, effort is moving but the board cannot see what AI returns. Without a baseline, finance cannot separate AI gains from normal growth. The full assessment reads <strong>Okta</strong>, <strong>OpenAI</strong>, and <strong>Zendesk</strong> through read-only connections, plus <strong>DocuSign</strong> and <strong>Atlassian</strong> quarterly exports, to show real usage, spend, and delivery against revenue claims. First confirm which revenue measure sales and product will track before any AI change.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 12px;"><span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--pp-ink-muted);margin-right:4px;">Evidence sources:</span><span class="pp-sys-chip"><span class="pp-sys-logo" style="background:#E8F4FA;"><svg fill="#007DC1" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="14" height="14" aria-hidden="true"><path d="M12 0C5.389 0 0 5.35 0 12s5.35 12 12 12 12-5.35 12-12S18.611 0 12 0zm0 18c-3.325 0-6-2.675-6-6s2.675-6 6-6 6 2.675 6 6-2.675 6-6 6z"/></svg></span><span>Okta</span></span><span class="pp-sys-chip"><span class="pp-sys-logo" style="background:#E8F7F2;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="#10A37F" d="M22.282 9.821a6 6 0 0 0-.516-4.91a6.05 6.05 0 0 0-6.51-2.9A6.065 6.065 0 0 0 4.981 4.18a6 6 0 0 0-3.998 2.9a6.05 6.05 0 0 0 .743 7.097a5.98 5.98 0 0 0 .51 4.911a6.05 6.05 0 0 0 6.515 2.9A6 6 0 0 0 13.26 24a6.06 6.06 0 0 0 5.772-4.206a6 6 0 0 0 3.997-2.9a6.06 6.06 0 0 0-.747-7.073M13.26 22.43a4.48 4.48 0 0 1-2.876-1.04l.141-.081l4.779-2.758a.8.8 0 0 0 .392-.681v-6.737l2.02 1.168a.07.07 0 0 1 .038.052v5.583a4.504 4.504 0 0 1-4.494 4.494M3.6 18.304a4.47 4.47 0 0 1-.535-3.014l.142.085l4.783 2.759a.77.77 0 0 0 .78 0l5.843-3.369v2.332a.08.08 0 0 1-.033.062L9.74 19.95a4.5 4.5 0 0 1-6.14-1.646M2.34 7.896a4.5 4.5 0 0 1 2.366-1.973V11.6a.77.77 0 0 0 .388.677l5.815 3.354l-2.02 1.168a.08.08 0 0 1-.071 0l-4.83-2.786A4.504 4.504 0 0 1 2.34 7.872zm16.597 3.855l-5.833-3.387L15.119 7.2a.08.08 0 0 1 .071 0l4.83 2.791a4.494 4.494 0 0 1-.676 8.105v-5.678a.79.79 0 0 0-.407-.667m2.01-3.023l-.141-.085l-4.774-2.782a.78.78 0 0 0-.785 0L9.409 9.23V6.897a.07.07 0 0 1 .028-.061l4.83-2.787a4.5 4.5 0 0 1 6.68 4.66zm-12.64 4.135l-2.02-1.164a.08.08 0 0 1-.038-.057V6.075a4.5 4.5 0 0 1 7.375-3.453l-.142.08L8.704 5.46a.8.8 0 0 0-.393.681zm1.097-2.365l2.602-1.5l2.607 1.5v2.999l-2.597 1.5l-2.607-1.5Z"/></svg></span><span>OpenAI</span></span><span class="pp-sys-chip"><span class="pp-sys-logo" style="background:#E9F2F2;"><svg fill="#03363D" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="14" height="14" aria-hidden="true"><path d="M12.914 2.904V16.29L24 2.905H12.914zM0 2.906C0 5.966 2.483 8.45 5.543 8.45s5.542-2.484 5.543-5.544H0zm11.086 4.807L0 21.096h11.086V7.713zm7.37 7.84c-3.063 0-5.542 2.48-5.542 5.543H24c0-3.06-2.48-5.543-5.543-5.543z"/></svg></span><span>Zendesk</span></span><span class="pp-sys-chip"><span class="pp-sys-logo" style="background:#F2ECFF;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="#4C00FF" d="M9.517 3.31h4.966v6.621h3.31L12 16.552L6.207 9.931h3.31zM0 19.034h24v1.655H0z"/></svg></span><span>DocuSign</span></span><span class="pp-sys-chip"><span class="pp-sys-logo" style="background:#E9F1FC;"><svg fill="#0052CC" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="14" height="14" aria-hidden="true"><path d="M7.12 11.084a.683.683 0 00-1.16.126L.075 22.974a.703.703 0 00.63 1.018h8.19a.678.678 0 00.63-.39c1.767-3.65.696-9.203-2.406-12.52zM11.434.386a15.515 15.515 0 00-.906 15.317l3.95 7.9a.703.703 0 00.628.388h8.19a.703.703 0 00.63-1.017L12.63.38a.664.664 0 00-1.196.006z"/></svg></span><span>Atlassian</span></span></div>
+        <div style="font-size:12.5px;color:var(--pp-ink-muted);">Written automatically from your answers and the systems you confirmed.</div>
+      </div>
+
+      <!-- 4-Section KPI Strip -->
+      <div style="margin-bottom:32px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;">
+          <div>
+            <p class="pp-eyebrow" style="margin-bottom:4px;">By section</p>
+            <h2 class="pp-h2" style="margin:0;">Where you stand today.</h2>
+          </div>
+          <span style="font-size:13px;color:var(--pp-ink-muted);">Each bar runs to 5.0 · Vertical tick marks the <strong style="color:var(--pp-ink);">4.0 target</strong>.</span>
+        </div>
+
+        <div class="pp-kpi-grid">
+          <div class="pp-kpi-card">
+            <div>
+              <div style="font-size:14px;font-weight:700;color:var(--pp-ink);margin-bottom:4px;">Foundation</div>
+              <div style="font-size:13px;color:var(--pp-ink-muted);">Who owns AI, what the plan is, and whether people can use it.</div>
+            </div>
+            <div>
+              <div class="pp-kpi-score">2.3<span>of 5</span></div>
+              <div class="pp-bar-track" style="margin-top:10px;"><div class="pp-bar-fill" style="width:46%;"></div><div class="pp-bar-tick" title="4.0 target"></div></div>
+            </div>
+          </div>
+
+          <div class="pp-kpi-card is-weakest">
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
+                <span style="font-size:14px;font-weight:700;color:var(--pp-ink);">Revenue growth</span>
+                <span class="pp-badge pp-badge-orange"><span class="pp-signal-dot"></span>Lowest</span>
+              </div>
+              <div style="font-size:13px;color:var(--pp-ink-muted);">Where AI helps you win and keep customers.</div>
+            </div>
+            <div>
+              <div class="pp-kpi-score">2.0<span>of 5</span></div>
+              <div class="pp-bar-track" style="margin-top:10px;"><div class="pp-bar-fill" style="width:40%;"></div><div class="pp-bar-tick" title="4.0 target"></div></div>
+            </div>
+          </div>
+
+          <div class="pp-kpi-card">
+            <div>
+              <div style="font-size:14px;font-weight:700;color:var(--pp-ink);margin-bottom:4px;">Margin expansion</div>
+              <div style="font-size:13px;color:var(--pp-ink-muted);">Where AI takes cost and effort out of the work.</div>
+            </div>
+            <div>
+              <div class="pp-kpi-score">2.3<span>of 5</span></div>
+              <div class="pp-bar-track" style="margin-top:10px;"><div class="pp-bar-fill" style="width:46%;"></div><div class="pp-bar-tick" title="4.0 target"></div></div>
+            </div>
+          </div>
+
+          <div class="pp-kpi-card">
+            <div>
+              <div style="font-size:14px;font-weight:700;color:var(--pp-ink);margin-bottom:4px;">Risk mitigation</div>
+              <div style="font-size:13px;color:var(--pp-ink-muted);">What AI is in use, who checks it, and what it costs.</div>
+            </div>
+            <div>
+              <div class="pp-kpi-score">2.2<span>of 5</span></div>
+              <div class="pp-bar-track" style="margin-top:10px;"><div class="pp-bar-fill" style="width:44%;"></div><div class="pp-bar-tick" title="4.0 target"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Three Moves -->
+      <div>
+        <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px;">
+          <div>
+            <p class="pp-eyebrow" style="margin-bottom:4px;">Where to focus first</p>
+            <h2 class="pp-h2" style="margin:0;">Three moves that would lift your score.</h2>
+          </div>
+          <span style="font-size:13px;color:var(--pp-ink-muted);">Your three lowest areas, and what the next step looks like.</span>
+        </div>
+
+        <article class="pp-move-card">
+          <div class="pp-move-num">1</div>
+          <div>
+            <span class="pp-badge pp-badge-orange" style="margin-bottom:8px;">Revenue growth</span>
+            <h3 class="pp-h2" style="font-size:26px;margin:0;">Proven revenue impact</h3>
+            <div class="pp-move-step">
+              <div><div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--pp-ink-muted);">Today · Stories only</div><div style="font-size:13.5px;color:var(--pp-ink-body);margin-top:3px;">We hear good stories, with no numbers to back them up.</div></div>
+              <div style="font-size:18px;font-weight:700;color:var(--pp-blue);">→</div>
+              <div><div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#005A9E;">Next · Metrics agreed</div><div style="font-size:13.5px;color:var(--pp-ink);font-weight:600;margin-top:3px;">We’ve agreed what to measure, but have no before-AI baseline yet.</div></div>
+            </div>
+            <div class="pp-move-grid">
+              <div><div style="font-size:12px;font-weight:700;color:var(--pp-ink);margin-bottom:4px;">What it takes</div><div style="font-size:13.5px;color:var(--pp-ink-muted);">Pick one revenue measure sales already reports and record its current level before AI changes land. Without a baseline, finance cannot prove any gain came from AI.</div></div>
+              <div><div style="font-size:12px;font-weight:700;color:var(--pp-ink);margin-bottom:4px;">What proves it</div><div style="font-size:13.5px;color:var(--pp-ink);font-weight:600;">A signed baseline document recording the chosen revenue measure and its starting value.</div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="pp-move-card">
+          <div class="pp-move-num">2</div>
+          <div>
+            <span class="pp-badge pp-badge-orange" style="margin-bottom:8px;">Revenue growth</span>
+            <h3 class="pp-h2" style="font-size:26px;margin:0;">Customer AI priorities</h3>
+            <div class="pp-move-step">
+              <div><div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--pp-ink-muted);">Today · Unranked ideas</div><div style="font-size:13.5px;color:var(--pp-ink-body);margin-top:3px;">Sales and product have ideas, but nothing is ranked or sized.</div></div>
+              <div style="font-size:18px;font-weight:700;color:var(--pp-blue);">→</div>
+              <div><div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#005A9E;">Next · Ranked &amp; sized</div><div style="font-size:13.5px;color:var(--pp-ink);font-weight:600;margin-top:3px;">One ranked shortlist shows our top customer AI bets and expected value.</div></div>
+            </div>
+            <div class="pp-move-grid">
+              <div><div style="font-size:12px;font-weight:700;color:var(--pp-ink);margin-bottom:4px;">What it takes</div><div style="font-size:13.5px;color:var(--pp-ink-muted);">Ask sales and product to rank their customer AI ideas by expected value and name an owner for each. A ranked shortlist stops scattered effort and focuses spend.</div></div>
+              <div><div style="font-size:12px;font-weight:700;color:var(--pp-ink);margin-bottom:4px;">What proves it</div><div style="font-size:13.5px;color:var(--pp-ink);font-weight:600;">One ranked shortlist with expected value and a named owner per bet.</div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="pp-move-card">
+          <div class="pp-move-num">3</div>
+          <div>
+            <span class="pp-badge pp-badge-blue" style="margin-bottom:8px;">Risk mitigation</span>
+            <h3 class="pp-h2" style="font-size:26px;margin:0;">AI tools in use</h3>
+            <div class="pp-move-step">
+              <div><div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--pp-ink-muted);">Today · Approved tools only</div><div style="font-size:13.5px;color:var(--pp-ink-body);margin-top:3px;">We list approved tools, but don’t know what else people use.</div></div>
+              <div style="font-size:18px;font-weight:700;color:var(--pp-blue);">→</div>
+              <div><div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#005A9E;">Next · Full list, risk-ranked</div><div style="font-size:13.5px;color:var(--pp-ink);font-weight:600;margin-top:3px;">We keep one full list, checked against sign-in logs and ranked by risk.</div></div>
+            </div>
+            <div class="pp-move-grid">
+              <div><div style="font-size:12px;font-weight:700;color:var(--pp-ink);margin-bottom:4px;">What it takes</div><div style="font-size:13.5px;color:var(--pp-ink-muted);">Build one list of AI tools in use and check it against Okta sign-in logs. Rank each tool by risk so unapproved ones surface early.</div></div>
+              <div><div style="font-size:12px;font-weight:700;color:var(--pp-ink);margin-bottom:4px;">What proves it</div><div style="font-size:13.5px;color:var(--pp-ink);font-weight:600;">A current tool list reconciled against Okta sign-in logs, ranked by risk.</div></div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Navy Next Step Banner (Clear CTA Hierarchy) -->
+      <div class="pp-cta-banner">
+        <div>
+          <p class="pp-eyebrow pp-eyebrow-dark">Next step</p>
+          <h2 class="pp-h2 pp-display-dark" style="margin-bottom:10px;">Turn this baseline into evidence.</h2>
+          <p class="pp-lead pp-lead-dark" style="max-width:560px;font-size:15px;">This Pulse Check is a self-assessment based on your perspective. The full AI Performance Pulse replaces opinion with verified evidence across your business.</p>
+        </div>
+        <div class="pp-cta-actions">
+          <a href="#book" class="pp-btn pp-btn-primary">Book a time to talk →</a>
+          <button class="pp-btn pp-btn-ghost-dark" onclick="window.print()">Save this report as a PDF →</button>
+          <a href="#contact" style="font-size:13px;color:#C9D8E8;text-decoration:underline;text-underline-offset:3px;">Prefer we reach out? Ask us to get in touch</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pp-footer">
+    <div class="pp-footer-inner">
+      <div>Performance Pulse · <a href="mailto:hello@perfpulse.ai">hello@perfpulse.ai</a></div>
+      <button class="pp-utility-link" onclick="showStep('verify')">Clear this browser session</button>
+    </div>
+  </footer>
+
+  <script>
+    const order = ['verify', 'scan', 'systems', 'facts', 'questions', 'results'];
+    function showStep(step) {
+      if (!order.includes(step)) step = 'verify';
+      document.querySelectorAll('.pp-view').forEach(v => v.classList.remove('is-active'));
+      document.getElementById('view-' + step).classList.add('is-active');
+      const idx = order.indexOf(step);
+      document.querySelectorAll('.pp-step-btn').forEach(btn => {
+        const sIdx = order.indexOf(btn.dataset.step);
+        btn.classList.toggle('is-done', sIdx < idx);
+        if (btn.dataset.step === step) btn.setAttribute('aria-current', 'step');
+        else btn.removeAttribute('aria-current');
+      });
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+    function selectTier(el) {
+      el.parentElement.querySelectorAll('.pp-tier').forEach(t => t.classList.remove('is-selected'));
+      el.classList.add('is-selected');
+    }
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('step')) showStep(params.get('step'));
+  </script>
+</body>
+</html>
