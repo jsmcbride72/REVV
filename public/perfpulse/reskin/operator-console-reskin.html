@@ -1288,7 +1288,71 @@ html[data-theme="dark"] .sidebar.collapsed .nav-group {
   margin-top: 0 !important;
 }
 /* PP-SIDEBAR-ICONS-END */
-</style>
+
+    /* === T-28: Engagement Lifecycle Pills & Pulse Check Detail (/admin/pulse-check/:domain) === */
+    .eng-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .eng-pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 600; line-height: 1.25; white-space: nowrap; }
+    .eng-pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+    .eng-public { background: #F1F5F9; color: #334155; border: 1px solid #CBD5E1; }
+    .eng-public::before { background: #64748B; }
+    .eng-pulse { background: #EBF5FC; color: #005A9E; border: 1px solid #B6DCF7; }
+    .eng-pulse::before { background: #0070C0; }
+    .eng-assess { background: #E6F4EE; color: #0D5E3A; border: 1px solid #A7DEC4; }
+    .eng-assess::before { background: #0D7A4D; }
+    .eng-none { background: transparent; color: #64748B; border: 1px dashed #CBD5E1; }
+    .eng-none::before { background: #94A3B8; }
+
+    .pcd-back { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--blue-text, #005A9E); background: transparent; border: none; padding: 0; cursor: pointer; margin-bottom: 10px; }
+    .pcd-back:hover { text-decoration: underline; }
+    .pcd-card { background: var(--surface, #FFFFFF); border: 1px solid var(--border, #E2E8F0); border-radius: 14px; padding: 20px 22px; margin-bottom: 16px; }
+    .pcd-card-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--border, #E2E8F0); margin-bottom: 14px; }
+    .pcd-card-head h2 { margin: 0; font-size: 15px; font-weight: 700; color: var(--ink, #0E2841); }
+    .pcd-card-sub { font-size: 12px; color: var(--muted, #5A6B7D); }
+    .pcd-est { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; background: #F1F5F9; color: #475569; border: 1px solid #CBD5E1; vertical-align: middle; }
+    .pcd-hiring-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .pcd-hiring-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; color: var(--muted, #5A6B7D); }
+    .pcd-sys-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .pcd-sys-cat { padding: 12px 14px; border-radius: 10px; background: var(--paper, #F7F9FC); border: 1px solid var(--border, #E2E8F0); display: flex; flex-direction: column; gap: 8px; }
+    .pcd-sys-cat-title { font-size: 12px; font-weight: 700; color: var(--ink, #0E2841); }
+    .pcd-sys-none { font-size: 12px; color: var(--muted, #64748B); font-style: italic; }
+    .pcd-sys-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pcd-sys-chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 7px; font-size: 11.5px; font-weight: 600; background: var(--surface, #FFFFFF); color: var(--ink, #0E2841); border: 1px solid var(--border, #CBD5E1); }
+    .pcd-sys-chip.is-provided { background: #EBF5FC; border-color: #7CC2F2; color: #005A9E; }
+    .pcd-sys-tag { font-size: 9.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.72; }
+    .pcd-sys-legend { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border, #E2E8F0); font-size: 11.5px; color: var(--muted, #5A6B7D); }
+    .pcd-legend-dot { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 6px; vertical-align: middle; border: 1px solid #CBD5E1; background: #FFFFFF; }
+    .pcd-legend-dot.is-provided { background: #EBF5FC; border-color: #0070C0; }
+    .pcd-legend-dot.is-removed { background: #FEF2F2; border-color: #DC2626; }
+    .pcd-resp-table th, .pcd-resp-table td { vertical-align: top; }
+    .pcd-section-row td { background: var(--paper, #F7F9FC); font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted, #5A6B7D); padding-top: 8px; padding-bottom: 8px; }
+    .pcd-row-click { cursor: pointer; transition: background 0.12s ease; }
+    .pcd-row-click:hover td { background: rgba(0, 112, 192, 0.05); }
+    .pcd-footnote { margin-top: 10px; font-size: 11.5px; color: var(--muted, #5A6B7D); }
+
+    :root[data-theme="dark"] .eng-public { background: rgba(148,163,184,0.14); color: #CBD5E1; border-color: rgba(148,163,184,0.3); }
+    :root[data-theme="dark"] .eng-pulse { background: rgba(56,163,241,0.16); color: #7CC8F8; border-color: rgba(56,163,241,0.38); }
+    :root[data-theme="dark"] .eng-assess { background: rgba(16,185,129,0.16); color: #6EE7B7; border-color: rgba(16,185,129,0.38); }
+    :root[data-theme="dark"] .eng-none { color: #94A3B8; border-color: rgba(148,163,184,0.35); }
+    :root[data-theme="dark"] .pcd-back { color: #7CC8F8; }
+    :root[data-theme="dark"] .pcd-card { background: #102438; border-color: #213B56; }
+    :root[data-theme="dark"] .pcd-card-head { border-color: #213B56; }
+    :root[data-theme="dark"] .pcd-card-head h2, :root[data-theme="dark"] .pcd-sys-cat-title, :root[data-theme="dark"] .pcd-resp-name { color: #F1F5F9; }
+    :root[data-theme="dark"] .pcd-card-sub, :root[data-theme="dark"] .pcd-hiring-meta, :root[data-theme="dark"] .pcd-sys-legend, :root[data-theme="dark"] .pcd-footnote { color: #94A3B8; }
+    :root[data-theme="dark"] .pcd-est { background: rgba(148,163,184,0.14); color: #CBD5E1; border-color: rgba(148,163,184,0.3); }
+    :root[data-theme="dark"] .pcd-sys-cat { background: #0B1929; border-color: #213B56; }
+    :root[data-theme="dark"] .pcd-sys-chip { background: #142B42; color: #E2E8F0; border-color: #2B4866; }
+    :root[data-theme="dark"] .pcd-sys-chip.is-provided { background: rgba(56,163,241,0.18); border-color: rgba(124,200,248,0.45); color: #BAE6FD; }
+    :root[data-theme="dark"] .pcd-section-row td { background: #0B1929; color: #94A3B8; }
+    :root[data-theme="dark"] .pcd-row-click:hover td { background: rgba(56,163,241,0.09); }
+
+    @media (max-width: 960px) {
+      .pcd-sys-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 580px) {
+      .pcd-sys-grid { grid-template-columns: 1fr; }
+    }
+
+  </style>
 </head>
 <body>
 
@@ -1632,35 +1696,49 @@ html[data-theme="dark"] .sidebar.collapsed .nav-group {
         </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Company</th><th>PE Firm</th><th>Detected Systems</th><th>Status</th><th></th></tr></thead>
+            <thead><tr><th>Company</th><th>PE Firm</th><th>Engagement</th><th>Status</th><th></th></tr></thead>
             <tbody>
               <tr>
                 <td><span class="cell-title">Modern Campus</span><span class="cell-sub">moderncampus.com</span></td>
                 <td><span class="pill pill-blue">PE portfolio</span></td>
-                <td><span class="vendor-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="#007DC1" stroke-width="4.2"/></svg> Okta</span> <span class="vendor-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="#00A1E0" aria-hidden="true"><path d="M9.8 6.5a4.4 4.4 0 0 1 7.7 1.7 3.6 3.6 0 0 1 4 3.6 3.7 3.7 0 0 1-3.7 3.7H6.8a3.8 3.8 0 0 1-.8-7.5 4.4 4.4 0 0 1 3.8-1.5z"/></svg> Salesforce</span></td>
+                <td><div class="eng-pills"><span class="eng-pill eng-public">Public scan</span><span class="eng-pill eng-pulse">Pulse check</span></div></td>
                 <td><span class="pill pill-green">Baseline 1.8</span></td>
                 <td><button class="btn-ghost" onclick="openView('scoping')">Open &rarr;</button></td>
               </tr>
               <tr>
                 <td><span class="cell-title">SmartBox</span><span class="cell-sub">smartbox.com</span></td>
                 <td><span class="pill pill-blue">PE portfolio</span></td>
-                <td><span class="vendor-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 9.8a4.9 4.9 0 0 0-.42-4.03 5 5 0 0 0-5.38-2.4A4.9 4.9 0 0 0 11 1.7a5 5 0 0 0-4.77 3.46A4.9 4.9 0 0 0 2.95 7.5a5 5 0 0 0 .62 5.87 4.9 4.9 0 0 0 .42 4.03 5 5 0 0 0 5.38 2.4A4.9 4.9 0 0 0 13 21.5a5 5 0 0 0 4.77-3.46 4.9 4.9 0 0 0 3.28-2.34 5 5 0 0 0-.55-5.9z" stroke="#0E2841" stroke-width="1.7"/><circle cx="12" cy="11.6" r="2.2" fill="#0E2841"/></svg> OpenAI</span> <span class="vendor-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="#0E2841" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49v-1.72c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.86.09-.67.35-1.12.64-1.38-2.22-.26-4.55-1.14-4.55-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9v2.81c0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg> GitHub</span></td>
+                <td><div class="eng-pills"><span class="eng-pill eng-public">Public scan</span><span class="eng-pill eng-pulse">Pulse check</span><span class="eng-pill eng-assess">In assessment</span></div></td>
                 <td><span class="pill pill-green">Baseline 2.1</span></td>
                 <td><button class="btn-ghost" onclick="openView('scoping')">Open &rarr;</button></td>
               </tr>
               <tr>
                 <td><span class="cell-title">Animal Health Certificates</span><span class="cell-sub">animalhealthcertificates.com</span></td>
                 <td><span class="pill pill-navy">Existing client</span></td>
-                <td><span class="vendor-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 9.8a4.9 4.9 0 0 0-.42-4.03 5 5 0 0 0-5.38-2.4A4.9 4.9 0 0 0 11 1.7a5 5 0 0 0-4.77 3.46A4.9 4.9 0 0 0 2.95 7.5a5 5 0 0 0 .62 5.87 4.9 4.9 0 0 0 .42 4.03 5 5 0 0 0 5.38 2.4A4.9 4.9 0 0 0 13 21.5a5 5 0 0 0 4.77-3.46 4.9 4.9 0 0 0 3.28-2.34 5 5 0 0 0-.55-5.9z" stroke="#0E2841" stroke-width="1.7"/><circle cx="12" cy="11.6" r="2.2" fill="#0E2841"/></svg> OpenAI</span> <span class="vendor-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8.5 5h2.7l5.3 14h-2.8l-1.2-3.4H7.2L6 19H3.2L8.5 5zm1.35 3.4L8.1 13.3h3.5L9.85 8.4zM15.8 5h2.7L22 19h-2.7L15.8 5z" fill="#0E2841"/></svg> Anthropic</span></td>
+                <td><div class="eng-pills"><span class="eng-pill eng-public">Public scan</span><span class="eng-pill eng-assess">In assessment</span></div></td>
                 <td><span class="pill pill-amber">1 partial sync</span></td>
                 <td><button class="btn-ghost" onclick="openView('operations')">Inspect &rarr;</button></td>
               </tr>
               <tr>
                 <td><span class="cell-title">Sweetwater</span><span class="cell-sub">sweetwater.com</span></td>
                 <td><span class="pill pill-blue">PE portfolio</span></td>
-                <td><span class="vendor-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="#007DC1" stroke-width="4.2"/></svg> Okta</span> <span class="vendor-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 9.8a4.9 4.9 0 0 0-.42-4.03 5 5 0 0 0-5.38-2.4A4.9 4.9 0 0 0 11 1.7a5 5 0 0 0-4.77 3.46A4.9 4.9 0 0 0 2.95 7.5a5 5 0 0 0 .62 5.87 4.9 4.9 0 0 0 .42 4.03 5 5 0 0 0 5.38 2.4A4.9 4.9 0 0 0 13 21.5a5 5 0 0 0 4.77-3.46 4.9 4.9 0 0 0 3.28-2.34 5 5 0 0 0-.55-5.9z" stroke="#0E2841" stroke-width="1.7"/><circle cx="12" cy="11.6" r="2.2" fill="#0E2841"/></svg> OpenAI</span></td>
+                <td><div class="eng-pills"><span class="eng-pill eng-public">Public scan</span><span class="eng-pill eng-pulse">Pulse check</span></div></td>
                 <td><span class="pill pill-green">Baseline 3.0</span></td>
                 <td><button class="btn-ghost" onclick="openView('reports')">Report &rarr;</button></td>
+              </tr>
+              <tr>
+                <td><span class="cell-title">Smartly.io</span><span class="cell-sub">smartly.io</span></td>
+                <td><span class="pill pill-blue">PE portfolio</span></td>
+                <td><div class="eng-pills"><span class="eng-pill eng-public">Public scan</span><span class="eng-pill eng-pulse">Pulse check</span></div></td>
+                <td><span class="pill pill-green">Pulse 3.1</span></td>
+                <td><button class="btn-ghost" onclick="openView('pulse-check-detail')">Pulse view &rarr;</button></td>
+              </tr>
+              <tr>
+                <td><span class="cell-title">Northstar Logistics</span><span class="cell-sub">northstarlogistics.io</span></td>
+                <td><span class="pill pill-neutral">Prospect</span></td>
+                <td><div class="eng-pills"><span class="eng-pill eng-none">Not started</span></div></td>
+                <td><span class="pill pill-neutral">Directory only</span></td>
+                <td><button class="btn-ghost" onclick="openView('add')">Scan &rarr;</button></td>
               </tr>
             </tbody>
           </table>
@@ -1823,15 +1901,175 @@ html[data-theme="dark"] .sidebar.collapsed .nav-group {
 
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Company</th><th>Respondents</th><th>Latest overall</th><th>Last activity</th></tr></thead>
+            <thead><tr><th>Company</th><th>Respondents</th><th>Latest overall</th><th>Last activity</th><th></th></tr></thead>
             <tbody>
-              <tr><td><span class="cell-title">moderncampus.com</span><div style="margin-top:4px;display:flex;gap:6px;"><span class="pill pill-blue">PE portfolio</span><span class="pill pill-neutral">Private</span></div></td><td><strong>1</strong> of 10 completed<span class="cell-sub">9 dropped at verify</span></td><td><strong>1.8</strong> / 5.0</td><td>25 Nov, 19:00</td></tr>
-              <tr><td><span class="cell-title">smartbox</span><div style="margin-top:4px;display:flex;gap:6px;"><span class="pill pill-blue">PE portfolio</span><span class="pill pill-neutral">Private</span></div></td><td><strong>1</strong> of 2 completed<span class="cell-sub">1 dropped at verify</span></td><td><strong>2.1</strong> / 5.0</td><td>26 Nov, 15:18</td></tr>
-              <tr><td><span class="cell-title">sweetwater.com</span><div style="margin-top:4px;display:flex;gap:6px;"><span class="pill pill-blue">PE portfolio</span><span class="pill pill-neutral">Private</span></div></td><td><strong>1</strong> of 1 completed</td><td><strong>3.0</strong> / 5.0</td><td>30 Nov, 13:29</td></tr>
-              <tr><td><span class="cell-title">figma.com</span><div style="margin-top:4px;display:flex;gap:6px;"><span class="pill pill-amber">Low-conf match</span><span class="pill pill-neutral">Public</span></div></td><td><strong>1</strong> of 1 completed</td><td><strong>2.2</strong> / 5.0</td><td>27 Nov, 15:36</td></tr>
-              <tr><td><span class="cell-title">linear.app</span><div style="margin-top:4px;"><span class="pill pill-neutral">Private</span></div></td><td><strong>3</strong> of 3 completed</td><td><strong>4.3</strong> / 5.0</td><td>11 Dec, 19:45</td></tr>
+              <tr class="pcd-row-click" onclick="openView('pulse-check-detail')"><td><span class="cell-title">smartly.io</span><div style="margin-top:4px;display:flex;gap:6px;"><span class="pill pill-blue">PE portfolio</span><span class="pill pill-neutral">Private</span></div></td><td><strong>1</strong> of 2 completed<span class="cell-sub">1 in progress at Scan</span></td><td><strong>3.1</strong> / 5.0</td><td>1 Dec, 14:12</td><td><button class="btn-ghost" onclick="event.stopPropagation();openView('pulse-check-detail')">Inspect &rarr;</button></td></tr>
+              <tr class="pcd-row-click" onclick="openView('pulse-check-detail')"><td><span class="cell-title">moderncampus.com</span><div style="margin-top:4px;display:flex;gap:6px;"><span class="pill pill-blue">PE portfolio</span><span class="pill pill-neutral">Private</span></div></td><td><strong>1</strong> of 10 completed<span class="cell-sub">9 dropped at verify</span></td><td><strong>1.8</strong> / 5.0</td><td>25 Nov, 19:00</td><td><button class="btn-ghost" onclick="event.stopPropagation();openView('pulse-check-detail')">Inspect &rarr;</button></td></tr>
+              <tr class="pcd-row-click" onclick="openView('pulse-check-detail')"><td><span class="cell-title">smartbox</span><div style="margin-top:4px;display:flex;gap:6px;"><span class="pill pill-blue">PE portfolio</span><span class="pill pill-neutral">Private</span></div></td><td><strong>1</strong> of 2 completed<span class="cell-sub">1 dropped at verify</span></td><td><strong>2.1</strong> / 5.0</td><td>26 Nov, 15:18</td><td><button class="btn-ghost" onclick="event.stopPropagation();openView('pulse-check-detail')">Inspect &rarr;</button></td></tr>
+              <tr class="pcd-row-click" onclick="openView('pulse-check-detail')"><td><span class="cell-title">sweetwater.com</span><div style="margin-top:4px;display:flex;gap:6px;"><span class="pill pill-blue">PE portfolio</span><span class="pill pill-neutral">Private</span></div></td><td><strong>1</strong> of 1 completed</td><td><strong>3.0</strong> / 5.0</td><td>30 Nov, 13:29</td><td><button class="btn-ghost" onclick="event.stopPropagation();openView('pulse-check-detail')">Inspect &rarr;</button></td></tr>
+              <tr class="pcd-row-click" onclick="openView('pulse-check-detail')"><td><span class="cell-title">figma.com</span><div style="margin-top:4px;display:flex;gap:6px;"><span class="pill pill-amber">Low-conf match</span><span class="pill pill-neutral">Public</span></div></td><td><strong>1</strong> of 1 completed</td><td><strong>2.2</strong> / 5.0</td><td>27 Nov, 15:36</td><td><button class="btn-ghost" onclick="event.stopPropagation();openView('pulse-check-detail')">Inspect &rarr;</button></td></tr>
+              <tr class="pcd-row-click" onclick="openView('pulse-check-detail')"><td><span class="cell-title">linear.app</span><div style="margin-top:4px;"><span class="pill pill-neutral">Private</span></div></td><td><strong>3</strong> of 3 completed</td><td><strong>4.3</strong> / 5.0</td><td>11 Dec, 19:45</td><td><button class="btn-ghost" onclick="event.stopPropagation();openView('pulse-check-detail')">Inspect &rarr;</button></td></tr>
             </tbody>
           </table>
+        </div>
+      </section>
+
+      <!-- VIEW: PULSE CHECK DETAIL (/admin/pulse-check/smartly.io) -->
+      <section class="view" id="view-pulse-check-detail">
+        <button class="pcd-back" type="button" onclick="openView('pulse-check')">&larr; Back to Pulse check</button>
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Pulse Check &middot; Company</div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <h1 class="page-title" style="margin:0;">smartly.io</h1>
+              <span class="pill pill-neutral">Private</span>
+            </div>
+            <p class="page-sub" style="margin-top:6px;">smartly.io &middot; 2 respondents, 1 completed &middot; Public scan from 1 Dec</p>
+          </div>
+          <div class="head-actions" style="flex-direction:column;align-items:flex-end;gap:6px;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a class="btn-secondary" href="https://smartly.io" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">smartly.io &#8599;</a>
+              <button class="btn-primary" type="button" onclick="this.textContent='Rescan queued ✓'">Rescan public footprint</button>
+            </div>
+            <span class="pcd-card-sub">Updates the scan for future respondents. Finished reports keep theirs.</span>
+          </div>
+        </div>
+
+        <!-- Section 1: Company and ownership -->
+        <div class="pcd-card">
+          <div class="pcd-card-head">
+            <h2>Company and ownership</h2>
+            <span class="pcd-card-sub">What respondents saw and confirmed</span>
+          </div>
+          <div class="table-wrap" style="border:none;border-radius:0;box-shadow:none;">
+            <table>
+              <thead><tr><th style="width:24%;">Fact</th><th style="width:46%;">Current</th><th style="width:30%;">Where it came from</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Company</strong></td><td>Smartly.io</td><td class="pcd-card-sub">Found publicly</td></tr>
+                <tr><td><strong>Location</strong></td><td>Helsinki, Finland</td><td class="pcd-card-sub">Found publicly</td></tr>
+                <tr><td><strong>Industry</strong></td><td>Advertising Technology</td><td class="pcd-card-sub">Found publicly</td></tr>
+                <tr><td><strong>Headcount</strong></td><td>500&ndash;999 <span class="pcd-est">Estimate</span></td><td class="pcd-card-sub">Found publicly</td></tr>
+                <tr><td><strong>Revenue</strong></td><td>$50M&ndash;$250M <span class="pcd-est">Estimate</span></td><td class="pcd-card-sub">Found publicly</td></tr>
+                <tr><td><strong>Ownership</strong></td><td>Private</td><td class="pcd-card-sub">Found publicly</td></tr>
+                <tr><td><strong>Institutional investors</strong></td><td>Providence Equity Partners</td><td class="pcd-card-sub">Found publicly</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Section 2: Hiring & job specs -->
+        <div class="pcd-card">
+          <div class="pcd-hiring-bar">
+            <h2 style="margin:0;font-size:15px;font-weight:700;">Hiring &amp; job specs</h2>
+            <div class="pcd-hiring-meta">
+              <span class="pill pill-blue">READY</span>
+              <span>Greenhouse &middot; <strong>71 open roles</strong> (12 read) &middot; 1 specific &middot; 5 general &middot; 6 silent</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3: Systems (8-category 4x2 grid) -->
+        <div class="pcd-card">
+          <div class="pcd-card-head">
+            <h2>Systems</h2>
+            <span class="pcd-card-sub">13 inferred &middot; 1 provided &middot; 0 removed</span>
+          </div>
+          <div class="pcd-sys-grid">
+            <div class="pcd-sys-cat">
+              <div class="pcd-sys-cat-title">Sign-in and security</div>
+              <div class="pcd-sys-chips">
+                <span class="pcd-sys-chip">Google IdP <span class="pcd-sys-tag">Inferred</span></span>
+                <span class="pcd-sys-chip">Jamf <span class="pcd-sys-tag">Inferred</span></span>
+              </div>
+            </div>
+            <div class="pcd-sys-cat">
+              <div class="pcd-sys-cat-title">Email and collaboration</div>
+              <div class="pcd-sys-chips">
+                <span class="pcd-sys-chip">Adobe <span class="pcd-sys-tag">Inferred</span></span>
+                <span class="pcd-sys-chip">Amazon SES <span class="pcd-sys-tag">Inferred</span></span>
+                <span class="pcd-sys-chip">DocuSign <span class="pcd-sys-tag">Inferred</span></span>
+                <span class="pcd-sys-chip">Google <span class="pcd-sys-tag">Inferred</span></span>
+                <span class="pcd-sys-chip">Proton <span class="pcd-sys-tag">Inferred</span></span>
+              </div>
+            </div>
+            <div class="pcd-sys-cat">
+              <div class="pcd-sys-cat-title">Sales and customers</div>
+              <span class="pcd-sys-none">None found</span>
+            </div>
+            <div class="pcd-sys-cat">
+              <div class="pcd-sys-cat-title">Finance and operations</div>
+              <div class="pcd-sys-chips">
+                <span class="pcd-sys-chip is-provided">NetSuite <span class="pcd-sys-tag">Provided &middot; #7</span></span>
+              </div>
+            </div>
+            <div class="pcd-sys-cat">
+              <div class="pcd-sys-cat-title">People</div>
+              <span class="pcd-sys-none">None found</span>
+            </div>
+            <div class="pcd-sys-cat">
+              <div class="pcd-sys-cat-title">Work and engineering</div>
+              <span class="pcd-sys-none">None found</span>
+            </div>
+            <div class="pcd-sys-cat">
+              <div class="pcd-sys-cat-title">Where you run</div>
+              <span class="pcd-sys-none">None found</span>
+            </div>
+            <div class="pcd-sys-cat">
+              <div class="pcd-sys-cat-title">AI</div>
+              <div class="pcd-sys-chips">
+                <span class="pcd-sys-chip">Anthropic <span class="pcd-sys-tag">Inferred</span></span>
+                <span class="pcd-sys-chip">Cursor <span class="pcd-sys-tag">Inferred</span></span>
+                <span class="pcd-sys-chip">OpenAI <span class="pcd-sys-tag">Inferred</span></span>
+              </div>
+            </div>
+          </div>
+          <div class="pcd-sys-legend">
+            <span><span class="pcd-legend-dot"></span>Inferred: found by the public scan</span>
+            <span><span class="pcd-legend-dot is-provided"></span>Provided: added by respondent #n</span>
+            <span><span class="pcd-legend-dot is-removed"></span>Removed: marked Not us by #n</span>
+          </div>
+        </div>
+
+        <!-- Section 4: Respondents side by side -->
+        <div class="pcd-card">
+          <div class="pcd-card-head">
+            <h2>Respondents side by side</h2>
+            <span class="pcd-card-sub">A dot marks a statement where respondents differ. The lower answer is in bold.</span>
+          </div>
+          <div class="table-wrap" style="border:none;border-radius:0;box-shadow:none;">
+            <table class="pcd-resp-table">
+              <thead>
+                <tr>
+                  <th style="width:24%;">Respondent</th>
+                  <th style="width:38%;">
+                    <div class="pcd-resp-name" style="font-weight:700;text-transform:none;letter-spacing:0;font-size:13px;">Respondent #0</div>
+                    <div style="font-weight:500;text-transform:none;letter-spacing:0;font-size:12px;color:var(--muted,#5A6B7D);margin:2px 0 6px;">test@smartly.io</div>
+                    <span class="pill pill-neutral">In progress &middot; at Scan</span>
+                  </th>
+                  <th style="width:38%;">
+                    <div class="pcd-resp-name" style="font-weight:700;text-transform:none;letter-spacing:0;font-size:13px;">Respondent #0</div>
+                    <div style="font-weight:500;text-transform:none;letter-spacing:0;font-size:12px;color:var(--muted,#5A6B7D);margin:2px 0 6px;">test@smartly.io</div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="pill pill-green">Completed 26 Nov</span><span class="pill pill-neutral">Fast</span></div>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="pcd-section-row"><td colspan="3">Time per stage</td></tr>
+                <tr><td>Verify</td><td>2 s</td><td>3 s</td></tr>
+                <tr><td>Company</td><td>&mdash;</td><td>&mdash;</td></tr>
+                <tr><td>Stack</td><td>&mdash;</td><td>&lt;1 s</td></tr>
+                <tr><td>Questions</td><td>&mdash;</td><td>&lt;1 s</td></tr>
+                <tr><td>Total</td><td>&mdash;</td><td>16 h 28 min</td></tr>
+                <tr><td>Pre-filled</td><td>Answered on their own</td><td>Answered on their own</td></tr>
+                <tr><td>Report</td><td>&mdash;</td><td>Written by the model</td></tr>
+                <tr><td>Next step</td><td>&mdash;</td><td>&mdash;</td></tr>
+                <tr class="pcd-section-row"><td colspan="3">Scores</td></tr>
+                <tr><td><strong>Overall</strong></td><td>&mdash;</td><td><strong style="font-size:15px;">3.1</strong> <span class="pcd-card-sub">/ 5.0</span></td></tr>
+                <tr class="pcd-section-row"><td colspan="3">Answers</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="pcd-footnote">Times are server stamps per stage. Total runs from verified to completed. &ldquo;Pre-filled&rdquo; means the answer came from Respondent #1 and wasn&rsquo;t changed.</p>
         </div>
       </section>
 
@@ -2178,7 +2416,7 @@ html[data-theme="dark"] .sidebar.collapsed .nav-group {
   const PIPELINE_VIEWS = new Set(['scoping', 'evidence', 'interviews', 'analysis', 'scoring', 'quality', 'reports']);
   const LABELS = {
     home: 'Admin home', add: 'Add', companies: 'Companies', firms: 'Firms',
-    operations: 'Operations', 'pulse-check': 'Pulse check', engagements: 'Engagements',
+    operations: 'Operations', 'pulse-check': 'Pulse check', 'pulse-check-detail': 'Pulse check / smartly.io', engagements: 'Engagements',
     scoping: 'Scoping', evidence: 'Evidence review', interviews: 'Interviews',
     analysis: 'Facts & findings', scoring: 'Scoring', quality: 'Quality review',
     reports: 'Reports', consoles: 'Consoles'
