@@ -976,25 +976,464 @@ html[data-theme="dark"] .pp-step-btn[aria-current="step"] {
 html.pp-in-iframe .pp-theme-fab { display: none !important; }
 /* === PP-DARK-MODE-END === */
 
+
+/* === UI KIT v2.2 EXTENDED COMPONENTS === */
+.uikit-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.uikit-toc a {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.92);
+  background: rgba(255,255,255,0.10);
+  border: 1px solid rgba(255,255,255,0.18);
+  text-decoration: none;
+  transition: background .15s ease, border-color .15s ease;
+}
+.uikit-toc a:hover {
+  background: rgba(255,255,255,0.18);
+  border-color: rgba(255,255,255,0.34);
+}
+.uikit-sub {
+  font-size: 13.5px;
+  color: var(--pp-ink-muted);
+  margin: -10px 0 18px;
+  line-height: 1.5;
+}
+.uikit-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.uikit-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+.uikit-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+}
+.uikit-group-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pp-ink-muted);
+  margin-bottom: 10px;
+}
+.uikit-token-bar {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--pp-border);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11.5px;
+  color: var(--pp-ink-muted);
+}
+
+/* Progress Steppers */
+.uk-stepper {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  row-gap: 12px;
+}
+.uk-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--pp-ink-muted);
+}
+.uk-step-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1.5px solid var(--pp-border-strong);
+  background: var(--pp-surface, #fff);
+  color: var(--pp-ink-muted);
+  flex-shrink: 0;
+}
+.uk-step.is-done { color: var(--pp-ink); }
+.uk-step.is-done .uk-step-dot {
+  background: var(--pp-blue);
+  border-color: var(--pp-blue);
+  color: #fff;
+}
+.uk-step.is-active { color: var(--pp-blue); }
+.uk-step.is-active .uk-step-dot {
+  background: var(--pp-blue-tint);
+  border-color: var(--pp-blue);
+  color: var(--pp-blue);
+  box-shadow: 0 0 0 3px rgba(0, 112, 192, 0.14);
+}
+.uk-step-line {
+  width: 28px;
+  height: 2px;
+  background: var(--pp-border-strong);
+  margin: 0 8px;
+  border-radius: 2px;
+}
+.uk-step-line.is-done { background: var(--pp-blue); }
+
+/* 8-Stage Consultant Pipeline */
+.uk-pipeline {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(76px, 1fr));
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.uk-pipe-stage {
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--pp-border);
+  background: var(--pp-surface-inset, #F6F9FC);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--pp-ink-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.uk-pipe-stage .uk-pipe-num {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  opacity: .8;
+}
+.uk-pipe-stage.is-done {
+  background: var(--pp-green-tint, #ECFDF3);
+  border-color: rgba(16, 130, 74, 0.25);
+  color: var(--pp-green-ink, #0D6838);
+}
+.uk-pipe-stage.is-active {
+  background: var(--pp-blue-tint);
+  border-color: var(--pp-blue);
+  color: var(--pp-blue);
+}
+
+/* Linear Scan Progress */
+.uk-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.uk-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--pp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.uk-progress-track {
+  height: 9px;
+  border-radius: 999px;
+  background: var(--pp-border);
+  overflow: hidden;
+}
+.uk-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0070C0 0%, #1994E6 60%, #46ABDD 100%);
+}
+
+/* Semantic & Lifecycle Chips */
+.uk-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.1;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.uk-chip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: currentColor;
+  flex-shrink: 0;
+}
+.uk-chip-scan {
+  background: var(--pp-surface-inset, #EEF3F8);
+  color: var(--pp-ink-muted);
+  border-color: var(--pp-border);
+}
+.uk-chip-pulse {
+  background: var(--pp-blue-tint);
+  color: var(--pp-blue);
+  border-color: rgba(0, 112, 192, 0.22);
+}
+.uk-chip-assess {
+  background: var(--pp-navy, #0E2841);
+  color: #FFFFFF;
+}
+[data-theme="dark"] .uk-chip-assess {
+  background: #1C4B7A;
+  color: #F1F6FC;
+  border-color: rgba(92, 184, 255, 0.35);
+}
+.uk-chip-success {
+  background: var(--pp-green-tint, #ECFDF3);
+  color: var(--pp-green-ink, #0D6838);
+  border-color: rgba(16, 130, 74, 0.22);
+}
+.uk-chip-warn {
+  background: var(--pp-amber-tint, #FEF7E6);
+  color: var(--pp-amber-ink, #9A5B00);
+  border-color: rgba(196, 127, 0, 0.25);
+}
+.uk-chip-danger {
+  background: var(--pp-orange-tint);
+  color: var(--pp-orange-ink);
+  border-color: rgba(250, 70, 22, 0.25);
+}
+
+/* Form Controls & OTP */
+.uk-field { display: flex; flex-direction: column; gap: 6px; }
+.uk-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pp-ink-muted);
+}
+.uk-input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--pp-border-strong);
+  background: var(--pp-surface, #fff);
+  color: var(--pp-ink);
+  font-family: var(--pp-font-ui);
+  font-size: 14px;
+  outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.uk-input:focus {
+  border-color: var(--pp-blue);
+  box-shadow: 0 0 0 3px rgba(0, 112, 192, 0.16);
+}
+.uk-input.is-error {
+  border-color: var(--pp-orange);
+  box-shadow: 0 0 0 3px rgba(250, 70, 22, 0.12);
+}
+.uk-help { font-size: 12px; color: var(--pp-ink-muted); }
+.uk-help.is-error { color: var(--pp-orange-ink); font-weight: 600; }
+.uk-otp-row { display: flex; gap: 8px; }
+.uk-otp-box {
+  width: 44px;
+  height: 50px;
+  border-radius: 12px;
+  border: 1.5px solid var(--pp-border-strong);
+  background: var(--pp-surface, #fff);
+  color: var(--pp-ink);
+  font-family: var(--pp-font-ui);
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.uk-otp-box.is-filled {
+  border-color: var(--pp-blue);
+  background: var(--pp-blue-tint);
+  color: var(--pp-blue);
+}
+
+/* Collapsible Sidebar Rail Demo */
+.uk-rail-demo { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; }
+.uk-rail {
+  width: 236px;
+  padding: 14px 10px;
+  border-radius: 18px;
+  border: 1px solid var(--pp-border);
+  background: var(--pp-surface, #fff);
+  box-shadow: var(--pp-shadow-card);
+  transition: width .18s ease, padding .18s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.uk-rail.is-collapsed { width: 62px; padding: 14px 8px; align-items: center; }
+.uk-rail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 6px 10px;
+  width: 100%;
+}
+.uk-rail.is-collapsed .uk-rail-head { justify-content: center; padding: 2px 0 10px; }
+.uk-rail-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--pp-ink-muted);
+}
+.uk-rail.is-collapsed .uk-rail-title,
+.uk-rail.is-collapsed .uk-rail-lbl { display: none; }
+.uk-rail-toggle {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid var(--pp-border);
+  background: var(--pp-surface-inset, #F6F9FC);
+  color: var(--pp-ink-muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+.uk-rail-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--pp-ink-body);
+  width: 100%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+.uk-rail.is-collapsed .uk-rail-item {
+  width: 42px;
+  height: 40px;
+  padding: 0;
+  justify-content: center;
+}
+.uk-rail-item.is-active { background: var(--pp-blue-tint); color: var(--pp-blue); }
+.uk-rail-item svg { width: 17px; height: 17px; flex-shrink: 0; }
+.uk-rail-div { height: 1px; width: 100%; background: var(--pp-border); margin: 6px 0; }
+
+/* KPI Tile */
+.uk-kpi {
+  padding: 18px 20px;
+  border-radius: 16px;
+  border: 1px solid var(--pp-border);
+  background: var(--pp-surface, #fff);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.uk-kpi-lbl {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--pp-ink-muted);
+}
+.uk-kpi-val {
+  font-family: var(--pp-font-display);
+  font-size: 38px;
+  line-height: 1.05;
+  color: var(--pp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.uk-kpi-foot {
+  font-size: 12.5px;
+  color: var(--pp-ink-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Data Table Pattern */
+.uk-table-wrap {
+  border: 1px solid var(--pp-border);
+  border-radius: 16px;
+  overflow-x: auto;
+  background: var(--pp-surface, #fff);
+}
+.uk-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.uk-table th {
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--pp-ink-muted);
+  border-bottom: 1px solid var(--pp-border);
+  background: var(--pp-surface-inset, #F8FAFD);
+}
+.uk-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--pp-border);
+  color: var(--pp-ink);
+  vertical-align: middle;
+}
+.uk-table tr:last-child td { border-bottom: 0; }
+.uk-table tbody tr:hover td { background: rgba(0, 112, 192, 0.035); }
+.uk-table-action { color: var(--pp-blue); font-weight: 700; text-decoration: none; white-space: nowrap; }
+
+/* Dark mode overrides */
+[data-theme="dark"] .uk-table th { background: rgba(255,255,255,0.03); }
+[data-theme="dark"] .uk-rail,
+[data-theme="dark"] .uk-kpi,
+[data-theme="dark"] .uk-table-wrap,
+[data-theme="dark"] .uk-input,
+[data-theme="dark"] .uk-otp-box { background: var(--pp-surface); }
+[data-theme="dark"] .uk-pipe-stage { background: var(--pp-surface-inset); }
+[data-theme="dark"] .uk-rail-toggle { background: var(--pp-surface-inset); }
+[data-theme="dark"] .uk-chip-scan { background: var(--pp-surface-inset); color: var(--pp-ink-muted); }
+
 </style>
 </head>
 <body>
   <header class="pp-header">
     <div class="pp-header-inner">
       <span class="pp-brand-link"><svg role="img" aria-label="Performance Pulse" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 738.03 78.15"><defs><linearGradient id="lg-a" x1="68.93" y1="8.75" x2="25.07" y2="74.13" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#cce0f4"/><stop offset=".04" stop-color="#c2dcf2"/><stop offset=".1" stop-color="#a9d2ee"/><stop offset=".18" stop-color="#7fc2e7"/><stop offset=".27" stop-color="#46abdd"/><stop offset=".33" stop-color="#1e9cd7"/><stop offset=".67" stop-color="#0070c0"/><stop offset=".93" stop-color="#083b8c"/></linearGradient></defs><path fill="#0e2841" d="M145.84,14.56c-1.89-1.49-4.23-2.44-7.01-2.87-.64-.12-1.31-.2-2-.23-.69-.04-1.28-.05-1.78-.05h-20.3v51.38h6.35v-18.98h13.95c.5,0,1.09-.02,1.78-.07.69-.05,1.36-.12,2-.21,2.76-.43,5.08-1.38,6.98-2.85s3.32-3.34,4.28-5.58,1.45-4.74,1.45-7.48-.48-5.19-1.43-7.44c-.95-2.25-2.37-4.12-4.26-5.6ZM144.31,31.79c-.49,1.37-1.24,2.56-2.27,3.57-1.02,1.01-2.35,1.71-4,2.09-.52.12-1.08.2-1.66.25-.58.05-1.1.07-1.55.07h-13.74v-20.34h13.74c.45,0,.97.02,1.55.07.58.05,1.14.13,1.66.25,1.64.38,2.97,1.08,4,2.09,1.02,1.01,1.78,2.2,2.27,3.57.49,1.37.73,2.77.73,4.19s-.24,2.82-.73,4.19Z"/><path fill="#0e2841" d="M184.63,25.85c-2.72-1.78-6.02-2.68-9.9-2.68s-6.99.84-9.76,2.52c-2.77,1.68-4.93,4.06-6.48,7.14-1.55,3.08-2.32,6.73-2.32,10.94s.79,7.54,2.35,10.54c1.57,3.01,3.76,5.35,6.58,7.03,2.82,1.68,6.12,2.52,9.9,2.52s7.11-.93,10.12-2.8c3.01-1.87,5.26-4.5,6.76-7.9l-6.1-2.1c-1.07,2.19-2.55,3.87-4.42,5.03-1.88,1.17-4.09,1.75-6.64,1.75-3.78,0-6.7-1.25-8.74-3.75-1.77-2.16-2.77-5.09-3.01-8.78h29.56c.19-4.57-.4-8.5-1.77-11.81-1.37-3.31-3.41-5.85-6.14-7.64ZM165.98,32.67c2.05-2.52,5.03-3.78,8.96-3.78,3.66,0,6.42,1.17,8.28,3.51,1.46,1.85,2.36,4.46,2.72,7.8h-22.83c.38-3.13,1.34-5.64,2.88-7.53Z"/><path fill="#0e2841" d="M216.65,24.02c-1.31.08-2.59.33-3.85.75-1.26.42-2.39,1.03-3.39,1.84-.9.64-1.72,1.46-2.44,2.46-.31.42-.58.88-.84,1.34v-6.15h-5.67v38.54h6.39v-19.34c0-1.52.13-3.02.39-4.48.26-1.46.73-2.82,1.41-4.07.68-1.25,1.64-2.33,2.87-3.23,1.36-.98,2.83-1.55,4.42-1.71,1.59-.17,3.06-.08,4.39.25v-5.96c-1.14-.24-2.37-.31-3.68-.23Z"/><path fill="#0e2841" d="M239.29,10.47c-1.08.1-2.15.36-3.19.79-1.05.43-2.01,1.12-2.89,2.07-.76.83-1.31,1.74-1.66,2.73-.35.99-.56,2-.64,3.05-.08,1.05-.12,2.06-.12,3.03v2.1h-6.53v5.25h6.53v33.29h6.35V29.49h10.13v-5.25h-10.13v-3.1c0-1.83.46-3.21,1.39-4.14s2.33-1.39,4.21-1.39h4.53v-5.28h-4.89c-.98,0-2,.05-3.09.14Z"/><path fill="#0e2841" d="M277.92,25.78c-2.78-1.74-6.1-2.6-9.96-2.6s-7.03.85-9.81,2.55c-2.78,1.7-4.94,4.08-6.46,7.14-1.52,3.06-2.28,6.6-2.28,10.62s.75,7.52,2.25,10.58,3.63,5.45,6.4,7.19c2.77,1.74,6.07,2.6,9.9,2.6s7.14-.86,9.92-2.59c2.78-1.72,4.92-4.12,6.42-7.17s2.25-6.6,2.25-10.62-.74-7.48-2.23-10.53c-1.49-3.04-3.62-5.44-6.4-7.17ZM276.86,53.83c-1.96,2.66-4.93,4-8.9,4s-6.82-1.31-8.81-3.92c-2-2.62-3-6.09-3-10.42,0-2.81.43-5.28,1.28-7.42.86-2.14,2.15-3.82,3.89-5.03,1.74-1.21,3.95-1.82,6.64-1.82,3.95,0,6.91,1.3,8.88,3.89,1.97,2.59,2.96,6.05,2.96,10.38s-.98,7.68-2.94,10.35Z"/><path fill="#0e2841" d="M310.6,24.02c-1.31.08-2.59.33-3.85.75-1.26.42-2.39,1.03-3.39,1.84-.9.64-1.72,1.46-2.44,2.46-.31.42-.58.88-.84,1.34v-6.15h-5.67v38.54h6.39v-19.34c0-1.52.13-3.02.39-4.48.26-1.46.73-2.82,1.41-4.07.68-1.25,1.64-2.33,2.87-3.23,1.36-.98,2.83-1.55,4.42-1.71,1.59-.17,3.06-.08,4.39.25v-5.96c-1.14-.24-2.37-.31-3.68-.23Z"/><path fill="#0e2841" d="M360.56,23.25c-2.57,0-4.88.57-6.92,1.71-2,1.11-3.57,2.67-4.74,4.66,0,0,0,0,0,0-1.05-2.03-2.53-3.6-4.46-4.71-1.93-1.11-4.19-1.66-6.78-1.66s-4.91.57-6.96,1.71c-1.6.89-2.92,2.04-4,3.43v-4.14h-5.67v38.54h6.39v-24.48c0-2.81.77-5.07,2.32-6.8,1.55-1.72,3.57-2.59,6.07-2.59s4.54.84,6.07,2.53c1.52,1.69,2.28,4,2.28,6.92l-.04,24.41h6.32l.03-24.48h0c0-2.16.4-3.94,1.21-5.32.81-1.38,1.86-2.4,3.14-3.07s2.64-1,4.07-1c2.45,0,4.44.82,5.98,2.44,1.53,1.63,2.3,3.88,2.3,6.76l-.04,24.66h6.35l.04-26.05c0-4.09-1.15-7.36-3.46-9.81-2.31-2.45-5.47-3.68-9.49-3.68Z"/><path fill="#0e2841" d="M412.4,30.71c-1.09-2.52-2.9-4.41-5.41-5.66-2.51-1.25-5.51-1.87-9.01-1.87-4.35,0-7.86.96-10.53,2.89-2.66,1.93-4.46,4.58-5.39,7.96l6.03,1.82c.71-2.35,1.94-4.07,3.69-5.14,1.75-1.07,3.79-1.61,6.12-1.61,3.52,0,5.99.83,7.42,2.48,1.28,1.49,1.96,3.68,2.06,6.58-1.37.19-2.78.38-4.27.58-2.33.31-4.63.65-6.89,1.02-2.26.37-4.31.8-6.14,1.3-1.95.57-3.63,1.36-5.05,2.35-1.42,1-2.5,2.24-3.26,3.71-.76,1.48-1.14,3.22-1.14,5.25s.49,3.97,1.48,5.71c.99,1.74,2.45,3.13,4.39,4.19,1.94,1.06,4.35,1.59,7.23,1.59,3.71,0,6.87-.79,9.49-2.37,1.9-1.15,3.49-2.72,4.78-4.7v6h5.64v-23.84c0-1.52-.07-2.98-.21-4.37-.14-1.39-.49-2.68-1.03-3.87ZM406.69,49.65c-.31,1.59-.98,3.06-2,4.41-1.02,1.34-2.37,2.43-4.05,3.25-1.68.82-3.66,1.23-5.94,1.23-1.83,0-3.31-.3-4.44-.89-1.13-.59-1.96-1.37-2.5-2.32-.54-.95-.8-1.95-.8-3,0-1.19.28-2.19.84-3.02.56-.82,1.3-1.5,2.21-2.03.92-.54,1.9-.97,2.94-1.3,1.43-.4,3.03-.75,4.8-1.03,1.77-.29,3.66-.56,5.67-.82,1.28-.17,2.59-.36,3.89-.54-.01.61-.03,1.31-.06,2.11-.05,1.45-.24,2.77-.57,3.96Z"/><path fill="#0e2841" d="M454.97,31.92c-.67-1.59-1.58-3.04-2.75-4.35s-2.63-2.36-4.39-3.14c-1.76-.79-3.89-1.18-6.39-1.18-3.31,0-6.18.72-8.62,2.16-1.67.98-3.07,2.27-4.23,3.84v-5h-5.71v38.54h6.42v-20.3c0-2.24.26-4.18.77-5.83.51-1.65,1.23-3.02,2.16-4.1s2.04-1.9,3.34-2.44c1.3-.55,2.74-.82,4.34-.82,2.05,0,3.74.39,5.08,1.18,1.34.78,2.41,1.86,3.19,3.21s1.34,2.88,1.68,4.57c.33,1.69.5,3.44.5,5.25v19.3h6.42v-21.3c0-1.45-.14-3.01-.41-4.67-.27-1.66-.74-3.29-1.41-4.89Z"/><path fill="#0e2841" d="M475.42,31.04c1.71-1.22,3.89-1.84,6.53-1.84,2.33,0,4.41.62,6.23,1.86,1.82,1.24,3.15,2.97,3.98,5.21l6.28-1.89c-1-3.47-2.97-6.21-5.91-8.21-2.94-2-6.44-3-10.51-3-3.85,0-7.15.86-9.88,2.59-2.74,1.73-4.84,4.12-6.32,7.17-1.48,3.06-2.22,6.58-2.25,10.58.02,3.92.75,7.42,2.19,10.49,1.44,3.07,3.52,5.48,6.24,7.23,2.72,1.75,6.04,2.62,9.94,2.62s7.41-.95,10.24-2.85c2.83-1.9,4.91-4.65,6.24-8.24l-6.42-1.68c-.88,2.19-2.15,3.86-3.8,5.01-1.65,1.15-3.74,1.73-6.26,1.73-3.83,0-6.71-1.31-8.65-3.94-1.94-2.63-2.93-6.08-2.98-10.37.02-2.78.45-5.25,1.28-7.4.83-2.15,2.11-3.84,3.82-5.07Z"/><path fill="#0e2841" d="M530.99,25.85c-2.72-1.78-6.02-2.68-9.9-2.68s-6.99.84-9.76,2.52c-2.77,1.68-4.93,4.06-6.48,7.14-1.55,3.08-2.32,6.73-2.32,10.94s.79,7.54,2.35,10.54c1.57,3.01,3.76,5.35,6.58,7.03,2.82,1.68,6.12,2.52,9.9,2.52s7.11-.93,10.12-2.8c3.01-1.87,5.26-4.5,6.76-7.9l-6.1-2.1c-1.07,2.19-2.55,3.87-4.42,5.03-1.88,1.17-4.09,1.75-6.64,1.75-3.78,0-6.7-1.25-8.74-3.75-1.77-2.16-2.77-5.09-3.01-8.78h29.56c.19-4.57-.4-8.5-1.77-11.81-1.37-3.31-3.41-5.85-6.14-7.64ZM512.35,32.67c2.05-2.52,5.03-3.78,8.96-3.78,3.66,0,6.42,1.17,8.28,3.51,1.46,1.85,2.36,4.46,2.72,7.8h-22.83c.38-3.13,1.34-5.64,2.88-7.53Z"/><path fill="#0e2841" d="M592.18,14.56c-1.89-1.49-4.23-2.44-7.01-2.87-.64-.12-1.31-.2-2-.23-.69-.04-1.28-.05-1.78-.05h-20.3v51.38h6.35v-18.98h13.95c.5,0,1.09-.02,1.78-.07.69-.05,1.36-.12,2-.21,2.76-.43,5.08-1.38,6.98-2.85s3.32-3.34,4.28-5.58,1.45-4.74,1.45-7.48-.48-5.19-1.43-7.44c-.95-2.25-2.37-4.12-4.26-5.6ZM590.65,31.79c-.49,1.37-1.24,2.56-2.27,3.57-1.02,1.01-2.35,1.71-4,2.09-.52.12-1.08.2-1.66.25-.58.05-1.1.07-1.55.07h-13.74v-20.34h13.74c.45,0,.97.02,1.55.07.58.05,1.14.13,1.66.25,1.64.38,2.97,1.08,4,2.09,1.02,1.01,1.78,2.2,2.27,3.57.49,1.37.73,2.77.73,4.19s-.24,2.82-.73,4.19Z"/><path fill="#0e2841" d="M631.77,44.55c0,2.21-.26,4.15-.77,5.82-.51,1.67-1.23,3.04-2.16,4.12s-2.04,1.9-3.34,2.44c-1.3.55-2.74.82-4.34.82-2.02,0-3.71-.39-5.05-1.18-1.34-.79-2.41-1.86-3.21-3.21-.8-1.36-1.36-2.88-1.69-4.57-.33-1.69-.5-3.44-.5-5.25v-19.3h-6.42v21.3c0,1.45.14,3.01.41,4.67.27,1.67.74,3.29,1.41,4.89.67,1.59,1.58,3.04,2.75,4.35,1.17,1.31,2.63,2.35,4.39,3.14,1.76.78,3.89,1.18,6.39,1.18,3.31,0,6.18-.72,8.62-2.16,1.67-.98,3.07-2.27,4.23-3.84v5h5.67V24.25h-6.39v20.3Z"/><rect fill="#0e2841" x="648.86" y="10.33" width="6.35" height="52.45"/><path fill="#0e2841" d="M690.45,43.25c-1.96-1.01-4.65-1.94-8.05-2.8-3.02-.76-5.32-1.44-6.9-2.03-1.58-.59-2.66-1.22-3.25-1.87-.58-.65-.87-1.46-.87-2.41,0-1.64.78-2.95,2.34-3.93,1.56-.98,3.59-1.43,6.08-1.36,2.62.07,4.77.71,6.46,1.91s2.69,2.82,3,4.87l6.49-1.18c-.26-2.26-1.1-4.24-2.52-5.94-1.42-1.7-3.28-3.02-5.58-3.94-2.31-.93-4.92-1.39-7.85-1.39s-5.54.47-7.76,1.41c-2.22.94-3.96,2.25-5.19,3.94-1.24,1.69-1.86,3.66-1.86,5.92,0,1.86.42,3.43,1.25,4.71.83,1.28,2.22,2.41,4.17,3.37,1.95.96,4.63,1.9,8.03,2.8,3.14.86,5.49,1.58,7.05,2.18,1.56.6,2.59,1.23,3.09,1.91.5.68.75,1.55.75,2.62,0,1.88-.76,3.37-2.27,4.46-1.51,1.09-3.57,1.64-6.19,1.64-2.78,0-5.11-.61-6.99-1.84-1.88-1.23-3.08-2.88-3.6-4.98l-6.49,1.04c.67,3.62,2.47,6.43,5.41,8.44,2.94,2.01,6.7,3.02,11.29,3.02s8.58-1.06,11.31-3.19c2.74-2.13,4.1-5.05,4.1-8.76,0-2-.42-3.68-1.25-5.05-.83-1.37-2.23-2.56-4.19-3.57Z"/><path fill="#0e2841" d="M734.71,45.3h3.28c.19-4.57-.4-8.5-1.77-11.81-1.37-3.31-3.41-5.85-6.14-7.64-2.72-1.78-6.02-2.68-9.9-2.68s-6.99.84-9.76,2.52c-2.77,1.68-4.93,4.06-6.48,7.14-1.55,3.08-2.32,6.73-2.32,10.94s.79,7.54,2.35,10.54c1.57,3.01,3.76,5.35,6.58,7.03,2.82,1.68,6.12,2.52,9.9,2.52s7.11-.93,10.12-2.8c3.01-1.87,5.26-4.5,6.76-7.9l-6.1-2.1c-1.07,2.19-2.55,3.87-4.42,5.03-1.88,1.17-4.09,1.75-6.64,1.75-3.78,0-6.7-1.25-8.74-3.75-1.77-2.16-2.77-5.09-3.01-8.78h26.27ZM711.45,32.67c2.05-2.52,5.03-3.78,8.96-3.78,3.66,0,6.42,1.17,8.28,3.51,1.46,1.85,2.36,4.46,2.72,7.8h-22.83c.38-3.13,1.34-5.64,2.88-7.53Z"/><path fill="url(#lg-a)" d="M96.94,41.01c-.31-.67-.91-1.08-1.56-1.08h-13.37c-.21,0-.43.07-.65.18.08-.21.12-.41.12-.61V1.69c0-.93-.65-1.69-1.44-1.69-.48,0-.81.27-1.01.5l-30.2,35.92c-.29.34-.71.54-1.15.54h-30.57c-.13,0-.26.03-.4.08.15-.32.23-.62.23-.93v-16.13c0-1.18-.79-2.11-1.8-2.11-.61,0-1.03.35-1.27.64L.52,34.64c-.57.68-.68,1.66-.28,2.5.31.67.91,1.08,1.56,1.08h13.37c.21,0,.43-.07.65-.18-.08.21-.12.41-.12.61v37.82c0,.93.65,1.69,1.44,1.69.48,0,.81-.27,1.01-.5l30.2-35.92c.29-.34.71-.54,1.15-.54h30.57c.13,0,.26-.03.4-.08-.15.32-.23.62-.23.94v16.13c0,1.18.79,2.11,1.8,2.11.61,0,1.03-.35,1.27-.64l13.37-16.13c.57-.68.68-1.66.28-2.5Z"/></svg></span>
-      <span class="pp-badge pp-badge-blue">Staging Reskin · Design System v2.1</span>
+      <span class="pp-badge pp-badge-blue">UI Kit &amp; Design System v2.2</span>
     </div>
   </header>
   <main class="pp-main" style="display:grid;gap:24px;">
     <div class="pp-navy-rail" style="padding:36px 40px;">
       <div>
         <p class="pp-eyebrow pp-eyebrow-dark">PerformancePulse-Brand-202611 · WCAG 2.2 AA</p>
-        <h1 class="pp-display pp-display-dark" style="margin-bottom:8px;">Editorial Precision Reskin System</h1>
-        <p class="pp-lead pp-lead-dark" style="max-width:720px;">CSS custom properties, color weighting, typography scale, and component states powering the redesigned Pulse Check and Portfolio Check flows.</p>
+        <h1 class="pp-display pp-display-dark" style="margin-bottom:8px;">Performance Pulse UI Kit</h1>
+        <p class="pp-lead pp-lead-dark" style="max-width:720px;">Complete, self-contained component library &amp; CSS custom properties powering Pulse Check, Portfolio Check, and the Operator Console — ready to port directly into the codebase UI kit.</p>
+        <nav class="uikit-toc" aria-label="UI Kit sections">
+          <a href="#sec-tokens">01 · Color Tokens</a>
+          <a href="#sec-type">02 · Type &amp; CTAs</a>
+          <a href="#sec-progress">03 · Progress &amp; Steppers</a>
+          <a href="#sec-chips">04 · Chips &amp; Badges</a>
+          <a href="#sec-forms">05 · Forms &amp; OTP</a>
+          <a href="#sec-rail">06 · Collapsible Rail</a>
+          <a href="#sec-cards">07 · KPIs &amp; Table</a>
+          <a href="#sec-vendors">08 · Vendor Marks</a>
+        </nav>
       </div>
     </div>
 
-    <section class="pp-card">
+    <section class="pp-card" id="sec-tokens">
       <p class="pp-eyebrow">01 · Color Tokens &amp; Weighting</p>
       <h2 class="pp-h2" style="margin-bottom:16px;">Paper canvas, White cards, Navy anchors, sparing Orange signal</h2>
       <div class="sg-grid">
@@ -1007,7 +1446,7 @@ html.pp-in-iframe .pp-theme-fab { display: none !important; }
       </div>
     </section>
 
-    <section class="pp-card">
+    <section class="pp-card" id="sec-type">
       <p class="pp-eyebrow">02 · Typography &amp; Controls</p>
       <h2 class="pp-h2" style="margin-bottom:16px;">Instrument Serif display + Manrope UI</h2>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;align-items:start;">
@@ -1028,8 +1467,240 @@ html.pp-in-iframe .pp-theme-fab { display: none !important; }
       </div>
     </section>
 
-    <section class="pp-card">
-      <p class="pp-eyebrow">03 · System Logo Badges</p>
+        <section class="pp-card" id="sec-progress">
+      <p class="pp-eyebrow">03 · Progress Indicators &amp; Steppers</p>
+      <h2 class="pp-h2" style="margin-bottom:16px;">Wizard steppers, 8-stage consultant pipeline &amp; scan progress</h2>
+      <p class="uikit-sub">Used across Pulse Check (5-step flow), Portfolio Check (multi-minute scan progress), and the Operator Console consultant workflow.</p>
+
+      <div style="display:grid;gap:22px;">
+        <div>
+          <div class="uikit-group-label">Horizontal Wizard Stepper (Pulse Check / Portfolio Check)</div>
+          <div class="uk-stepper" role="list" aria-label="Flow steps">
+            <div class="uk-step is-done" role="listitem"><span class="uk-step-dot">✓</span><span>Verify</span></div>
+            <span class="uk-step-line is-done" aria-hidden="true"></span>
+            <div class="uk-step is-done" role="listitem"><span class="uk-step-dot">✓</span><span>Scan</span></div>
+            <span class="uk-step-line is-done" aria-hidden="true"></span>
+            <div class="uk-step is-active" role="listitem"><span class="uk-step-dot">3</span><span>Systems</span></div>
+            <span class="uk-step-line" aria-hidden="true"></span>
+            <div class="uk-step" role="listitem"><span class="uk-step-dot">4</span><span>Questions</span></div>
+            <span class="uk-step-line" aria-hidden="true"></span>
+            <div class="uk-step" role="listitem"><span class="uk-step-dot">5</span><span>Results</span></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="uikit-group-label">8-Stage Consultant Pipeline (Operator Console)</div>
+          <div class="uk-pipeline">
+            <div class="uk-pipe-stage is-done"><span class="uk-pipe-num">01 · Done</span>Scoping</div>
+            <div class="uk-pipe-stage is-done"><span class="uk-pipe-num">02 · Done</span>Systems</div>
+            <div class="uk-pipe-stage is-done"><span class="uk-pipe-num">03 · Done</span>Evidence</div>
+            <div class="uk-pipe-stage is-active"><span class="uk-pipe-num">04 · Active</span>Interviews</div>
+            <div class="uk-pipe-stage"><span class="uk-pipe-num">05 · Next</span>Analysis</div>
+            <div class="uk-pipe-stage"><span class="uk-pipe-num">06 · Next</span>Scoring</div>
+            <div class="uk-pipe-stage"><span class="uk-pipe-num">07 · Next</span>QA Gate</div>
+            <div class="uk-pipe-stage"><span class="uk-pipe-num">08 · Next</span>Report</div>
+          </div>
+        </div>
+
+        <div class="uikit-grid-2">
+          <div class="uk-progress-wrap">
+            <div class="uk-progress-meta"><span>Outside-in portfolio scan · 14 of 22 companies</span><span>64%</span></div>
+            <div class="uk-progress-track" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100">
+              <div class="uk-progress-fill" style="width:64%;"></div>
+            </div>
+          </div>
+          <div class="uk-progress-wrap">
+            <div class="uk-progress-meta"><span>AI Maturity Score · 2.8 / 4.0 benchmark</span><span>70%</span></div>
+            <div class="uk-progress-track" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100">
+              <div class="uk-progress-fill" style="width:70%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="uikit-token-bar">Tokens: --pp-blue (#0070C0) · --pp-blue-tint · --pp-green-tint / --pp-green-ink · --pp-border</div>
+    </section>
+
+    <section class="pp-card" id="sec-chips">
+      <p class="pp-eyebrow">04 · Chips, Badges &amp; Lifecycle Pills</p>
+      <h2 class="pp-h2" style="margin-bottom:16px;">Engagement stage pills, semantic statuses &amp; signal dots</h2>
+      <p class="uikit-sub">Consistent pill geometry (<code>999px</code> radius) with WCAG 2.2 AA contrast in both Light and Dark themes.</p>
+
+      <div class="uikit-grid-2">
+        <div>
+          <div class="uikit-group-label">Company Lifecycle / Engagement Stage (Companies Table)</div>
+          <div class="uikit-row">
+            <span class="uk-chip uk-chip-scan"><span class="uk-chip-dot"></span>Public scan</span>
+            <span class="uk-chip uk-chip-pulse"><span class="uk-chip-dot"></span>Pulse check</span>
+            <span class="uk-chip uk-chip-assess"><span class="uk-chip-dot"></span>In assessment</span>
+          </div>
+        </div>
+        <div>
+          <div class="uikit-group-label">Operational &amp; Scoring Status Chips</div>
+          <div class="uikit-row">
+            <span class="uk-chip uk-chip-success">Baseline 3.0</span>
+            <span class="uk-chip uk-chip-warn">1 partial sync</span>
+            <span class="uk-chip uk-chip-danger">Staging 404</span>
+            <span class="uk-chip uk-chip-pulse">PE portfolio</span>
+            <span class="uk-chip uk-chip-scan">Internal spike</span>
+          </div>
+        </div>
+      </div>
+      <div class="uikit-token-bar">Tokens: --pp-radius-pill (999px) · --pp-blue-tint · --pp-green-tint · --pp-amber-tint · --pp-orange-tint</div>
+    </section>
+
+    <section class="pp-card" id="sec-forms">
+      <p class="pp-eyebrow">05 · Form Controls, OTP Row &amp; States</p>
+      <h2 class="pp-h2" style="margin-bottom:16px;">Accessible inputs, validation feedback &amp; 6-digit sign-in code</h2>
+      <div class="uikit-grid-2">
+        <div style="display:grid;gap:14px;">
+          <div class="uk-field">
+            <label class="uk-label" for="uk-email-ok">Work Email (Default / Focus)</label>
+            <input id="uk-email-ok" class="uk-input" type="email" value="scott.mcbride@perfpulse.ai" />
+            <span class="uk-help">We'll email a one-time 6-digit verification code.</span>
+          </div>
+          <div class="uk-field">
+            <label class="uk-label" for="uk-email-err">Company Domain (Validation Error)</label>
+            <input id="uk-email-err" class="uk-input is-error" type="text" value="not-a-valid-domain" aria-invalid="true" />
+            <span class="uk-help is-error">Enter a valid corporate domain like smartly.io.</span>
+          </div>
+        </div>
+        <div style="display:grid;gap:16px;">
+          <div class="uk-field">
+            <span class="uk-label">6-Digit OTP Verification Row</span>
+            <div class="uk-otp-row" aria-label="One-time verification code">
+              <input class="uk-otp-box is-filled" value="4" maxlength="1" aria-label="Digit 1" />
+              <input class="uk-otp-box is-filled" value="8" maxlength="1" aria-label="Digit 2" />
+              <input class="uk-otp-box is-filled" value="2" maxlength="1" aria-label="Digit 3" />
+              <input class="uk-otp-box" value="" placeholder="·" maxlength="1" aria-label="Digit 4" />
+              <input class="uk-otp-box" value="" placeholder="·" maxlength="1" aria-label="Digit 5" />
+              <input class="uk-otp-box" value="" placeholder="·" maxlength="1" aria-label="Digit 6" />
+            </div>
+            <span class="uk-help">Tabular numerals, 44×50 touch targets, instant blue focus/filled state.</span>
+          </div>
+          <div class="uikit-row">
+            <button class="pp-btn pp-btn-primary" type="button">Primary CTA →</button>
+            <button class="pp-btn pp-btn-secondary" type="button">Secondary</button>
+            <button class="pp-btn pp-btn-secondary" type="button" disabled style="opacity:.48;cursor:not-allowed;">Disabled</button>
+          </div>
+        </div>
+      </div>
+      <div class="uikit-token-bar">Tokens: --pp-border-strong · --pp-blue focus ring · --pp-orange error state · --pp-radius-md (14px)</div>
+    </section>
+
+    <section class="pp-card" id="sec-rail">
+      <p class="pp-eyebrow">06 · Navigation · Collapsible Icon Rail</p>
+      <h2 class="pp-h2" style="margin-bottom:16px;">Open (icons + labels) and Collapsed (icon-only rail with tooltips)</h2>
+      <p class="uikit-sub">Click the toggle button on the left rail to test the live collapse/expand transition. Both states share the same floating modular card shell.</p>
+      <div class="uk-rail-demo">
+        <div class="uk-rail" id="ukDemoRail">
+          <div class="uk-rail-head">
+            <span class="uk-rail-title">Sections</span>
+            <button type="button" class="uk-rail-toggle" id="ukDemoRailBtn" aria-label="Toggle sidebar rail" title="Collapse / expand">‹</button>
+          </div>
+          <button type="button" class="uk-rail-item is-active" title="Admin home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+            <span class="uk-rail-lbl">Admin home</span>
+          </button>
+          <button type="button" class="uk-rail-item" title="Companies">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1m4 0h1M9 11h1m4 0h1M9 15h6"/></svg>
+            <span class="uk-rail-lbl">Companies</span>
+          </button>
+          <button type="button" class="uk-rail-item" title="Pulse checks">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+            <span class="uk-rail-lbl">Pulse checks</span>
+          </button>
+          <div class="uk-rail-div"></div>
+          <button type="button" class="uk-rail-item" title="Reports">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+            <span class="uk-rail-lbl">Reports</span>
+          </button>
+        </div>
+
+        <div class="uk-rail is-collapsed" aria-label="Collapsed icon rail static reference">
+          <div class="uk-rail-head">
+            <span class="uk-rail-title">Sections</span>
+            <span class="uk-rail-toggle" aria-hidden="true">›</span>
+          </div>
+          <span class="uk-rail-item is-active" title="Admin home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+          </span>
+          <span class="uk-rail-item" title="Companies">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1m4 0h1M9 11h1m4 0h1M9 15h6"/></svg>
+          </span>
+          <span class="uk-rail-item" title="Pulse checks">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+          </span>
+          <div class="uk-rail-div"></div>
+          <span class="uk-rail-item" title="Reports">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+          </span>
+        </div>
+      </div>
+      <div class="uikit-token-bar">Specs: Open 236–264px · Collapsed 62px · 17–18px stroke SVG (1.8px) · Active pill --pp-blue-tint / --pp-blue</div>
+    </section>
+
+    <section class="pp-card" id="sec-cards">
+      <p class="pp-eyebrow">07 · KPI Tiles &amp; Data Table Pattern</p>
+      <h2 class="pp-h2" style="margin-bottom:16px;">Modular metric tiles &amp; operator directory table</h2>
+      <div class="uikit-grid-3" style="margin-bottom:20px;">
+        <div class="uk-kpi">
+          <span class="uk-kpi-lbl">Pulse Check Companies</span>
+          <span class="uk-kpi-val">57</span>
+          <span class="uk-kpi-foot"><span class="uk-chip uk-chip-success">+6 this week</span></span>
+        </div>
+        <div class="uk-kpi">
+          <span class="uk-kpi-lbl">Completed Baselines</span>
+          <span class="uk-kpi-val">30</span>
+          <span class="uk-kpi-foot">Median score 2.4 / 4.0</span>
+        </div>
+        <div class="uk-kpi">
+          <span class="uk-kpi-lbl">Pending Firm Requests</span>
+          <span class="uk-kpi-val">13</span>
+          <span class="uk-kpi-foot"><span class="uk-chip uk-chip-warn">3 awaiting review</span></span>
+        </div>
+      </div>
+
+      <div class="uk-table-wrap">
+        <table class="uk-table">
+          <thead>
+            <tr>
+              <th>Company</th>
+              <th>PE Firm</th>
+              <th>Engagement Stage</th>
+              <th>Status</th>
+              <th style="text-align:right;">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Modern Campus</strong><div style="font-size:12px;color:var(--pp-ink-muted);">moderncampus.com</div></td>
+              <td><span class="uk-chip uk-chip-pulse">PE portfolio</span></td>
+              <td><span class="uk-chip uk-chip-pulse"><span class="uk-chip-dot"></span>Pulse check</span></td>
+              <td><span class="uk-chip uk-chip-success">Baseline 1.8</span></td>
+              <td style="text-align:right;"><a href="#sec-cards" class="uk-table-action">Open →</a></td>
+            </tr>
+            <tr>
+              <td><strong>Animal Health Certificates</strong><div style="font-size:12px;color:var(--pp-ink-muted);">animalhealthcertificates.com</div></td>
+              <td><span class="uk-chip uk-chip-assess">Existing client</span></td>
+              <td><span class="uk-chip uk-chip-assess"><span class="uk-chip-dot"></span>In assessment</span></td>
+              <td><span class="uk-chip uk-chip-warn">1 partial sync</span></td>
+              <td style="text-align:right;"><a href="#sec-cards" class="uk-table-action">Inspect →</a></td>
+            </tr>
+            <tr>
+              <td><strong>Smartly.io</strong><div style="font-size:12px;color:var(--pp-ink-muted);">smartly.io</div></td>
+              <td><span class="uk-chip uk-chip-pulse">PE portfolio</span></td>
+              <td><span class="uk-chip uk-chip-scan"><span class="uk-chip-dot"></span>Public scan</span></td>
+              <td><span class="uk-chip uk-chip-success">Scan complete</span></td>
+              <td style="text-align:right;"><a href="#sec-cards" class="uk-table-action">Pulse view →</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="uikit-token-bar">Tokens: --pp-shadow-card · --pp-radius-lg (20px) · tabular-nums KPI display · 1px --pp-border row dividers</div>
+    </section>
+
+    <section class="pp-card" id="sec-vendors">
+      <p class="pp-eyebrow">08 · System Logo Badges</p>
       <h2 class="pp-h2" style="margin-bottom:14px;">Inline SVG vendor marks (15 systems, zero external image dependencies)</h2>
       <div style="display:flex;flex-wrap:wrap;gap:9px;">
         <span class="pp-sys-chip"><span class="pp-sys-logo" style="background:#F3F2EE;"><svg fill="#191919" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="14" height="14" aria-hidden="true"><path d="M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z"/></svg></span><span>Anthropic</span></span>
@@ -1057,6 +1728,18 @@ html.pp-in-iframe .pp-theme-fab { display: none !important; }
 
 
 
+<script>
+(function() {
+  var btn = document.getElementById('ukDemoRailBtn');
+  var rail = document.getElementById('ukDemoRail');
+  if (btn && rail) {
+    btn.addEventListener('click', function() {
+      var collapsed = rail.classList.toggle('is-collapsed');
+      btn.textContent = collapsed ? '›' : '‹';
+    });
+  }
+})();
+</script>
 <!-- PP-THEME-BRIDGE-START -->
 <button id="ppThemeFab" class="pp-theme-fab" type="button" aria-label="Toggle dark mode" title="Toggle Light / Dark mode">
   <span id="ppThemeFabIcon" aria-hidden="true">🌙</span>

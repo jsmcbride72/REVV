@@ -1021,7 +1021,58 @@ html[data-theme="dark"] .pp-step-btn[aria-current="step"] {
 html.pp-in-iframe .pp-theme-fab { display: none !important; }
 /* === PP-DARK-MODE-END === */
 
-</style>
+
+    /* === T-28: Captive-Audience "While We Scan" Showcase === */
+    .wws-progress-box { margin-top: 18px; padding: 14px 16px; border-radius: 12px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); }
+    .wws-progress-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #C7D8E8; margin-bottom: 8px; font-weight: 600; }
+    .wws-progress-track { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.14); overflow: hidden; }
+    .wws-progress-fill { height: 100%; width: 65%; border-radius: 999px; background: linear-gradient(90deg, #38A3F1, #7CC8F8); transition: width 0.5s ease; }
+    .wws-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .wws-tabs { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--pp-paper, #F2F5F9); border: 1px solid var(--pp-border, #DCE3EC); gap: 2px; }
+    .wws-tab { border: none; background: transparent; color: var(--pp-ink-muted, #516274); font-size: 12.5px; font-weight: 600; padding: 6px 13px; border-radius: 999px; cursor: pointer; transition: all 0.15s ease; }
+    .wws-tab.is-active { background: var(--pp-surface, #FFFFFF); color: var(--pp-navy, #0E2841); box-shadow: 0 1px 3px rgba(14,40,65,0.10); }
+    .wws-draft-tag { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; margin-left: 8px; vertical-align: middle; }
+    .wws-stage { position: relative; min-height: 268px; border-radius: 14px; background: var(--pp-paper, #F7F9FC); border: 1px solid var(--pp-border, #DCE3EC); padding: 26px 26px 22px; display: flex; flex-direction: column; justify-content: space-between; }
+    .wws-slide { display: none; }
+    .wws-slide.is-active { display: block; }
+    @keyframes wwsFade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .wws-slide-kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: #005A9E; margin-bottom: 10px; }
+    .wws-slide-num { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 6px; background: #EBF5FC; color: #005A9E; font-size: 11px; font-weight: 700; }
+    .wws-slide-title { font-family: var(--pp-font-display, 'Cormorant Garamond', Georgia, serif); font-size: 30px; line-height: 1.14; font-weight: 600; color: #0E2841; margin: 0 0 12px; }
+    .wws-slide-body { font-size: 14.5px; line-height: 1.6; color: #334155; margin: 0 0 18px; max-width: 56ch; }
+    .wws-slide-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .wws-slide-pill { font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--pp-surface, #FFFFFF); border: 1px solid var(--pp-border, #DCE3EC); color: var(--pp-navy, #0E2841); }
+    .wws-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--pp-border, #DCE3EC); }
+    .wws-dots { display: flex; align-items: center; gap: 7px; }
+    .wws-dot { width: 8px; height: 8px; border-radius: 999px; border: none; padding: 0; background: #CBD5E1; cursor: pointer; transition: all 0.2s ease; }
+    .wws-dot.is-active { width: 24px; background: #0070C0; }
+    .wws-nav-btns { display: flex; align-items: center; gap: 8px; }
+    .wws-ctrl-btn { display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--pp-border, #CBD5E1); background: var(--pp-surface, #FFFFFF); color: var(--pp-navy, #0E2841); font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    .wws-ctrl-btn:hover { border-color: #0070C0; color: #005A9E; }
+    .wws-video-box { display: none; border-radius: 14px; overflow: hidden; border: 1px solid #1E3A5F; background: linear-gradient(145deg, #0E2841 0%, #15395B 55%, #0B1F33 100%); color: #FFFFFF; padding: 28px 24px; min-height: 268px; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px; }
+    .wws-video-box.is-active { display: flex; }
+    .wws-play-btn { width: 64px; height: 64px; border-radius: 50%; border: 2px solid rgba(124,200,248,0.65); background: rgba(0,112,192,0.32); color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.15s ease, background 0.15s ease; }
+    .wws-play-btn:hover { transform: scale(1.06); background: rgba(0,112,192,0.55); }
+    .wws-video-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px; background: rgba(255,255,255,0.12); color: #BAE6FD; font-size: 11.5px; font-weight: 600; }
+    .wws-video-caption { font-size: 12.5px; color: #C7D8E8; max-width: 42ch; margin: 0; }
+
+    :root[data-theme="dark"] .wws-tabs { background: #0B1929; border-color: #213B56; }
+    :root[data-theme="dark"] .wws-tab { color: #94A3B8; }
+    :root[data-theme="dark"] .wws-tab.is-active { background: #142B42; color: #F1F5F9; }
+    :root[data-theme="dark"] .wws-draft-tag { background: rgba(245,158,11,0.18); color: #FCD34D; border-color: rgba(245,158,11,0.38); }
+    :root[data-theme="dark"] .wws-stage { background: #0B1929; border-color: #213B56; }
+    :root[data-theme="dark"] .wws-slide-kicker { color: #7CC8F8; }
+    :root[data-theme="dark"] .wws-slide-num { background: rgba(56,163,241,0.2); color: #BAE6FD; }
+    :root[data-theme="dark"] .wws-slide-title { color: #F8FAFC; }
+    :root[data-theme="dark"] .wws-slide-body { color: #CBD5E1; }
+    :root[data-theme="dark"] .wws-slide-pill { background: #142B42; border-color: #2B4866; color: #E2E8F0; }
+    :root[data-theme="dark"] .wws-controls { border-color: #213B56; }
+    :root[data-theme="dark"] .wws-dot { background: #334E68; }
+    :root[data-theme="dark"] .wws-dot.is-active { background: #38A3F1; }
+    :root[data-theme="dark"] .wws-ctrl-btn { background: #142B42; border-color: #2B4866; color: #E2E8F0; }
+    :root[data-theme="dark"] .wws-ctrl-btn:hover { border-color: #7CC8F8; color: #BAE6FD; }
+
+  </style>
 </head>
 <body>
   <header class="pp-header">
@@ -1152,44 +1203,112 @@ html.pp-in-iframe .pp-theme-fab { display: none !important; }
       </div>
     </section>
 
-    <!-- STEP 3A: BRANDED PORTFOLIO DISCOVERY (Replaces plain grey skeleton) -->
+    <!-- STEP 3A: CAPTIVE-AUDIENCE PORTFOLIO SCAN WAIT STATE (Pinned live progress + While We Scan showcase) -->
     <section id="view-discover" class="pp-view" aria-labelledby="p-discover">
       <div class="pp-split">
-        <aside class="pp-navy-rail">
+        <aside class="pp-navy-rail" aria-label="Live scan progress">
           <div>
-            <p class="pp-eyebrow pp-eyebrow-dark">Your portfolio</p>
-            <h1 id="p-discover" class="pp-display pp-display-dark">Building KKR’s portfolio view.</h1>
-            <p class="pp-lead pp-lead-dark">Reading public holdings from <strong style="color:#FFF;">kkr.com/invest/portfolio</strong> and matching company domains.</p>
+            <p class="pp-eyebrow pp-eyebrow-dark">Checking your firm</p>
+            <h1 id="p-discover" class="pp-display pp-display-dark">Building your portfolio view.</h1>
+            <p class="pp-lead pp-lead-dark">Live outside-in scan stays pinned here while we map active holdings and public technology signals.</p>
           </div>
           <ol class="pp-rail-list">
-            <li class="pp-rail-item"><span class="pp-rail-num">✓</span><div><strong>Firm profile confirmed</strong>Kohlberg Kravis Roberts &amp; Co. L.P.</div></li>
-            <li class="pp-rail-item"><span class="pp-rail-num">2</span><div><strong>Extracting active holdings</strong>Scanning public portfolio directory &amp; sectors…</div></li>
-            <li class="pp-rail-item"><span class="pp-rail-num">3</span><div><strong>Checking public AI signals</strong>Preparing your interactive portfolio table.</div></li>
+            <li class="pp-rail-item"><span class="pp-rail-num">&#10003;</span><div><strong>Reading the firm&rsquo;s website</strong>Confirmed public domain &amp; portfolio index</div></li>
+            <li class="pp-rail-item"><span class="pp-rail-num">&#10003;</span><div><strong>Confirming it&rsquo;s a private equity firm</strong>Verified firm profile &amp; investment focus</div></li>
+            <li class="pp-rail-item"><span class="pp-rail-num">3</span><div><strong>Matching your email to the firm</strong>Checking domain match &amp; access scope&hellip;</div></li>
+            <li class="pp-rail-item"><span class="pp-rail-num">4</span><div><strong>Finding where it lists its companies</strong>Scanning active holdings &amp; public AI signals</div></li>
           </ol>
-          <div class="pp-rail-foot">
-            <span>Status:</span>
-            <span>Populated portfolio table reskin will slot in here as soon as the staging capture clears cooldown.</span>
+          <div class="wws-progress-box" role="status" aria-live="polite">
+            <div class="wws-progress-meta">
+              <span>Scanning holdings &middot; 11 of 17 companies</span>
+              <span>65%</span>
+            </div>
+            <div class="wws-progress-track">
+              <div class="wws-progress-fill"></div>
+            </div>
           </div>
         </aside>
 
         <div class="pp-card">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <div class="wws-head">
             <div>
-              <p class="pp-eyebrow" style="margin-bottom:2px;">Live discovery</p>
-              <h2 class="pp-h2" style="font-size:26px;margin:0;">Scanning portfolio companies…</h2>
+              <p class="pp-eyebrow" style="margin-bottom:2px;">While we scan <span class="wws-draft-tag">Draft copy</span></p>
+              <h2 class="pp-h2" style="font-size:24px;margin:0;">How Performance Pulse works</h2>
             </div>
-            <span class="pp-badge pp-badge-blue">In progress</span>
+            <div class="wws-tabs" role="tablist" aria-label="While we scan view">
+              <button id="wwsTabSlides" class="wws-tab is-active" type="button" role="tab" aria-selected="true" onclick="setWwsMode('slides')">Overview slides</button>
+              <button id="wwsTabVideo" class="wws-tab" type="button" role="tab" aria-selected="false" onclick="setWwsMode('video')">Video walkthrough</button>
+            </div>
           </div>
-          <div class="pp-discover-grid">
-            <div class="pp-discover-tile"><div style="font-size:12px;font-weight:700;color:var(--pp-blue);margin-bottom:10px;">HOLDINGS FOUND</div><div class="pp-shimmer" style="width:72%;margin-bottom:8px;"></div><div class="pp-shimmer" style="width:45%;"></div></div>
-            <div class="pp-discover-tile"><div style="font-size:12px;font-weight:700;color:var(--pp-blue);margin-bottom:10px;">SECTORS MAPPED</div><div class="pp-shimmer" style="width:65%;margin-bottom:8px;"></div><div class="pp-shimmer" style="width:52%;"></div></div>
-            <div class="pp-discover-tile"><div style="font-size:12px;font-weight:700;color:var(--pp-blue);margin-bottom:10px;">DOMAINS VERIFIED</div><div class="pp-shimmer" style="width:80%;margin-bottom:8px;"></div><div class="pp-shimmer" style="width:40%;"></div></div>
+
+          <!-- Overview Slides Panel -->
+          <div id="wwsSlidesPane" class="wws-stage" role="region" aria-roledescription="carousel" aria-label="Performance Pulse overview slides">
+            <div>
+              <article class="wws-slide is-active" data-slide="0">
+                <div class="wws-slide-kicker"><span class="wws-slide-num">1</span> Outside-In Portfolio Visibility</div>
+                <h3 class="wws-slide-title">See how AI and core platforms show up across your portfolio.</h3>
+                <p class="wws-slide-body">Performance Pulse maps public technology and AI signals across portfolio companies so operating partners can spot shared platforms and early priorities before a single kickoff call.</p>
+                <div class="wws-slide-pills">
+                  <span class="wws-slide-pill">Zero lift from portfolio teams</span>
+                  <span class="wws-slide-pill">AI &amp; shared platform overlap</span>
+                </div>
+              </article>
+
+              <article class="wws-slide" data-slide="1">
+                <div class="wws-slide-kicker"><span class="wws-slide-num">2</span> From Public Signals to Verified Evidence</div>
+                <h3 class="wws-slide-title">Start with public facts. Go deeper only where it matters.</h3>
+                <p class="wws-slide-body">Move seamlessly from an outside-in footprint to a structured Pulse Check or full Benchmark assessment backed by read-only system evidence and role-scoped visibility.</p>
+                <div class="wws-slide-pills">
+                  <span class="wws-slide-pill">Public scan &rarr; Pulse Check &rarr; Benchmark</span>
+                  <span class="wws-slide-pill">Read-only evidence</span>
+                </div>
+              </article>
+
+              <article class="wws-slide" data-slide="2">
+                <div class="wws-slide-kicker"><span class="wws-slide-num">3</span> Built for Operating Partners and CTOs</div>
+                <h3 class="wws-slide-title">One shared view for the firm, private at the company level.</h3>
+                <p class="wws-slide-body">Compare readiness and shared tooling across the portfolio while keeping each company&rsquo;s detailed evidence scoped to the right owners.</p>
+                <div class="wws-slide-pills">
+                  <span class="wws-slide-pill">Role-scoped privacy</span>
+                  <span class="wws-slide-pill">Cross-portfolio comparison</span>
+                </div>
+              </article>
+
+              <article class="wws-slide" data-slide="3">
+                <div class="wws-slide-kicker"><span class="wws-slide-num">4</span> Evidence-Backed Priorities</div>
+                <h3 class="wws-slide-title">Turn findings into a practical plan leadership can act on.</h3>
+                <p class="wws-slide-body">Every engagement closes with a consultant-reviewed executive report grounded in evidence, helping leadership align on clear next steps without guesswork.</p>
+                <div class="wws-slide-pills">
+                  <span class="wws-slide-pill">Consultant-reviewed report</span>
+                  <span class="wws-slide-pill">Actionable priorities</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="wws-controls">
+              <div class="wws-dots" role="tablist" aria-label="Slide selector">
+                <button class="wws-dot is-active" type="button" aria-label="Slide 1 of 4" onclick="goWwsSlide(0)"></button>
+                <button class="wws-dot" type="button" aria-label="Slide 2 of 4" onclick="goWwsSlide(1)"></button>
+                <button class="wws-dot" type="button" aria-label="Slide 3 of 4" onclick="goWwsSlide(2)"></button>
+                <button class="wws-dot" type="button" aria-label="Slide 4 of 4" onclick="goWwsSlide(3)"></button>
+                <span id="wwsCounter" style="font-size:12px;font-weight:600;color:var(--pp-ink-muted);margin-left:6px;">1 / 4</span>
+              </div>
+              <div class="wws-nav-btns">
+                <button id="wwsPauseBtn" class="wws-ctrl-btn" type="button" aria-pressed="false" onclick="toggleWwsAuto()">Pause</button>
+                <button class="wws-ctrl-btn" type="button" aria-label="Previous slide" onclick="stepWwsSlide(-1)">&larr; Prev</button>
+                <button class="wws-ctrl-btn" type="button" aria-label="Next slide" onclick="stepWwsSlide(1)">Next &rarr;</button>
+              </div>
+            </div>
           </div>
-          <div style="margin-top:20px;padding:18px;border-radius:14px;background:var(--pp-paper);border:1px solid var(--pp-border);display:grid;gap:12px;">
-            <div class="pp-shimmer" style="width:92%;"></div>
-            <div class="pp-shimmer" style="width:78%;"></div>
-            <div class="pp-shimmer" style="width:86%;"></div>
-            <div class="pp-shimmer" style="width:64%;"></div>
+
+          <!-- Future Video Walkthrough Slot -->
+          <div id="wwsVideoPane" class="wws-video-box" role="region" aria-label="Video walkthrough slot">
+            <span class="wws-video-badge">90-sec product walkthrough &middot; Video slot ready</span>
+            <button class="wws-play-btn" type="button" aria-label="Preview product walkthrough video" onclick="this.nextElementSibling.textContent='Video player slot ready — drop in an MP4, Vimeo, or Loom embed URL when recorded.'">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+            </button>
+            <h3 style="margin:0;font-family:var(--pp-font-display,Georgia,serif);font-size:26px;font-weight:500;color:#FFFFFF;">See Performance Pulse in 90 seconds</h3>
+            <p class="wws-video-caption">Drop in an MP4 or Vimeo/Loom embed here when ready. Scan progress stays pinned on the left while viewers watch.</p>
           </div>
         </div>
       </div>
@@ -1226,6 +1345,59 @@ html.pp-in-iframe .pp-theme-fab { display: none !important; }
       el.classList.add('is-selected');
       el.lastElementChild.textContent = '✓';
     }
+
+    // While We Scan carousel (WCAG 2.2 AA 2.2.2 Pause/Play + prefers-reduced-motion)
+    let wwsIdx = 0;
+    let wwsPlaying = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let wwsTimer = null;
+
+    function renderWwsSlide() {
+      const slides = document.querySelectorAll('#wwsSlidesPane .wws-slide');
+      const dots = document.querySelectorAll('#wwsSlidesPane .wws-dot');
+      slides.forEach((s, i) => s.classList.toggle('is-active', i === wwsIdx));
+      dots.forEach((d, i) => d.classList.toggle('is-active', i === wwsIdx));
+      const c = document.getElementById('wwsCounter');
+      if (c) c.textContent = (wwsIdx + 1) + ' / ' + slides.length;
+    }
+    function goWwsSlide(i) {
+      const n = document.querySelectorAll('#wwsSlidesPane .wws-slide').length || 4;
+      wwsIdx = ((i % n) + n) % n;
+      renderWwsSlide();
+    }
+    function stepWwsSlide(delta) {
+      goWwsSlide(wwsIdx + delta);
+    }
+    function syncWwsTimer() {
+      if (wwsTimer) { clearInterval(wwsTimer); wwsTimer = null; }
+      const btn = document.getElementById('wwsPauseBtn');
+      if (btn) {
+        btn.textContent = wwsPlaying ? 'Pause' : 'Play';
+        btn.setAttribute('aria-pressed', wwsPlaying ? 'false' : 'true');
+      }
+      if (wwsPlaying) {
+        wwsTimer = setInterval(() => {
+          const pane = document.getElementById('wwsSlidesPane');
+          if (pane && pane.style.display !== 'none') stepWwsSlide(1);
+        }, 6500);
+      }
+    }
+    function toggleWwsAuto() {
+      wwsPlaying = !wwsPlaying;
+      syncWwsTimer();
+    }
+    function setWwsMode(mode) {
+      const isSlides = mode === 'slides';
+      const sp = document.getElementById('wwsSlidesPane');
+      const vp = document.getElementById('wwsVideoPane');
+      const ts = document.getElementById('wwsTabSlides');
+      const tv = document.getElementById('wwsTabVideo');
+      if (sp) sp.style.display = isSlides ? 'flex' : 'none';
+      if (vp) vp.classList.toggle('is-active', !isSlides);
+      if (ts) { ts.classList.toggle('is-active', isSlides); ts.setAttribute('aria-selected', String(isSlides)); }
+      if (tv) { tv.classList.toggle('is-active', !isSlides); tv.setAttribute('aria-selected', String(!isSlides)); }
+    }
+    syncWwsTimer();
+
     const params = new URLSearchParams(window.location.search);
     if (params.get('step')) showStep(params.get('step'));
   </script>
