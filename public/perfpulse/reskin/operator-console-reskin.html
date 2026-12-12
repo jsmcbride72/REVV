@@ -1,0 +1,1216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Performance Pulse — Operator &amp; Consultant Console (Reskin)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --pp-navy: #0E2841;
+    --pp-navy-deep: #081A2C;
+    --pp-navy-elevated: #153453;
+    --pp-paper: #F6F4EF;
+    --pp-paper-inset: #EFECE5;
+    --pp-white: #FFFFFF;
+    --pp-blue: #0070C0;
+    --pp-blue-bright: #1994E6;
+    --pp-blue-hover: #005A9E;
+    --pp-blue-tint: #EDF5FC;
+    --pp-orange: #FA4616;
+    --pp-orange-tint: #FFF3EF;
+    --pp-orange-ink: #B82E08;
+    --pp-green-tint: #E9F7EF;
+    --pp-green-ink: #11663A;
+    --pp-amber-tint: #FEF5E4;
+    --pp-amber-ink: #8A5100;
+    --pp-ink: #0E2841;
+    --pp-ink-body: #2C3E50;
+    --pp-ink-muted: #4D5B69;
+    --pp-ink-on-dark: #FFFFFF;
+    --pp-ink-on-dark-muted: #C9D8E8;
+    --pp-border: rgba(14, 40, 65, 0.10);
+    --pp-border-strong: rgba(14, 40, 65, 0.20);
+    --pp-radius-sm: 8px;
+    --pp-radius-md: 14px;
+    --pp-radius-lg: 20px;
+    --pp-radius-pill: 999px;
+    --pp-shadow-card: 0 1px 2px rgba(14, 40, 65, 0.04), 0 10px 28px -12px rgba(14, 40, 65, 0.08);
+    --pp-shadow-hero: 0 24px 48px -20px rgba(8, 26, 44, 0.45);
+    --pp-btn-gradient: linear-gradient(135deg, #0D8CE0 0%, #0070C0 52%, #004E92 100%);
+    --pp-btn-gradient-hover: linear-gradient(135deg, #1698EE 0%, #0062AA 52%, #00417B 100%);
+    --pp-navy-atmosphere:
+      radial-gradient(680px 420px at 88% 14%, rgba(25, 148, 230, 0.34), transparent 62%),
+      radial-gradient(520px 360px at 10% 95%, rgba(0, 112, 192, 0.28), transparent 64%),
+      linear-gradient(145deg, #0E2841 0%, #091D31 58%, #071525 100%);
+    --pp-font-display: "Instrument Serif", Georgia, serif;
+    --pp-font-ui: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--pp-paper); color: var(--pp-ink); font-family: var(--pp-font-ui); -webkit-font-smoothing: antialiased; }
+  button, input, select { font-family: inherit; }
+
+  /* ---------- SIGN-IN VIEW (/login) ---------- */
+  .login-shell { display: none; min-height: 100vh; grid-template-columns: minmax(340px, 44%) 1fr; }
+  .login-shell.active { display: grid; }
+  .login-brand-panel {
+    background: var(--pp-navy-atmosphere); color: var(--pp-ink-on-dark);
+    padding: 48px 52px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .brand-lockup-dark { display: inline-flex; align-items: center; gap: 11px; font-weight: 700; font-size: 16px; letter-spacing: -0.01em; color: #fff; }
+  .login-brand-copy h1 {
+    font-family: var(--pp-font-display); font-weight: 400; font-size: clamp(38px, 4vw, 52px);
+    line-height: 1.06; margin: 18px 0 16px; letter-spacing: -0.01em;
+  }
+  .login-brand-copy p { color: var(--pp-ink-on-dark-muted); font-size: 15px; line-height: 1.6; max-width: 40ch; margin: 0; }
+  .eyebrow-dark { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #8AC8F5; }
+  .login-pillars { display: grid; gap: 12px; margin-top: 28px; }
+  .login-pillar {
+    display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px;
+    border-radius: 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.10);
+    font-size: 13px; color: var(--pp-ink-on-dark-muted); line-height: 1.45;
+  }
+  .login-pillar strong { color: #fff; display: block; font-size: 13px; margin-bottom: 2px; }
+  .login-dot { width: 8px; height: 8px; border-radius: 50%; background: #4DB2FF; margin-top: 5px; flex: 0 0 auto; }
+  .login-foot { font-size: 12px; color: rgba(201,216,232,0.75); }
+  .login-form-panel { display: grid; place-items: center; padding: 36px 24px; background: var(--pp-paper); }
+  .login-card {
+    width: 100%; max-width: 440px; background: var(--pp-white);
+    border: 1px solid var(--pp-border); border-radius: var(--pp-radius-lg);
+    padding: 36px 34px; box-shadow: var(--pp-shadow-card);
+  }
+  .login-card h2 { font-family: var(--pp-font-display); font-weight: 400; font-size: 38px; line-height: 1.08; margin: 0 0 8px; color: var(--pp-ink); }
+  .login-card .sub { color: var(--pp-ink-muted); font-size: 14px; line-height: 1.5; margin: 0 0 24px; }
+  .btn-sso {
+    width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 12px 18px; border-radius: var(--pp-radius-pill); background: var(--pp-white);
+    border: 1px solid var(--pp-border-strong); color: var(--pp-ink); font-weight: 600; font-size: 14px;
+    cursor: pointer; transition: background 0.15s, border-color 0.15s;
+  }
+  .btn-sso:hover { background: var(--pp-paper); border-color: var(--pp-navy); }
+  .divider { display: flex; align-items: center; gap: 12px; margin: 20px 0; color: var(--pp-ink-muted); font-size: 12px; font-weight: 600; }
+  .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--pp-border); }
+  .field-label { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--pp-ink-muted); margin-bottom: 7px; }
+  .pp-input {
+    width: 100%; padding: 12px 14px; border-radius: 11px; border: 1.5px solid var(--pp-border-strong);
+    background: var(--pp-white); color: var(--pp-ink); font-size: 15px; outline: none; transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .pp-input:focus { border-color: var(--pp-blue); box-shadow: 0 0 0 3px rgba(0, 112, 192, 0.14); }
+  .btn-primary {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 22px; border-radius: var(--pp-radius-pill); border: 0;
+    background: var(--pp-btn-gradient); color: #fff; font-weight: 700; font-size: 14px;
+    cursor: pointer; transition: filter 0.15s, transform 0.1s;
+  }
+  .btn-primary:hover { background: var(--pp-btn-gradient-hover); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    padding: 10px 16px; border-radius: var(--pp-radius-pill); border: 1px solid var(--pp-border-strong);
+    background: var(--pp-white); color: var(--pp-ink); font-weight: 600; font-size: 13px; cursor: pointer;
+  }
+  .btn-secondary:hover { background: var(--pp-paper); border-color: var(--pp-navy); }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 9px;
+    border: 0; background: transparent; color: var(--pp-blue); font-weight: 700; font-size: 13px; cursor: pointer;
+  }
+  .btn-ghost:hover { background: var(--pp-blue-tint); }
+  .otp-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 14px 0 18px; }
+  .otp-box {
+    text-align: center; font-size: 20px; font-weight: 800; padding: 11px 0;
+    border-radius: 10px; border: 1.5px solid var(--pp-border-strong); background: var(--pp-paper); color: var(--pp-ink);
+  }
+  .login-help { margin-top: 18px; font-size: 12.5px; color: var(--pp-ink-muted); line-height: 1.5; }
+
+  /* ---------- OPERATOR APP SHELL ---------- */
+  .app-shell { display: none; min-height: 100vh; grid-template-columns: 256px 1fr; }
+  .app-shell.active { display: grid; }
+  .sidebar {
+    background: var(--pp-paper-inset); border-right: 1px solid var(--pp-border);
+    padding: 18px 14px 24px; display: flex; flex-direction: column; gap: 14px;
+    position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  }
+  .sb-brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px; cursor: pointer; }
+  .sb-brand-name { font-weight: 800; font-size: 14.5px; line-height: 1.15; color: var(--pp-ink); letter-spacing: -0.01em; }
+  .sb-workspace {
+    display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+    background: var(--pp-white); border: 1px solid var(--pp-border); border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(14,40,65,0.03);
+  }
+  .sb-ws-badge {
+    width: 30px; height: 30px; border-radius: 9px; background: var(--pp-blue-tint); color: var(--pp-blue);
+    display: grid; place-items: center; font-weight: 800; font-size: 13px; flex: 0 0 auto;
+  }
+  .sb-ws-title { font-weight: 700; font-size: 13px; color: var(--pp-ink); line-height: 1.2; }
+  .sb-ws-sub { font-size: 11.5px; color: var(--pp-ink-muted); }
+  .nav-group-label {
+    font-size: 10.5px; font-weight: 800; letter-spacing: 0.11em; text-transform: uppercase;
+    color: var(--pp-ink-muted); padding: 8px 10px 4px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-list { display: flex; flex-direction: column; gap: 2px; }
+  .nav-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 9px;
+    width: 100%; padding: 8px 10px; border-radius: 10px; border: 0; background: transparent;
+    color: var(--pp-ink-body); font-size: 13.5px; font-weight: 600; cursor: pointer; text-align: left;
+    transition: background 0.12s, color 0.12s;
+  }
+  .nav-item:hover { background: rgba(14, 40, 65, 0.055); color: var(--pp-ink); }
+  .nav-item.active { background: var(--pp-white); color: var(--pp-navy); font-weight: 700; box-shadow: 0 1px 3px rgba(14,40,65,0.08); }
+  .nav-item.active .nav-num { background: var(--pp-blue); color: #fff; }
+  .nav-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .nav-ico { width: 16px; height: 16px; color: var(--pp-ink-muted); flex: 0 0 auto; }
+  .nav-item.active .nav-ico { color: var(--pp-blue); }
+  .nav-num {
+    font-size: 10.5px; font-weight: 800; padding: 2px 6px; border-radius: 999px;
+    background: rgba(14,40,65,0.07); color: var(--pp-ink-muted);
+  }
+  .nav-badge-orange {
+    font-size: 10.5px; font-weight: 800; padding: 2px 6px; border-radius: 999px;
+    background: var(--pp-orange-tint); color: var(--pp-orange-ink);
+  }
+  .sb-footer { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--pp-border); display: flex; flex-direction: column; gap: 4px; }
+
+  /* ---------- MAIN AREA & TOPBAR ---------- */
+  .main-wrap { display: flex; flex-direction: column; min-width: 0; background: var(--pp-paper); }
+  .topbar {
+    position: sticky; top: 0; z-index: 20; background: rgba(246, 244, 239, 0.92);
+    backdrop-filter: blur(10px); border-bottom: 1px solid var(--pp-border);
+    padding: 12px 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .topbar-left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .mobile-menu-btn {
+    display: none; border: 1px solid var(--pp-border-strong); background: var(--pp-white);
+    color: var(--pp-ink); border-radius: 9px; padding: 6px 10px; font-weight: 700; font-size: 13px; cursor: pointer;
+  }
+  .breadcrumb { font-size: 13px; color: var(--pp-ink-muted); display: flex; align-items: center; gap: 8px; }
+  .breadcrumb strong { color: var(--pp-ink); font-weight: 700; }
+  .eng-switcher {
+    display: none; align-items: center; gap: 8px; background: var(--pp-white);
+    border: 1px solid var(--pp-border-strong); border-radius: var(--pp-radius-pill); padding: 4px 12px 4px 10px;
+    font-size: 12.5px; color: var(--pp-ink-muted);
+  }
+  .eng-switcher.visible { display: inline-flex; }
+  .eng-switcher select {
+    border: 0; background: transparent; color: var(--pp-ink); font-weight: 700; font-size: 12.5px;
+    outline: none; cursor: pointer; padding-right: 4px;
+  }
+  .eng-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pp-blue); }
+  .user-chip { display: flex; align-items: center; gap: 10px; }
+  .avatar {
+    width: 32px; height: 32px; border-radius: 50%; background: var(--pp-navy); color: #fff;
+    display: grid; place-items: center; font-size: 12px; font-weight: 800;
+  }
+  .user-meta { line-height: 1.25; }
+  .user-meta strong { display: block; font-size: 12.5px; color: var(--pp-ink); }
+  .user-meta span { font-size: 11.5px; color: var(--pp-ink-muted); }
+
+  /* ---------- PAGE CONTENT ---------- */
+  .content { padding: 30px 36px 56px; max-width: 1220px; width: 100%; }
+  .view { display: none; }
+  .view.active { display: block; }
+  .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+  .eyebrow { font-size: 11px; font-weight: 800; letter-spacing: 0.13em; text-transform: uppercase; color: var(--pp-blue); margin-bottom: 6px; }
+  .page-title { font-family: var(--pp-font-display); font-weight: 400; font-size: clamp(32px, 3.2vw, 42px); line-height: 1.06; margin: 0 0 6px; color: var(--pp-ink); }
+  .page-sub { margin: 0; font-size: 14.5px; color: var(--pp-ink-muted); line-height: 1.5; max-width: 68ch; }
+  .head-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+  /* Cards, Grids, KPIs, Tables, Pills */
+  .card {
+    background: var(--pp-white); border: 1px solid var(--pp-border); border-radius: var(--pp-radius-md);
+    padding: 22px 24px; box-shadow: var(--pp-shadow-card);
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .kpi-card { background: var(--pp-white); border: 1px solid var(--pp-border); border-radius: var(--pp-radius-md); padding: 18px 20px; box-shadow: var(--pp-shadow-card); }
+  .kpi-label { display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; color: var(--pp-ink-muted); margin-bottom: 8px; }
+  .kpi-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .kpi-val { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; color: var(--pp-ink); line-height: 1.1; }
+  .kpi-sub { font-size: 12.5px; color: var(--pp-ink-muted); margin-top: 6px; }
+
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--pp-radius-pill);
+    font-size: 12px; font-weight: 700; white-space: nowrap;
+  }
+  .pill-blue { background: var(--pp-blue-tint); color: var(--pp-blue); }
+  .pill-green { background: var(--pp-green-tint); color: var(--pp-green-ink); }
+  .pill-amber { background: var(--pp-amber-tint); color: var(--pp-amber-ink); }
+  .pill-orange { background: var(--pp-orange-tint); color: var(--pp-orange-ink); }
+  .pill-navy { background: var(--pp-navy); color: #fff; }
+  .pill-neutral { background: var(--pp-paper-inset); color: var(--pp-ink-muted); border: 1px solid var(--pp-border); }
+
+  .vendor-pill {
+    display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px 4px 7px;
+    border-radius: 999px; background: var(--pp-paper); border: 1px solid var(--pp-border);
+    font-size: 12.5px; font-weight: 700; color: var(--pp-ink);
+  }
+
+  .table-wrap {
+    background: var(--pp-white); border: 1px solid var(--pp-border); border-radius: var(--pp-radius-md);
+    box-shadow: var(--pp-shadow-card); overflow-x: auto;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th {
+    text-align: left; padding: 12px 16px; font-size: 11px; font-weight: 800; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--pp-ink-muted); background: var(--pp-paper);
+    border-bottom: 1px solid var(--pp-border);
+  }
+  td { padding: 14px 16px; border-bottom: 1px solid var(--pp-border); color: var(--pp-ink-body); vertical-align: middle; }
+  tr:last-child td { border-bottom: 0; }
+  tr:hover td { background: rgba(246, 244, 239, 0.55); }
+  .cell-title { font-weight: 700; color: var(--pp-ink); display: block; }
+  .cell-sub { font-size: 12px; color: var(--pp-ink-muted); display: block; margin-top: 2px; }
+
+  /* Navy Hero / Cover Anchors */
+  .navy-banner {
+    background: var(--pp-navy-atmosphere); color: #fff; border-radius: var(--pp-radius-lg);
+    padding: 24px 28px; box-shadow: var(--pp-shadow-hero); margin-bottom: 22px;
+    display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+  }
+  .navy-banner h3 { font-family: var(--pp-font-display); font-weight: 400; font-size: 28px; margin: 4px 0 4px; }
+  .navy-banner p { margin: 0; color: var(--pp-ink-on-dark-muted); font-size: 13.5px; }
+  .navy-stats { display: flex; gap: 24px; flex-wrap: wrap; }
+  .navy-stat strong { display: block; font-size: 22px; font-weight: 800; }
+  .navy-stat span { font-size: 11.5px; color: var(--pp-ink-on-dark-muted); }
+
+  /* Stepper / Tabs / Funnel */
+  .stepper { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 20px; }
+  .step-pill {
+    padding: 11px 14px; border-radius: 11px; border: 1px solid var(--pp-border);
+    background: var(--pp-white); font-size: 13px; font-weight: 700; color: var(--pp-ink-muted); cursor: pointer; text-align: left;
+  }
+  .step-pill.done { background: var(--pp-blue-tint); border-color: rgba(0,112,192,0.28); color: var(--pp-navy); }
+  .step-pill.current { background: var(--pp-navy); border-color: var(--pp-navy); color: #fff; }
+
+  .tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--pp-border); margin: 20px 0 16px; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 10px 14px; border: 0; background: transparent; font-size: 13.5px; font-weight: 700;
+    color: var(--pp-ink-muted); cursor: pointer; border-bottom: 2.5px solid transparent; margin-bottom: -1px;
+  }
+  .tab-btn.active { color: var(--pp-navy); border-bottom-color: var(--pp-blue); }
+
+  .funnel { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; margin-bottom: 20px; }
+  .funnel-cell { background: var(--pp-white); border: 1px solid var(--pp-border); border-radius: 12px; padding: 12px 12px; }
+  .funnel-cell .f-k { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pp-ink-muted); }
+  .funnel-cell .f-v { font-size: 20px; font-weight: 800; color: var(--pp-ink); margin-top: 4px; }
+  .funnel-cell .f-s { font-size: 11px; color: var(--pp-ink-muted); margin-top: 2px; }
+
+  /* Report Cover + Chapters */
+  .report-layout { display: grid; grid-template-columns: 300px 1fr; gap: 22px; align-items: start; }
+  .report-cover {
+    background: var(--pp-navy-atmosphere); color: #fff; border-radius: var(--pp-radius-lg);
+    padding: 28px 26px; min-height: 390px; display: flex; flex-direction: column; justify-content: space-between;
+    box-shadow: var(--pp-shadow-hero);
+  }
+  .report-cover h3 { font-family: var(--pp-font-display); font-weight: 400; font-size: 36px; line-height: 1.06; margin: 14px 0 12px; }
+  .chapter-list { display: grid; gap: 10px; }
+  .chapter-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    background: var(--pp-white); border: 1px solid var(--pp-border); border-radius: 13px; padding: 15px 18px;
+    cursor: pointer; transition: border-color 0.14s, transform 0.1s;
+  }
+  .chapter-row:hover { border-color: var(--pp-blue); }
+  .chapter-num { font-weight: 800; font-size: 14px; color: var(--pp-blue); width: 28px; }
+  .chapter-title { font-weight: 700; font-size: 14.5px; color: var(--pp-ink); flex: 1; }
+
+  .gate-bar {
+    margin-top: 18px; background: var(--pp-white); border: 1px solid var(--pp-border-strong);
+    border-left: 4px solid var(--pp-orange); border-radius: 13px; padding: 16px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .callout-blue {
+    background: var(--pp-blue-tint); border: 1px solid rgba(0,112,192,0.22); border-radius: 12px;
+    padding: 14px 16px; font-size: 13.5px; color: var(--pp-navy); line-height: 1.5;
+  }
+  .bar-track { height: 8px; border-radius: 999px; background: var(--pp-paper-inset); position: relative; overflow: visible; }
+  .bar-fill { height: 100%; border-radius: 999px; background: var(--pp-btn-gradient); }
+  .bar-target { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--pp-navy); left: 80%; }
+
+  .check-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--pp-border); font-size: 14px; color: var(--pp-ink); }
+  .check-row:last-child { border-bottom: 0; }
+  .check-row input { width: 17px; height: 17px; accent-color: var(--pp-blue); }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .login-shell { grid-template-columns: 1fr; }
+    .login-brand-panel { padding: 28px 24px; }
+    .app-shell { grid-template-columns: 1fr; }
+    .sidebar {
+      position: fixed; left: -280px; top: 0; bottom: 0; width: 264px; z-index: 60;
+      transition: left 0.2s ease; box-shadow: 0 20px 50px rgba(8,26,44,0.28);
+    }
+    .sidebar.open { left: 0; }
+    .mobile-menu-btn { display: inline-flex; }
+    .topbar { padding: 12px 16px; }
+    .content { padding: 20px 16px 48px; }
+    .grid-2, .grid-3, .grid-4, .report-layout, .stepper { grid-template-columns: 1fr; }
+    .funnel { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== 1. SIGN IN (/login) ==================== -->
+<div id="loginShell" class="login-shell">
+  <aside class="login-brand-panel">
+    <div>
+      <div class="brand-lockup-dark"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <path d="M5 20.5L13 10.5L18.5 16L27 7.5" stroke="#4DB2FF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M21 7.5H27V13.5" stroke="#4DB2FF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="5" cy="20.5" r="2.6" fill="#FFFFFF"/>
+  <circle cx="13" cy="10.5" r="2.6" fill="#4DB2FF"/>
+  <circle cx="18.5" cy="16" r="2.6" fill="#FA4616"/>
+</svg> <span>Performance Pulse</span></div>
+      <div class="login-brand-copy" style="margin-top:44px;">
+        <div class="eyebrow-dark">Operator &amp; Consultant Console</div>
+        <h1>Evidence-backed AI benchmarking, end to end.</h1>
+        <p>Manage PE portfolios, monitor live system connectors, and guide companies from scoping through quality-reviewed executive reports.</p>
+      </div>
+      <div class="login-pillars">
+        <div class="login-pillar"><span class="login-dot"></span><div><strong>Directory &amp; Operations</strong>Onboard companies and PE firms, review Pulse Check submissions, and monitor live sync health.</div></div>
+        <div class="login-pillar"><span class="login-dot" style="background:#FA4616"></span><div><strong>8-Stage Consultant Pipeline</strong>Trace every maturity score back to verified systems, interview transcripts, and release-gate checks.</div></div>
+      </div>
+    </div>
+    <div class="login-foot">staging.perfpulse.ai · Access provisioned by your Performance Pulse team</div>
+  </aside>
+
+  <main class="login-form-panel">
+    <div class="login-card" id="loginStepEmail">
+      <div class="eyebrow" style="margin-bottom:8px;">Staff Sign In</div>
+      <h2>Sign in.</h2>
+      <p class="sub">Use your work account. Your Performance Pulse team sets up access.</p>
+      <button class="btn-sso" onclick="enterConsole('home')"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+  <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.44a5.5 5.5 0 0 1-2.39 3.61v3h3.87c2.26-2.08 3.57-5.15 3.57-8.64z"/>
+  <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.87-3c-1.07.72-2.44 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.95H1.29v3.1A12 12 0 0 0 12 24z"/>
+  <path fill="#FBBC05" d="M5.28 14.29A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.38-2.29v-3.1H1.29A12 12 0 0 0 0 12c0 1.94.46 3.77 1.29 5.39l3.99-3.1z"/>
+  <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.79l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.61l3.99 3.1C6.23 6.86 8.88 4.75 12 4.75z"/>
+</svg> Continue with Google</button>
+      <div class="divider">or use a sign-in code</div>
+      <label class="field-label" for="loginEmail">Work email</label>
+      <input id="loginEmail" class="pp-input" type="email" value="scott.mcbride@perfpulse.ai" />
+      <button class="btn-primary" style="width:100%;margin-top:14px;" onclick="showOtpStep()">Email me a code &rarr;</button>
+      <p class="login-help">Trouble signing in? Contact your Performance Pulse team.</p>
+    </div>
+
+    <div class="login-card" id="loginStepOtp" style="display:none;">
+      <div class="eyebrow" style="margin-bottom:8px;">Check Your Inbox</div>
+      <h2>Enter your 6-digit code.</h2>
+      <p class="sub">We sent a one-time sign-in code to <strong id="otpEmailLabel">scott.mcbride@perfpulse.ai</strong>. It expires in 10 minutes.</p>
+      <div class="otp-row" aria-label="6-digit sign-in code">
+        <input class="otp-box" value="9" maxlength="1" /><input class="otp-box" value="1" maxlength="1" /><input class="otp-box" value="2" maxlength="1" />
+        <input class="otp-box" value="0" maxlength="1" /><input class="otp-box" value="4" maxlength="1" /><input class="otp-box" value="6" maxlength="1" />
+      </div>
+      <button class="btn-primary" style="width:100%;" onclick="enterConsole('home')">Verify &amp; open console &rarr;</button>
+      <button class="btn-ghost" style="width:100%;justify-content:center;margin-top:10px;" onclick="showEmailStep()">&larr; Use a different email</button>
+    </div>
+  </main>
+</div>
+
+<!-- ==================== 2. OPERATOR APP SHELL ==================== -->
+<div id="appShell" class="app-shell active">
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-brand" onclick="openView('home')">
+      <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <path d="M5 20.5L13 10.5L18.5 16L27 7.5" stroke="#0070C0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M21 7.5H27V13.5" stroke="#0070C0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="5" cy="20.5" r="2.6" fill="#0E2841"/>
+  <circle cx="13" cy="10.5" r="2.6" fill="#0070C0"/>
+  <circle cx="18.5" cy="16" r="2.6" fill="#FA4616"/>
+</svg>
+      <div class="sb-brand-name">Performance<br/>Pulse</div>
+    </div>
+
+    <div class="sb-workspace">
+      <div class="sb-ws-badge">O</div>
+      <div>
+        <div class="sb-ws-title">Operator</div>
+        <div class="sb-ws-sub">Consultant console</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="nav-group-label"><span>Directory &amp; Ops</span></div>
+      <div class="nav-list">
+        <button class="nav-item" data-view="home" onclick="openView('home')"><span class="nav-left"><span class="nav-ico">&#8962;</span>Admin home</span></button>
+        <button class="nav-item" data-view="add" onclick="openView('add')"><span class="nav-left"><span class="nav-ico">+</span>Add</span></button>
+        <button class="nav-item" data-view="companies" onclick="openView('companies')"><span class="nav-left"><span class="nav-ico">&#9635;</span>Companies</span></button>
+        <button class="nav-item" data-view="firms" onclick="openView('firms')"><span class="nav-left"><span class="nav-ico">&#9638;</span>Firms</span><span class="nav-num">13</span></button>
+        <button class="nav-item" data-view="operations" onclick="openView('operations')"><span class="nav-left"><span class="nav-ico">&#9889;</span>Operations</span><span class="nav-badge-orange">1</span></button>
+        <button class="nav-item" data-view="pulse-check" onclick="openView('pulse-check')"><span class="nav-left"><span class="nav-ico">&#9776;</span>Pulse check</span></button>
+      </div>
+    </div>
+
+    <div>
+      <div class="nav-group-label"><span>Assessment Workflow</span></div>
+      <div class="nav-list">
+        <button class="nav-item" data-view="engagements" onclick="openView('engagements')"><span class="nav-left"><span class="nav-ico">&#9673;</span>Engagements</span><span class="nav-num">01</span></button>
+        <button class="nav-item" data-view="scoping" onclick="openView('scoping')"><span class="nav-left"><span class="nav-ico">&#9678;</span>Scoping</span><span class="nav-num">02</span></button>
+        <button class="nav-item" data-view="evidence" onclick="openView('evidence')"><span class="nav-left"><span class="nav-ico">&#9744;</span>Evidence review</span><span class="nav-badge-orange">7</span></button>
+        <button class="nav-item" data-view="interviews" onclick="openView('interviews')"><span class="nav-left"><span class="nav-ico">&#9675;</span>Interviews</span><span class="nav-num">04</span></button>
+        <button class="nav-item" data-view="analysis" onclick="openView('analysis')"><span class="nav-left"><span class="nav-ico">&#9782;</span>Facts &amp; findings</span><span class="nav-num">05</span></button>
+        <button class="nav-item" data-view="scoring" onclick="openView('scoring')"><span class="nav-left"><span class="nav-ico">&#9685;</span>Scoring</span><span class="nav-num">06</span></button>
+        <button class="nav-item" data-view="quality" onclick="openView('quality')"><span class="nav-left"><span class="nav-ico">&#9745;</span>Quality review</span><span class="nav-badge-orange">3</span></button>
+        <button class="nav-item" data-view="reports" onclick="openView('reports')"><span class="nav-left"><span class="nav-ico">&#9636;</span>Reports</span><span class="nav-num">08</span></button>
+      </div>
+    </div>
+
+    <div class="sb-footer">
+      <div class="nav-group-label" style="padding-top:2px;"><span>Internal</span></div>
+      <button class="nav-item" data-view="consoles" onclick="openView('consoles')"><span class="nav-left"><span class="nav-ico">&#9881;</span>Consoles</span><span class="nav-num">11</span></button>
+      <button class="nav-item" onclick="openLogin()"><span class="nav-left"><span class="nav-ico">&#8592;</span>Sign-in screen</span></button>
+    </div>
+  </aside>
+
+  <div class="main-wrap">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">Menu</button>
+        <div class="breadcrumb"><span>Operator</span><span>/</span><strong id="crumbLabel">Admin home</strong></div>
+        <div class="eng-switcher" id="engSwitcher">
+          <span class="eng-dot"></span>
+          <span>Engagement:</span>
+          <select id="engSelect" onchange="updateEngagementLabel()">
+            <option value="Sample company · Benchmark v2 (Draft)">Sample company · Benchmark v2 (Draft)</option>
+            <option value="Modern Campus · Q4 Baseline">Modern Campus · Q4 Baseline</option>
+            <option value="SmartBox · Active Assessment">SmartBox · Active Assessment</option>
+          </select>
+        </div>
+      </div>
+      <div class="user-chip">
+        <div class="avatar">SM</div>
+        <div class="user-meta"><strong>scott.mcbride@perfpulse.ai</strong><span>Consultant</span></div>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- VIEW: ADMIN HOME (/) -->
+      <section class="view active" id="view-home">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Admin</div>
+            <h1 class="page-title">Admin home</h1>
+            <p class="page-sub">Entry points for the Demo Co portal, operator workspaces, and the active consultant assessment pipeline.</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn-secondary" onclick="openView('operations')">Operations health</button>
+            <button class="btn-primary" onclick="openView('add')">+ Add company or firm</button>
+          </div>
+        </div>
+
+        <div class="navy-banner">
+          <div>
+            <div class="eyebrow-dark">Live Staging Pulse</div>
+            <h3>Operator &amp; Consultant Console</h3>
+            <p>13 PE firm requests awaiting review · 1 partial connector sync · 3 open quality-review items.</p>
+          </div>
+          <div class="navy-stats">
+            <div class="navy-stat"><strong>57</strong><span>Pulse check companies</span></div>
+            <div class="navy-stat"><strong>30</strong><span>Completed baselines</span></div>
+            <div class="navy-stat"><strong>13</strong><span>Pending firm requests</span></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong style="font-size:16px;">Demo Co portal</strong>
+              <span class="pill pill-amber">Staging 404</span>
+            </div>
+            <p style="margin:0 0 16px;font-size:13.5px;color:var(--pp-ink-muted);line-height:1.5;">Seeded company for request/upload and connections (`Home`, `Scorecard`, `Documents`, `Requests`, `Systems`).</p>
+            <button class="btn-ghost" onclick="alert('Staging note: /demo currently returns Not found on staging.perfpulse.ai.')">Open /demo &rarr;</button>
+          </div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong style="font-size:16px;">Demo requests</strong>
+              <span class="pill pill-amber">Staging 404</span>
+            </div>
+            <p style="margin:0 0 16px;font-size:13.5px;color:var(--pp-ink-muted);line-height:1.5;">Pending request list for Demo Co evidence uploads and connector setup.</p>
+            <button class="btn-ghost" onclick="alert('Staging note: /demo/requests currently returns Not found on staging.perfpulse.ai.')">Open requests &rarr;</button>
+          </div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong style="font-size:16px;">Operator consoles</strong>
+              <span class="pill pill-blue">11 tools</span>
+            </div>
+            <p style="margin:0 0 16px;font-size:13.5px;color:var(--pp-ink-muted);line-height:1.5;">Workspaces (Tenants, Review, Operations, Audit, Rubric Studio, Agent) plus diagnostics &amp; queues.</p>
+            <button class="btn-ghost" onclick="openView('consoles')">Open /admin &rarr;</button>
+          </div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong style="font-size:16px;">Local git collection</strong>
+              <span class="pill pill-neutral">Internal spike</span>
+            </div>
+            <p style="margin:0 0 16px;font-size:13.5px;color:var(--pp-ink-muted);line-height:1.5;">Browser-local git spike for repository telemetry collection. Not the company portal.</p>
+            <button class="btn-ghost" onclick="openView('operations')">Open collect &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: ADD (/consultant/setup) -->
+      <section class="view" id="view-add">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Directory &amp; Ops · Add</div>
+            <h1 class="page-title">Add a company or a PE firm</h1>
+            <p class="page-sub">Start from a website. Adding never starts a Benchmark assessment.</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:18px;">
+          <button class="btn-primary" id="addModeCo" onclick="setAddMode('company')">Company</button>
+          <button class="btn-secondary" id="addModePe" onclick="setAddMode('pe')">PE firm</button>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3 id="addCardHeading" style="margin:0 0 18px;font-size:18px;">Company</h3>
+            <div style="display:grid;gap:14px;">
+              <div><label class="field-label">Website</label><input class="pp-input" placeholder="halden.example" /></div>
+              <div><label class="field-label">Name</label><input class="pp-input" placeholder="Halden Logistics" /></div>
+              <div id="addOwnerField">
+                <label class="field-label">Owned by (optional)</label>
+                <select class="pp-input"><option>No owner</option><option>H.I.G. Capital</option><option>Huron Capital</option><option>Roark Capital</option><option>Vista Equity Partners</option></select>
+              </div>
+              <div id="addFundField"><label class="field-label">Fund (optional)</label><input class="pp-input" placeholder="e.g. Fund II" /></div>
+              <div style="font-size:12.5px;color:var(--pp-ink-muted);">Linking never starts an assessment.</div>
+              <div><button class="btn-primary" onclick="alert('Created company record and started outside-in scan (reskin preview).')">Add company</button></div>
+            </div>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 14px;font-size:18px;">What happens</h3>
+            <div style="display:grid;gap:12px;">
+              <div style="padding:12px 14px;border-radius:10px;background:var(--pp-paper);font-size:13.5px;color:var(--pp-ink-body);"><strong>1. Record created cleanly</strong><br/>The company is created with no assessment cycle.</div>
+              <div style="padding:12px 14px;border-radius:10px;background:var(--pp-paper);font-size:13.5px;color:var(--pp-ink-body);"><strong>2. Outside-in discovery runs</strong><br/>Its outside-in scan starts right away across public systems and signals.</div>
+              <div style="padding:12px 14px;border-radius:10px;background:var(--pp-paper);font-size:13.5px;color:var(--pp-ink-body);"><strong>3. Start assessment when ready</strong><br/>You can start a Benchmark assessment later from the company page.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: COMPANIES (/admin/companies) -->
+      <section class="view" id="view-companies">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Directory &amp; Ops · Companies</div>
+            <h1 class="page-title">Companies</h1>
+            <p class="page-sub">All tracked companies across PE portfolios, active assessments, and outside-in scans.</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn-primary" onclick="openView('add')">+ Add company</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Company</th><th>PE Firm</th><th>Detected Systems</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              <tr>
+                <td><span class="cell-title">Modern Campus</span><span class="cell-sub">moderncampus.com</span></td>
+                <td><span class="pill pill-blue">PE portfolio</span></td>
+                <td><span class="vendor-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="#007DC1" stroke-width="4.2"/></svg> Okta</span> <span class="vendor-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="#00A1E0" aria-hidden="true"><path d="M9.8 6.5a4.4 4.4 0 0 1 7.7 1.7 3.6 3.6 0 0 1 4 3.6 3.7 3.7 0 0 1-3.7 3.7H6.8a3.8 3.8 0 0 1-.8-7.5 4.4 4.4 0 0 1 3.8-1.5z"/></svg> Salesforce</span></td>
+                <td><span class="pill pill-green">Baseline 1.8</span></td>
+                <td><button class="btn-ghost" onclick="openView('scoping')">Open &rarr;</button></td>
+              </tr>
+              <tr>
+                <td><span class="cell-title">SmartBox</span><span class="cell-sub">smartbox.com</span></td>
+                <td><span class="pill pill-blue">PE portfolio</span></td>
+                <td><span class="vendor-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 9.8a4.9 4.9 0 0 0-.42-4.03 5 5 0 0 0-5.38-2.4A4.9 4.9 0 0 0 11 1.7a5 5 0 0 0-4.77 3.46A4.9 4.9 0 0 0 2.95 7.5a5 5 0 0 0 .62 5.87 4.9 4.9 0 0 0 .42 4.03 5 5 0 0 0 5.38 2.4A4.9 4.9 0 0 0 13 21.5a5 5 0 0 0 4.77-3.46 4.9 4.9 0 0 0 3.28-2.34 5 5 0 0 0-.55-5.9z" stroke="#0E2841" stroke-width="1.7"/><circle cx="12" cy="11.6" r="2.2" fill="#0E2841"/></svg> OpenAI</span> <span class="vendor-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="#0E2841" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49v-1.72c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.86.09-.67.35-1.12.64-1.38-2.22-.26-4.55-1.14-4.55-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9v2.81c0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg> GitHub</span></td>
+                <td><span class="pill pill-green">Baseline 2.1</span></td>
+                <td><button class="btn-ghost" onclick="openView('scoping')">Open &rarr;</button></td>
+              </tr>
+              <tr>
+                <td><span class="cell-title">Animal Health Certificates</span><span class="cell-sub">animalhealthcertificates.com</span></td>
+                <td><span class="pill pill-navy">Existing client</span></td>
+                <td><span class="vendor-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 9.8a4.9 4.9 0 0 0-.42-4.03 5 5 0 0 0-5.38-2.4A4.9 4.9 0 0 0 11 1.7a5 5 0 0 0-4.77 3.46A4.9 4.9 0 0 0 2.95 7.5a5 5 0 0 0 .62 5.87 4.9 4.9 0 0 0 .42 4.03 5 5 0 0 0 5.38 2.4A4.9 4.9 0 0 0 13 21.5a5 5 0 0 0 4.77-3.46 4.9 4.9 0 0 0 3.28-2.34 5 5 0 0 0-.55-5.9z" stroke="#0E2841" stroke-width="1.7"/><circle cx="12" cy="11.6" r="2.2" fill="#0E2841"/></svg> OpenAI</span> <span class="vendor-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8.5 5h2.7l5.3 14h-2.8l-1.2-3.4H7.2L6 19H3.2L8.5 5zm1.35 3.4L8.1 13.3h3.5L9.85 8.4zM15.8 5h2.7L22 19h-2.7L15.8 5z" fill="#0E2841"/></svg> Anthropic</span></td>
+                <td><span class="pill pill-amber">1 partial sync</span></td>
+                <td><button class="btn-ghost" onclick="openView('operations')">Inspect &rarr;</button></td>
+              </tr>
+              <tr>
+                <td><span class="cell-title">Sweetwater</span><span class="cell-sub">sweetwater.com</span></td>
+                <td><span class="pill pill-blue">PE portfolio</span></td>
+                <td><span class="vendor-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="#007DC1" stroke-width="4.2"/></svg> Okta</span> <span class="vendor-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 9.8a4.9 4.9 0 0 0-.42-4.03 5 5 0 0 0-5.38-2.4A4.9 4.9 0 0 0 11 1.7a5 5 0 0 0-4.77 3.46A4.9 4.9 0 0 0 2.95 7.5a5 5 0 0 0 .62 5.87 4.9 4.9 0 0 0 .42 4.03 5 5 0 0 0 5.38 2.4A4.9 4.9 0 0 0 13 21.5a5 5 0 0 0 4.77-3.46 4.9 4.9 0 0 0 3.28-2.34 5 5 0 0 0-.55-5.9z" stroke="#0E2841" stroke-width="1.7"/><circle cx="12" cy="11.6" r="2.2" fill="#0E2841"/></svg> OpenAI</span></td>
+                <td><span class="pill pill-green">Baseline 3.0</span></td>
+                <td><button class="btn-ghost" onclick="openView('reports')">Report &rarr;</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VIEW: FIRMS (/admin/groups) -->
+      <section class="view" id="view-firms">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Directory &amp; Ops · Firms</div>
+            <h1 class="page-title">Firms</h1>
+            <p class="page-sub">Add a PE firm from its website, approve incoming Portfolio Check requests, and manage portfolio rosters.</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn-primary" onclick="openView('add')">+ Add firm</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:20px;padding:0;overflow:hidden;">
+          <div style="padding:18px 22px;border-bottom:1px solid var(--pp-border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div>
+              <div class="eyebrow" style="margin-bottom:2px;">Portfolio Check Requests</div>
+              <strong style="font-size:15px;">13 portfolio check requests waiting for review</strong>
+              <div style="font-size:12.5px;color:var(--pp-ink-muted);margin-top:2px;">Approving trusts the firm's domain, opens access, and emails the person who asked.</div>
+            </div>
+            <span class="pill pill-orange">13 pending</span>
+          </div>
+          <table>
+            <thead><tr><th>Requested by</th><th>Firm</th><th>Why flagged</th><th>Sources</th><th>Actions</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><span class="cell-title">test@a-real-pe-firm.com</span><span class="cell-sub">12 Dec</span></td>
+                <td><span class="cell-title">A.R.E. PE Partners</span><span class="cell-sub">a-real-pe-firm.com</span></td>
+                <td><span class="pill pill-amber">Email doesn't match firm</span><span class="cell-sub">Confidence 98%</span></td>
+                <td><span style="color:var(--pp-blue);font-weight:700;">arepepartners.com</span></td>
+                <td style="white-space:nowrap;"><button class="btn-primary" style="padding:7px 14px;font-size:12.5px;" onclick="this.textContent='Approved';this.disabled=true;">Approve &amp; email</button> <button class="btn-ghost" onclick="openView('add')">Setup</button></td>
+              </tr>
+              <tr>
+                <td><span class="cell-title">test@pe-lowconf.example.org</span><span class="cell-sub">11 Dec</span></td>
+                <td><span class="cell-title">KPS Capital Partners</span><span class="cell-sub">pe-lowconf.example.org</span></td>
+                <td><span class="pill pill-amber">Email doesn't match firm</span><span class="cell-sub">Confidence 100%</span></td>
+                <td><span style="color:var(--pp-blue);font-weight:700;">kpsfund.com</span></td>
+                <td style="white-space:nowrap;"><button class="btn-primary" style="padding:7px 14px;font-size:12.5px;" onclick="this.textContent='Approved';this.disabled=true;">Approve &amp; email</button> <button class="btn-ghost" onclick="openView('add')">Setup</button></td>
+              </tr>
+              <tr>
+                <td><span class="cell-title">darren@per4a.org</span><span class="cell-sub">6 Dec</span></td>
+                <td><span class="cell-title">Per4a</span><span class="cell-sub">per4a.org</span></td>
+                <td><span class="pill pill-neutral">Not a firm member</span></td>
+                <td><span class="cell-sub">No sources</span></td>
+                <td style="white-space:nowrap;"><button class="btn-primary" style="padding:7px 14px;font-size:12.5px;" onclick="this.textContent='Approved';this.disabled=true;">Approve &amp; email</button> <button class="btn-ghost">Dismiss</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Firm</th><th>Companies</th><th>Funds</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><span class="cell-title">H.I.G. Capital</span></td><td><strong>98</strong></td><td><span class="cell-sub">&mdash;</span></td><td><button class="btn-ghost">Open &rarr;</button></td></tr>
+              <tr><td><span class="cell-title">Roark Capital</span></td><td><strong>58</strong></td><td><span class="cell-sub">&mdash;</span></td><td><button class="btn-ghost">Open &rarr;</button></td></tr>
+              <tr><td><span class="cell-title">Huron Capital</span></td><td><strong>44</strong></td><td><span class="cell-sub">&mdash;</span></td><td><button class="btn-ghost">Open &rarr;</button></td></tr>
+              <tr><td><span class="cell-title">Oaktree Capital</span></td><td><strong>37</strong></td><td><span class="cell-sub">&mdash;</span></td><td><button class="btn-ghost">Open &rarr;</button></td></tr>
+              <tr><td><span class="cell-title">Tower Arch Capital L.P.</span></td><td><strong>23</strong></td><td><span class="cell-sub">&mdash;</span></td><td><button class="btn-ghost">Open &rarr;</button></td></tr>
+              <tr><td><span class="cell-title">Vista Equity Partners</span></td><td><strong>13</strong></td><td><span class="cell-sub">&mdash;</span></td><td><button class="btn-ghost">Open &rarr;</button></td></tr>
+              <tr><td><span class="cell-title">Kohlberg Kravis Roberts &amp; Co. L.P.</span></td><td><strong>0</strong></td><td><span class="cell-sub">&mdash;</span></td><td><button class="btn-ghost">Open &rarr;</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VIEW: OPERATIONS (/admin/operations) -->
+      <section class="view" id="view-operations">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Staff Only · Operations</div>
+            <h1 class="page-title">Operations</h1>
+            <p class="page-sub">Collection runs, connection health, and operational activity across all companies.</p>
+          </div>
+          <div class="head-actions">
+            <span class="pill pill-amber">Staging</span>
+            <button class="btn-secondary">Platform errors in Grafana &nearr;</button>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div class="kpi-card"><div class="kpi-label"><span class="kpi-dot" style="background:var(--pp-orange)"></span>Needs attention</div><div class="kpi-val">1 connection</div><div class="kpi-sub">0 broken &middot; 0 overdue &middot; 1 partial</div></div>
+          <div class="kpi-card"><div class="kpi-label"><span class="kpi-dot" style="background:var(--pp-blue)"></span>Running now</div><div class="kpi-val">0 open</div><div class="kpi-sub">0 units</div></div>
+          <div class="kpi-card"><div class="kpi-label"><span class="kpi-dot" style="background:#D9820B"></span>Last 24 hours</div><div class="kpi-val">0 succeeded</div><div class="kpi-sub">1 partial &middot; 0 failed</div></div>
+          <div class="kpi-card"><div class="kpi-label"><span class="kpi-dot" style="background:#11663A"></span>Dead letters</div><div class="kpi-val">0</div><div class="kpi-sub">Nothing waiting</div></div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active">Run history 2</button>
+          <button class="tab-btn">Connections 2</button>
+          <button class="tab-btn">Dead letters 0</button>
+          <button class="tab-btn">Activity log 4</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Started (UTC)</th><th>Company</th><th>System</th><th>Trigger &amp; mode</th><th>Outcome</th><th>Units</th><th>Duration</th><th></th></tr></thead>
+            <tbody>
+              <tr>
+                <td><span class="cell-title">16h ago</span><span class="cell-sub">11 Dec, 20:00</span></td>
+                <td><span class="cell-title">animalhealthcertificates.com</span></td>
+                <td><span class="vendor-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 9.8a4.9 4.9 0 0 0-.42-4.03 5 5 0 0 0-5.38-2.4A4.9 4.9 0 0 0 11 1.7a5 5 0 0 0-4.77 3.46A4.9 4.9 0 0 0 2.95 7.5a5 5 0 0 0 .62 5.87 4.9 4.9 0 0 0 .42 4.03 5 5 0 0 0 5.38 2.4A4.9 4.9 0 0 0 13 21.5a5 5 0 0 0 4.77-3.46 4.9 4.9 0 0 0 3.28-2.34 5 5 0 0 0-.55-5.9z" stroke="#0E2841" stroke-width="1.7"/><circle cx="12" cy="11.6" r="2.2" fill="#0E2841"/></svg> OpenAI</span></td>
+                <td><span class="cell-title">Scheduled</span><span class="cell-sub">Refresh</span></td>
+                <td><span class="pill pill-amber">Succeeded &middot; Partial</span><span class="cell-sub">Spend gap</span></td>
+                <td>1 / 1</td>
+                <td>8s</td>
+                <td style="white-space:nowrap;"><button class="btn-ghost">Sync now</button> <button class="btn-ghost">Inspect &rarr;</button></td>
+              </tr>
+              <tr>
+                <td><span class="cell-title">Yesterday</span><span class="cell-sub">10 Dec, 14:00</span></td>
+                <td><span class="cell-title">animalhealthcertificates.com</span></td>
+                <td><span class="vendor-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8.5 5h2.7l5.3 14h-2.8l-1.2-3.4H7.2L6 19H3.2L8.5 5zm1.35 3.4L8.1 13.3h3.5L9.85 8.4zM15.8 5h2.7L22 19h-2.7L15.8 5z" fill="#0E2841"/></svg> Anthropic</span></td>
+                <td><span class="cell-title">Scheduled</span><span class="cell-sub">Refresh</span></td>
+                <td><span class="pill pill-green">Succeeded</span></td>
+                <td>1 / 1</td>
+                <td>7s</td>
+                <td><button class="btn-ghost">Inspect &rarr;</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VIEW: PULSE CHECK (/admin/pulse-check) -->
+      <section class="view" id="view-pulse-check">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Pulse Check</div>
+            <h1 class="page-title">Who has taken the pulse check</h1>
+            <p class="page-sub">Companies with at least one respondent. Open a company to compare respondents side by side.</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn-secondary">&darr; Export CSV</button>
+          </div>
+        </div>
+
+        <div class="funnel">
+          <div class="funnel-cell"><div class="f-k">Started</div><div class="f-v">119</div><div class="f-s">100%</div></div>
+          <div class="funnel-cell"><div class="f-k">Verified</div><div class="f-v">119</div><div class="f-s">Median 1m</div></div>
+          <div class="funnel-cell"><div class="f-k">Scanned</div><div class="f-v">43</div><div class="f-s">36% &middot; 2m</div></div>
+          <div class="funnel-cell"><div class="f-k">Company</div><div class="f-v">29</div><div class="f-s">24% &middot; 18m</div></div>
+          <div class="funnel-cell"><div class="f-k">Stack</div><div class="f-v">29</div><div class="f-s">24% &middot; 15s</div></div>
+          <div class="funnel-cell"><div class="f-k">Questions</div><div class="f-v">32</div><div class="f-s">27% &middot; 3s</div></div>
+          <div class="funnel-cell"><div class="f-k">Completed</div><div class="f-v">32</div><div class="f-s">27% &middot; 32s</div></div>
+          <div class="funnel-cell"><div class="f-k">Follow-up</div><div class="f-v">0</div><div class="f-s">0%</div></div>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+          <span class="pill pill-navy">All 57</span>
+          <span class="pill pill-neutral">Completed 30</span>
+          <span class="pill pill-neutral">Matching clients 4</span>
+          <span class="pill pill-neutral">With feedback 0</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Company</th><th>Respondents</th><th>Latest overall</th><th>Last activity</th></tr></thead>
+            <tbody>
+              <tr><td><span class="cell-title">moderncampus.com</span><div style="margin-top:4px;display:flex;gap:6px;"><span class="pill pill-blue">PE portfolio</span><span class="pill pill-neutral">Private</span></div></td><td><strong>1</strong> of 10 completed<span class="cell-sub">9 dropped at verify</span></td><td><strong>1.8</strong> / 5.0</td><td>25 Nov, 19:00</td></tr>
+              <tr><td><span class="cell-title">smartbox</span><div style="margin-top:4px;display:flex;gap:6px;"><span class="pill pill-blue">PE portfolio</span><span class="pill pill-neutral">Private</span></div></td><td><strong>1</strong> of 2 completed<span class="cell-sub">1 dropped at verify</span></td><td><strong>2.1</strong> / 5.0</td><td>26 Nov, 15:18</td></tr>
+              <tr><td><span class="cell-title">sweetwater.com</span><div style="margin-top:4px;display:flex;gap:6px;"><span class="pill pill-blue">PE portfolio</span><span class="pill pill-neutral">Private</span></div></td><td><strong>1</strong> of 1 completed</td><td><strong>3.0</strong> / 5.0</td><td>30 Nov, 13:29</td></tr>
+              <tr><td><span class="cell-title">figma.com</span><div style="margin-top:4px;display:flex;gap:6px;"><span class="pill pill-amber">Low-conf match</span><span class="pill pill-neutral">Public</span></div></td><td><strong>1</strong> of 1 completed</td><td><strong>2.2</strong> / 5.0</td><td>27 Nov, 15:36</td></tr>
+              <tr><td><span class="cell-title">linear.app</span><div style="margin-top:4px;"><span class="pill pill-neutral">Private</span></div></td><td><strong>3</strong> of 3 completed</td><td><strong>4.3</strong> / 5.0</td><td>11 Dec, 19:45</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VIEW: ENGAGEMENTS (/consultant/engagements) -->
+      <section class="view" id="view-engagements">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Assessment Workflow · 01 Engagements</div>
+            <h1 class="page-title">Engagements</h1>
+            <p class="page-sub">Active Benchmark assessment cycles from scoping through executive report release.</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn-primary" onclick="openView('scoping')">Open active engagement &rarr;</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Company</th><th>Cycle</th><th>Stage</th><th>Evidence confidence</th><th>Next action</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><span class="cell-title">Sample company</span><span class="cell-sub">Benchmark version &middot; draft</span></td>
+                <td><span class="pill pill-neutral">Sample</span></td>
+                <td><span class="pill pill-amber">Quality review</span></td>
+                <td><strong>64%</strong> medium or higher</td>
+                <td><button class="btn-ghost" onclick="openView('quality')">Review 3 issues &rarr;</button></td>
+              </tr>
+              <tr>
+                <td><span class="cell-title">Modern Campus</span><span class="cell-sub">Q4 Baseline</span></td>
+                <td><span class="pill pill-blue">PE portfolio</span></td>
+                <td><span class="pill pill-blue">Scoping</span></td>
+                <td><strong>48%</strong> collecting</td>
+                <td><button class="btn-ghost" onclick="openView('scoping')">Continue scoping &rarr;</button></td>
+              </tr>
+              <tr>
+                <td><span class="cell-title">SmartBox</span><span class="cell-sub">Active Assessment</span></td>
+                <td><span class="pill pill-blue">PE portfolio</span></td>
+                <td><span class="pill pill-green">Interviews</span></td>
+                <td><strong>71%</strong> medium or higher</td>
+                <td><button class="btn-ghost" onclick="openView('interviews')">Open sessions &rarr;</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VIEW: SCOPING (/consultant/scoping) -->
+      <section class="view" id="view-scoping">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Assessment Workflow · 02 Scoping</div>
+            <h1 class="page-title">Set the engagement up for good evidence</h1>
+            <p class="page-sub">Confirm systems, owners, and scope before the evidence arrives.</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn-primary" onclick="openView('evidence')">Save scoping &rarr;</button>
+          </div>
+        </div>
+
+        <div class="stepper">
+          <button class="step-pill current">1. Frame the question</button>
+          <button class="step-pill done">2. Confirm systems</button>
+          <button class="step-pill">3. Assign owners</button>
+          <button class="step-pill">4. Record weights</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin:0 0 4px;font-size:18px;">Assessment scope</h3>
+            <p style="margin:0 0 14px;font-size:13px;color:var(--pp-ink-muted);">What decisions should this baseline support?</p>
+            <label class="check-row"><input type="checkbox" checked /> Build a repeatable AI operating model</label>
+            <label class="check-row"><input type="checkbox" checked /> Identify margin expansion opportunities</label>
+            <label class="check-row"><input type="checkbox" /> Prepare the AI story for the next board</label>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 4px;font-size:18px;">Weights</h3>
+            <p style="margin:0 0 14px;font-size:13px;color:var(--pp-ink-muted);">Weights recorded at sealing.</p>
+            <div class="callout-blue">
+              <strong>Governance rule:</strong> This is not a weight editor. The CEO and the AI leader set weights; they stay editable until the cycle is sealed, and the sealed version records them.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: EVIDENCE REVIEW (/consultant/evidence) -->
+      <section class="view" id="view-evidence">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Assessment Workflow · 03 Evidence Review</div>
+            <h1 class="page-title">What arrived, and is it good?</h1>
+            <p class="page-sub">Review sources, history, and evidence strength before facts are accepted.</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn-primary" onclick="openView('interviews')">Continue to interviews &rarr;</button>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:20px;">
+          <div class="kpi-card">
+            <div class="kpi-label"><span class="kpi-dot" style="background:var(--pp-orange)"></span>Conflicts</div>
+            <div class="kpi-val" style="color:var(--pp-orange-ink);">7</div>
+            <div class="kpi-sub">2 priority areas require resolution before quality review</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span class="kpi-dot" style="background:#11663A"></span>Strong confidence</div>
+            <div class="kpi-val">64%</div>
+            <div class="kpi-sub">Medium or higher across verified system &amp; document sources</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <div style="padding:16px 20px;border-bottom:1px solid var(--pp-border);">
+            <strong style="font-size:15px;">Needs attention</strong>
+            <div style="font-size:12.5px;color:var(--pp-ink-muted);margin-top:2px;">Resolve these before submission for quality review.</div>
+          </div>
+          <table>
+            <thead><tr><th>Evidence</th><th>Source</th><th>Quality</th><th>Linked criteria</th></tr></thead>
+            <tbody>
+              <tr><td><span class="cell-title">Finance export is year to date, not 12 months</span></td><td>System / document</td><td><span class="pill pill-amber">Needs review</span></td><td>1 criterion</td></tr>
+              <tr><td><span class="cell-title">Interview claim conflicts with GitHub usage</span></td><td>Interview + <svg width="16" height="16" viewBox="0 0 24 24" fill="#0E2841" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49v-1.72c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.86.09-.67.35-1.12.64-1.38-2.22-.26-4.55-1.14-4.55-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9v2.81c0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg> GitHub</td><td><span class="pill pill-orange">Conflict</span></td><td>2 criteria</td></tr>
+              <tr><td><span class="cell-title">AI policy has no named approver</span></td><td>System / document</td><td><span class="pill pill-amber">Needs review</span></td><td>4 criteria</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VIEW: INTERVIEWS (/consultant/interviews) -->
+      <section class="view" id="view-interviews">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Assessment Workflow · 04 Interviews</div>
+            <h1 class="page-title">Sessions and transcripts</h1>
+            <p class="page-sub">Capture judgment questions, consent, attendees, and proposed facts without losing the source.</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn-primary">+ New session</button>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:18px;">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+              <strong style="font-size:15.5px;">Engineering leadership</strong>
+              <span class="pill pill-green">3 facts accepted</span>
+            </div>
+            <div style="font-size:13px;color:var(--pp-ink-muted);margin-bottom:4px;">14 Oct &middot; 55 min</div>
+            <div style="font-size:13px;font-weight:700;color:var(--pp-ink);margin-bottom:14px;">CTO</div>
+            <button class="btn-ghost" onclick="openView('analysis')">Open session &rarr;</button>
+          </div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+              <strong style="font-size:15.5px;">Finance operations</strong>
+              <span class="pill pill-amber">2 facts to review</span>
+            </div>
+            <div style="font-size:13px;color:var(--pp-ink-muted);margin-bottom:4px;">16 Oct &middot; 42 min</div>
+            <div style="font-size:13px;font-weight:700;color:var(--pp-ink);margin-bottom:14px;">CFO</div>
+            <button class="btn-ghost" onclick="openView('analysis')">Open session &rarr;</button>
+          </div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+              <strong style="font-size:15.5px;">Revenue workflow</strong>
+              <span class="pill pill-blue">Not started</span>
+            </div>
+            <div style="font-size:13px;color:var(--pp-ink-muted);margin-bottom:4px;">Scheduled &middot; 21 Oct</div>
+            <div style="font-size:13px;font-weight:700;color:var(--pp-ink);margin-bottom:14px;">CRO</div>
+            <button class="btn-ghost" onclick="openView('analysis')">Open session &rarr;</button>
+          </div>
+        </div>
+
+        <div class="card" style="background:var(--pp-paper-inset);">
+          <strong style="font-size:14px;display:block;margin-bottom:4px;">Privacy by design</strong>
+          <span style="font-size:13.5px;color:var(--pp-ink-muted);">Parents see accepted facts attributed by role, never raw transcripts or consultant notes.</span>
+        </div>
+      </section>
+
+      <!-- VIEW: FACTS & FINDINGS (/consultant/analysis) -->
+      <section class="view" id="view-analysis">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Assessment Workflow · 05 Facts &amp; Findings</div>
+            <h1 class="page-title">Facts &amp; findings</h1>
+            <p class="page-sub">Accepted facts linked to verified sources, ready to roll into rubric scoring.</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn-primary" onclick="openView('scoring')">Proceed to scoring &rarr;</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Finding</th><th>Dimension</th><th>Evidence basis</th><th>Confidence</th></tr></thead>
+            <tbody>
+              <tr><td><span class="cell-title">Finding 3: Engineering AI coding adoption concentrated in 2 of 5 squads</span></td><td>Engineering velocity</td><td><svg width="16" height="16" viewBox="0 0 24 24" fill="#0E2841" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49v-1.72c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.86.09-.67.35-1.12.64-1.38-2.22-.26-4.55-1.14-4.55-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9v2.81c0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg> GitHub + CTO interview</td><td><span class="pill pill-green">High</span></td></tr>
+              <tr><td><span class="cell-title">Finding 7: Governance policy drafted without named executive approver</span></td><td>Data governance</td><td>Policy PDF + CFO interview</td><td><span class="pill pill-amber">Needs revision</span></td></tr>
+              <tr><td><span class="cell-title">Finding 9: Active OpenAI &amp; Anthropic API keys lack central spend cap</span></td><td>Spend &amp; tooling</td><td><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 9.8a4.9 4.9 0 0 0-.42-4.03 5 5 0 0 0-5.38-2.4A4.9 4.9 0 0 0 11 1.7a5 5 0 0 0-4.77 3.46A4.9 4.9 0 0 0 2.95 7.5a5 5 0 0 0 .62 5.87 4.9 4.9 0 0 0 .42 4.03 5 5 0 0 0 5.38 2.4A4.9 4.9 0 0 0 13 21.5a5 5 0 0 0 4.77-3.46 4.9 4.9 0 0 0 3.28-2.34 5 5 0 0 0-.55-5.9z" stroke="#0E2841" stroke-width="1.7"/><circle cx="12" cy="11.6" r="2.2" fill="#0E2841"/></svg> OpenAI + <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8.5 5h2.7l5.3 14h-2.8l-1.2-3.4H7.2L6 19H3.2L8.5 5zm1.35 3.4L8.1 13.3h3.5L9.85 8.4zM15.8 5h2.7L22 19h-2.7L15.8 5z" fill="#0E2841"/></svg> Anthropic</td><td><span class="pill pill-green">High</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VIEW: SCORING (/consultant/scoring) -->
+      <section class="view" id="view-scoring">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Assessment Workflow · 06 Scoring</div>
+            <h1 class="page-title">Rubric scoring</h1>
+            <p class="page-sub">Evidence-traced maturity ratings (`1.0–5.0`) benchmarked against the `4.0` operating-model target.</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn-primary" onclick="openView('quality')">Submit for quality review &rarr;</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Dimension</th><th>Score</th><th style="width:34%;">Maturity vs 4.0 Target</th><th>Evidence</th></tr></thead>
+            <tbody>
+              <tr><td><span class="cell-title">AI Strategy &amp; Sponsorship</span></td><td><strong>3.2</strong> / 5.0</td><td><div class="bar-track"><div class="bar-fill" style="width:64%"></div><div class="bar-target"></div></div></td><td>8 sources</td></tr>
+              <tr><td><span class="cell-title">Engineering &amp; Product Delivery</span></td><td><strong>3.6</strong> / 5.0</td><td><div class="bar-track"><div class="bar-fill" style="width:72%"></div><div class="bar-target"></div></div></td><td>11 sources</td></tr>
+              <tr><td><span class="cell-title">Data Governance &amp; Security</span></td><td><strong>2.1</strong> / 5.0</td><td><div class="bar-track"><div class="bar-fill" style="width:42%;background:var(--pp-orange)"></div><div class="bar-target"></div></div></td><td>6 sources</td></tr>
+              <tr><td><span class="cell-title">Spend &amp; Vendor Management</span></td><td><strong>2.4</strong> / 5.0</td><td><div class="bar-track"><div class="bar-fill" style="width:48%"></div><div class="bar-target"></div></div></td><td>5 sources</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VIEW: QUALITY REVIEW (/consultant/quality) -->
+      <section class="view" id="view-quality">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Assessment Workflow · 07 Quality Review</div>
+            <h1 class="page-title">Release review</h1>
+            <p class="page-sub">A second person reviews priority areas, conflicts, low-confidence rulings, and the draft report.</p>
+          </div>
+          <div class="head-actions">
+            <span class="pill pill-amber">Conditionally ready</span>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-bottom:20px;">
+          <div class="kpi-card"><div class="kpi-label"><span class="kpi-dot" style="background:#D9820B"></span>Automatic checks</div><div class="kpi-val">41 / 43</div><div class="kpi-sub">2 to fix</div></div>
+          <div class="kpi-card"><div class="kpi-label"><span class="kpi-dot" style="background:#11663A"></span>Priority areas</div><div class="kpi-val">9 / 9</div><div class="kpi-sub">Reviewed</div></div>
+          <div class="kpi-card"><div class="kpi-label"><span class="kpi-dot" style="background:var(--pp-blue)"></span>Sample reviewed</div><div class="kpi-val">12 / 12</div><div class="kpi-sub">11 agree &middot; 1 changed</div></div>
+          <div class="kpi-card"><div class="kpi-label"><span class="kpi-dot" style="background:var(--pp-orange)"></span>Open issues</div><div class="kpi-val" style="color:var(--pp-orange-ink);">3</div><div class="kpi-sub">0 blockers</div></div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Issue</th><th>Where</th><th>Severity</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td><span class="cell-title">Finding says &ldquo;should adopt a policy&rdquo;</span></td><td>Finding 7</td><td><span class="pill pill-orange">Major</span></td><td><span class="pill pill-green">Fixed</span></td></tr>
+              <tr><td><span class="cell-title">Spend total does not match evidence</span></td><td>Report &middot; slide 4</td><td><span class="pill pill-orange">Major</span></td><td><span class="pill pill-neutral">With consultant</span></td></tr>
+              <tr><td><span class="cell-title">&ldquo;Met&rdquo; rests on one interview quote</span></td><td>Data governance</td><td><span class="pill pill-orange">Major</span></td><td><span class="pill pill-neutral">With consultant</span></td></tr>
+              <tr><td><span class="cell-title">Name the population: engineering</span></td><td>Finding 3</td><td><span class="pill pill-neutral">Minor</span></td><td><span class="pill pill-neutral">Open</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="gate-bar">
+          <div>
+            <strong style="font-size:14.5px;display:block;color:var(--pp-ink);">Approval stays locked until major issues are resolved.</strong>
+            <span style="font-size:12.5px;color:var(--pp-ink-muted);">Resolve the 2 remaining major issues with the consultant before releasing the final report.</span>
+          </div>
+          <button class="btn-primary" onclick="openView('reports')">Approve for release &rarr;</button>
+        </div>
+      </section>
+
+      <!-- VIEW: REPORTS (/consultant/reports) -->
+      <section class="view" id="view-reports">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Assessment Workflow · 08 Reports</div>
+            <h1 class="page-title">Assessment report</h1>
+            <p class="page-sub">Generated from the assessment. Numbers trace back to evidence and narrative edits are versioned.</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn-secondary">Export PDF</button>
+            <button class="btn-primary">Preview report &rarr;</button>
+          </div>
+        </div>
+
+        <div class="report-layout">
+          <div class="report-cover">
+            <div>
+              <div class="eyebrow-dark">Benchmark Report</div>
+              <h3>AI performance assessment</h3>
+              <div style="font-weight:700;font-size:15px;margin-top:10px;" id="reportCoverCompany">Sample company</div>
+              <div style="font-size:13px;color:var(--pp-ink-on-dark-muted);margin-top:3px;">Benchmark version &middot; draft</div>
+            </div>
+            <div>
+              <span class="pill" style="background:rgba(250, 70, 22, 0.18);color:#FFD6C9;border:1px solid rgba(250,70,22,0.4);">Draft &middot; quality review</span>
+            </div>
+          </div>
+
+          <div class="chapter-list">
+            <div class="chapter-row"><span class="chapter-num">01</span><span class="chapter-title">Executive conclusion</span><span class="pill pill-green">Synced</span></div>
+            <div class="chapter-row"><span class="chapter-num">02</span><span class="chapter-title">Scope and method</span><span class="pill pill-green">Synced</span></div>
+            <div class="chapter-row"><span class="chapter-num">03</span><span class="chapter-title">Summary by dimension</span><span class="pill pill-green">Synced</span></div>
+            <div class="chapter-row"><span class="chapter-num">04</span><span class="chapter-title">Material findings</span><span class="pill pill-amber">1 open edit</span></div>
+            <div class="chapter-row"><span class="chapter-num">05</span><span class="chapter-title">Fix-first roadmap</span><span class="pill pill-green">Synced</span></div>
+            <div class="chapter-row"><span class="chapter-num">06</span><span class="chapter-title">Appendix: evidence &amp; method</span><span class="pill pill-green">Synced</span></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px;background:var(--pp-paper-inset);">
+          <strong style="font-size:14px;display:block;margin-bottom:4px;">One source of truth</strong>
+          <span style="font-size:13.5px;color:var(--pp-ink-muted);">The report, the portal, and the board pack read the same accepted facts and rulings.</span>
+        </div>
+      </section>
+
+      <!-- VIEW: CONSOLES (/admin) -->
+      <section class="view" id="view-consoles">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Admin · Internal</div>
+            <h1 class="page-title">Operator consoles</h1>
+            <p class="page-sub">Day-to-day operator workspaces and diagnostic tools.</p>
+          </div>
+        </div>
+
+        <h3 style="margin:0 0 12px;font-size:16px;color:var(--pp-ink);">Workspaces</h3>
+        <div class="grid-2" style="margin-bottom:26px;">
+          <div class="card"><strong>Tenants</strong><p class="cell-sub" style="margin:4px 0 12px;">Company roster, setup, and people.</p><button class="btn-ghost" onclick="openView('companies')">Open companies &rarr;</button></div>
+          <div class="card"><strong>Review tools</strong><p class="cell-sub" style="margin:4px 0 12px;">Company evidence review.</p><button class="btn-ghost" onclick="openView('evidence')">Open review &rarr;</button></div>
+          <div class="card"><strong>Operations</strong><p class="cell-sub" style="margin:4px 0 12px;">Collection runs, connection health, and dead letters across all companies.</p><button class="btn-ghost" onclick="openView('operations')">Open operations &rarr;</button></div>
+          <div class="card"><strong>Audit</strong><p class="cell-sub" style="margin:4px 0 12px;">Every write, attributed. Append-only.</p><button class="btn-ghost">Open audit &rarr;</button></div>
+          <div class="card"><strong>Pulse check</strong><p class="cell-sub" style="margin:4px 0 12px;">Public pulse-check respondents, side by side.</p><button class="btn-ghost" onclick="openView('pulse-check')">Open pulse check &rarr;</button></div>
+          <div class="card"><strong>Rubric Studio</strong><p class="cell-sub" style="margin:4px 0 12px;">Browse the published rubric, evidence library, and routing.</p><button class="btn-ghost" onclick="openView('scoring')">Open Rubric Studio &rarr;</button></div>
+          <div class="card"><strong>Agent</strong><p class="cell-sub" style="margin:4px 0 12px;">Research a company and propose Discovery facts.</p><button class="btn-ghost">Open agent &rarr;</button></div>
+        </div>
+
+        <h3 style="margin:0 0 12px;font-size:16px;color:var(--pp-ink);">Diagnostics &amp; queues</h3>
+        <div class="grid-2">
+          <div class="card"><strong>Quarantine</strong><p class="cell-sub" style="margin:4px 0 12px;">Flagged uploads excluded from scoring.</p><button class="btn-ghost">Open quarantine &rarr;</button></div>
+          <div class="card"><strong>Batdoc</strong><p class="cell-sub" style="margin:4px 0 12px;">Upload a document and verify extracted markdown.</p><button class="btn-ghost">Run probe &rarr;</button></div>
+          <div class="card"><strong>Documents</strong><p class="cell-sub" style="margin:4px 0 12px;">Open a company's stored document and confirm it decrypts.</p><button class="btn-ghost">Open documents &rarr;</button></div>
+          <div class="card"><strong>T0 GET</strong><p class="cell-sub" style="margin:4px 0 12px;">Outside-in Discovery scan of a public domain.</p><button class="btn-ghost">Open Discovery &rarr;</button></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script>
+  const PIPELINE_VIEWS = new Set(['scoping', 'evidence', 'interviews', 'analysis', 'scoring', 'quality', 'reports']);
+  const LABELS = {
+    home: 'Admin home', add: 'Add', companies: 'Companies', firms: 'Firms',
+    operations: 'Operations', 'pulse-check': 'Pulse check', engagements: 'Engagements',
+    scoping: 'Scoping', evidence: 'Evidence review', interviews: 'Interviews',
+    analysis: 'Facts & findings', scoring: 'Scoring', quality: 'Quality review',
+    reports: 'Reports', consoles: 'Consoles'
+  };
+
+  function openLogin() {
+    document.getElementById('appShell').classList.remove('active');
+    document.getElementById('loginShell').classList.add('active');
+    document.getElementById('loginStepEmail').style.display = '';
+    document.getElementById('loginStepOtp').style.display = 'none';
+  }
+  function showOtpStep() {
+    const email = document.getElementById('loginEmail').value.trim() || 'scott.mcbride@perfpulse.ai';
+    document.getElementById('otpEmailLabel').textContent = email;
+    document.getElementById('loginStepEmail').style.display = 'none';
+    document.getElementById('loginStepOtp').style.display = '';
+  }
+  function showEmailStep() {
+    document.getElementById('loginStepEmail').style.display = '';
+    document.getElementById('loginStepOtp').style.display = 'none';
+  }
+  function enterConsole(viewId) {
+    document.getElementById('loginShell').classList.remove('active');
+    document.getElementById('appShell').classList.add('active');
+    openView(viewId || 'home');
+  }
+  function openView(id) {
+    if (id === 'login') { openLogin(); return; }
+    document.getElementById('loginShell').classList.remove('active');
+    document.getElementById('appShell').classList.add('active');
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    const target = document.getElementById('view-' + id) || document.getElementById('view-home');
+    target.classList.add('active');
+    document.querySelectorAll('.nav-item[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === id));
+    document.getElementById('crumbLabel').textContent = LABELS[id] || 'Admin home';
+    document.getElementById('engSwitcher').classList.toggle('visible', PIPELINE_VIEWS.has(id));
+    document.getElementById('sidebar').classList.remove('open');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  function setAddMode(mode) {
+    const isCo = mode === 'company';
+    document.getElementById('addModeCo').className = isCo ? 'btn-primary' : 'btn-secondary';
+    document.getElementById('addModePe').className = isCo ? 'btn-secondary' : 'btn-primary';
+    document.getElementById('addCardHeading').textContent = isCo ? 'Company' : 'PE firm';
+    document.getElementById('addOwnerField').style.display = isCo ? '' : 'none';
+    document.getElementById('addFundField').style.display = isCo ? '' : 'none';
+  }
+  function updateEngagementLabel() {
+    const val = document.getElementById('engSelect').value.split('·')[0].trim();
+    const el = document.getElementById('reportCoverCompany');
+    if (el) el.textContent = val;
+  }
+
+  const params = new URLSearchParams(location.search);
+  const initial = params.get('view') || 'home';
+  if (initial === 'login') openLogin(); else openView(initial);
+
+  window.addEventListener('message', (e) => {
+    if (!e.data) return;
+    if (e.data.type === 'setStep' && e.data.step) {
+      if (e.data.step === 'login') openLogin();
+      else openView(e.data.step);
+    }
+  });
+</script>
+</body>
+</html>
