@@ -766,6 +766,10 @@
     .summary-meta-grid { grid-template-columns: 1fr; gap: 12px; }
   }
 
+
+  .otp-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; width: 100%; }
+  .otp-row input, .otp-input { width: 100% !important; min-width: 0 !important; max-width: 100% !important; height: 48px; padding: 0 !important; text-align: center; font-size: 18px; font-weight: 700; box-sizing: border-box; }
+
 </style>
 </head>
 <body>
@@ -1817,7 +1821,7 @@
 
   const params = new URLSearchParams(location.search);
   const initial = params.get('view') || 'home';
-  if (initial === 'login') openLogin(); else openView(initial);
+  if (initial === 'login') { openLogin(); if (params.get('otp') === '1') { document.getElementById('loginStepEmail').style.display='none'; document.getElementById('loginStepOtp').style.display=''; } } else openView(initial);
 
   window.addEventListener('message', (e) => {
     if (!e.data) return;
