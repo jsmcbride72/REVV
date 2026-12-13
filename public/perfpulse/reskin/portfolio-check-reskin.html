@@ -1324,7 +1324,7 @@ html.pp-in-iframe .pp-theme-fab { display: none !important; }
 
   <script>
     const order = ['verify', 'firm', 'discover'];
-    function showStep(step) {
+    function showStep(step, silent) {
       if (!order.includes(step)) step = 'verify';
       document.querySelectorAll('.pp-view').forEach(v => v.classList.remove('is-active'));
       document.getElementById('view-' + step).classList.add('is-active');
@@ -1336,6 +1336,9 @@ html.pp-in-iframe .pp-theme-fab { display: none !important; }
         else btn.removeAttribute('aria-current');
       });
       window.scrollTo({ top: 0, behavior: 'instant' });
+      if (!silent) {
+        try { if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'stepChanged', flow: 'portfolio', step }, '*'); } catch (e) {}
+      }
     }
     function selectRole(el) {
       el.parentElement.querySelectorAll('.pp-role-btn').forEach(b => {
@@ -1399,7 +1402,8 @@ html.pp-in-iframe .pp-theme-fab { display: none !important; }
     syncWwsTimer();
 
     const params = new URLSearchParams(window.location.search);
-    if (params.get('step')) showStep(params.get('step'));
+    if (params.get('step')) showStep(params.get('step'), true);
+    window.addEventListener('message', (e) => { if (e.data && e.data.type === 'setStep' && e.data.step) showStep(e.data.step, true); });
   </script>
 
 
