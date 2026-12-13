@@ -2422,21 +2422,10 @@ html[data-theme="dark"] .sidebar.collapsed .nav-group {
     reports: 'Reports', consoles: 'Consoles'
   };
 
-  const OPERATOR_PILL_MAP = {
-    login: 'login',
-    home: 'home', add: 'home', firms: 'home', consoles: 'home',
-    companies: 'companies',
-    'pulse-check': 'pulse-check-detail', 'pulse-check-detail': 'pulse-check-detail',
-    operations: 'operations',
-    engagements: 'scoping', scoping: 'scoping', evidence: 'scoping', interviews: 'scoping', analysis: 'scoping', scoring: 'scoping',
-    quality: 'quality',
-    reports: 'reports'
-  };
   function notifyParentStep(step) {
     try {
-      const mapped = OPERATOR_PILL_MAP[step] || step;
       if (window.parent && window.parent !== window) {
-        window.parent.postMessage({ type: 'stepChanged', flow: 'operator', step: mapped }, '*');
+        window.parent.postMessage({ type: 'stepChanged', flow: 'operator', step: step }, '*');
       }
     } catch (e) {}
   }
