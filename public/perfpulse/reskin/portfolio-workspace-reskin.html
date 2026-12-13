@@ -1501,20 +1501,26 @@ html[data-theme="dark"] .side-link.is-active .side-svg { color: #60B4F6 !importa
       });
     }
 
-    function setMode(mode) {
+    function setMode(mode, silent) {
       const isPop = mode !== 'empty';
       document.getElementById('pane-populated').classList.toggle('is-active', isPop);
       document.getElementById('pane-empty').classList.toggle('is-active', !isPop);
       document.getElementById('btn-populated').classList.toggle('is-active', isPop);
       document.getElementById('btn-empty').classList.toggle('is-active', !isPop);
       document.getElementById('nav-count').textContent = isPop ? '6' : '0';
+      if (!silent) {
+        try { if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'modeChanged', flow: 'portfolio', mode: isPop ? 'populated' : 'empty' }, '*'); } catch (e) {}
+      }
     }
     function pickArea(btn) {
       btn.parentElement.querySelectorAll('.area-pill').forEach(b => b.classList.remove('is-active'));
       btn.classList.add('is-active');
     }
     const params = new URLSearchParams(window.location.search);
-    if (params.get('mode') === 'empty') setMode('empty');
+    if (params.get('mode') === 'empty') setMode('empty', true);
+    window.addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'setMode' && e.data.mode) setMode(e.data.mode, true);
+    });
   </script>
 
 

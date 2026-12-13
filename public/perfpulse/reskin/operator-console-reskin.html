@@ -2422,11 +2422,20 @@ html[data-theme="dark"] .sidebar.collapsed .nav-group {
     reports: 'Reports', consoles: 'Consoles'
   };
 
-  function openLogin() {
+  function notifyParentStep(step) {
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: 'stepChanged', flow: 'operator', step: step }, '*');
+      }
+    } catch (e) {}
+  }
+
+  function openLogin(silent) {
     document.getElementById('appShell').classList.remove('active');
     document.getElementById('loginShell').classList.add('active');
     document.getElementById('loginStepEmail').style.display = '';
     document.getElementById('loginStepOtp').style.display = 'none';
+    if (!silent) notifyParentStep('login');
   }
   function showOtpStep() {
     const email = document.getElementById('loginEmail').value.trim() || 'scott.mcbride@perfpulse.ai';
@@ -2547,8 +2556,8 @@ html[data-theme="dark"] .sidebar.collapsed .nav-group {
     }
   }
 
-  function openView(id) {
-    if (id === 'login') { openLogin(); return; }
+  function openView(id, silent) {
+    if (id === 'login') { openLogin(silent); return; }
     document.getElementById('loginShell').classList.remove('active');
     document.getElementById('appShell').classList.add('active');
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
@@ -2560,6 +2569,7 @@ html[data-theme="dark"] .sidebar.collapsed .nav-group {
     document.getElementById('sidebar').classList.remove('open');
     updateModHeader(id);
     window.scrollTo({ top: 0, behavior: 'instant' });
+    if (!silent) notifyParentStep(id);
   }
   function setAddMode(mode) {
     const isCo = mode === 'company';
@@ -2577,13 +2587,13 @@ html[data-theme="dark"] .sidebar.collapsed .nav-group {
 
   const params = new URLSearchParams(location.search);
   const initial = params.get('view') || 'home';
-  if (initial === 'login') { openLogin(); if (params.get('otp') === '1') { document.getElementById('loginStepEmail').style.display='none'; document.getElementById('loginStepOtp').style.display=''; } } else openView(initial);
+  if (initial === 'login') { openLogin(true); if (params.get('otp') === '1') { document.getElementById('loginStepEmail').style.display='none'; document.getElementById('loginStepOtp').style.display=''; } } else openView(initial, true);
 
   window.addEventListener('message', (e) => {
     if (!e.data) return;
     if (e.data.type === 'setStep' && e.data.step) {
-      if (e.data.step === 'login') openLogin();
-      else openView(e.data.step);
+      if (e.data.step === 'login') openLogin(true);
+      else openView(e.data.step, true);
     }
   });
 </script>
