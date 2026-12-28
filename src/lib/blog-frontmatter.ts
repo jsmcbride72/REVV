@@ -41,7 +41,8 @@ function parseFrontmatter(raw: string): { data: Record<string, string>; body: st
 function parseList(value: string | undefined): string[] {
   if (!value) return [];
   const trimmed = value.trim();
-  if (trimmed.includes('\n')) {
+  // A YAML list can be a single `- item` line, including titles with commas.
+  if (trimmed.includes('\n') || trimmed.startsWith('- ')) {
     return trimmed
       .split(/\r?\n/)
       .map((line) => line.replace(/^\s*-\s*/, '').trim())
